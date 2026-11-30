@@ -2,16 +2,21 @@
 import { publications } from "~/lib/publications";
 import { Title } from "@solidjs/meta";
 import { createMemo, createSignal, createEffect, onMount, onCleanup, Show } from "solid-js";
-import { Chart, registerables } from 'chart.js';
+import type { Chart } from "chart.js";
 import "./publications.css";
-
-// Register all Chart.js components
-Chart.register(...registerables);
 
 export default function PublicationsPage() {
   // Refs for chart
   let chartRef: HTMLCanvasElement | undefined;
   let chartInstance: Chart | undefined;
+
+  // Chart.js is only loaded in the browser, after the page itself
+  const [ChartJs, setChartJs] = createSignal<typeof Chart>();
+  onMount(async () => {
+    const { Chart, BarController, BarElement, CategoryScale, LinearScale, Legend, Tooltip } = await import("chart.js");
+    Chart.register(BarController, BarElement, CategoryScale, LinearScale, Legend, Tooltip);
+    setChartJs(() => Chart);
+  });
   
   // Search and filter state
   const [searchQuery, setSearchQuery] = createSignal("");
@@ -61,6 +66,13 @@ export default function PublicationsPage() {
     setSelectedTypes
   );
   
+  const resetFilters = () => {
+    setSearchQuery("");
+    setSelectedTypes(["journals", "conferences", "national_conferences", "workshops", "preprints", "thesis"]);
+    setSelectedVenues([]);
+    setSelectedAuthors([]);
+  };
+
   // Extract all unique venues and authors
   const allVenues = createMemo(() => {
     const venues = new Set<string>();
@@ -83,7 +95,9 @@ export default function PublicationsPage() {
     for (const type of ['journals', 'conferences', 'national_conferences', 'workshops', 'preprints', 'thesis'] as const) {
       for (const pub of publications[type] || []) {
         if (pub.authors) {
-          pub.authors.forEach((author: string) => authors.add(author));
+          pub.authors.forEach((author: string) => {
+            if (author !== "Jean-Romain Luttringer") authors.add(author);
+          });
         }
       }
     }
@@ -147,7 +161,7 @@ export default function PublicationsPage() {
   // Enhanced filter logic - must be defined before filteredPublicationCountsByYear
   const filteredPublicationsByYear = createMemo(() => {
     const result: Record<number, Record<string, any[]>> = {};
-    const query = searchQuery().toLowerCase();
+    const query = searchQuery().trim().toLowerCase();
     const venues = selectedVenues();
     const authors = selectedAuthors();
     
@@ -188,9 +202,8 @@ export default function PublicationsPage() {
             if (pub.authors?.some((author: string) => author.toLowerCase().includes(query))) return true;
             
             // Search in venue
-            if (pub.journal?.toLowerCase().includes(query)) return true;
-            if (pub.conference?.toLowerCase().includes(query)) return true;
-            if (pub.workshop?.toLowerCase().includes(query)) return true;
+            if (pub.venue?.toLowerCase().includes(query)) return true;
+            if (pub.editor?.toLowerCase().includes(query)) return true;
             
             return false;
           }
@@ -242,7 +255,8 @@ export default function PublicationsPage() {
   
   // Create and update chart - ensure this is defined after both memos above
   createEffect(() => {
-    if (!chartRef) return;
+    const ChartClass = ChartJs();
+    if (!chartRef || !ChartClass) return;
     
     // Use filtered data for the chart
     const filteredCounts = filteredPublicationCountsByYear();
@@ -285,7 +299,7 @@ export default function PublicationsPage() {
       chartInstance.destroy();
     }
     
-    chartInstance = new Chart(chartRef, {
+    chartInstance = new ChartClass(chartRef, {
       type: 'bar',
       data: {
         labels: years,
@@ -462,6 +476,10 @@ export default function PublicationsPage() {
     
   };
 
+  // "doi" -> "DOI", "preprint" -> "Preprint"...
+  const linkLabel = (key: string) =>
+    (key.charAt(0).toUpperCase() + key.slice(1)).replace(/^doi\b/i, "DOI");
+
   // Publication type display information
   const publicationTypeInfo = {
     journals: { title: "Journal Articles", buttonClass: "journal" },
@@ -514,7 +532,7 @@ export default function PublicationsPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {key.charAt(0).toUpperCase() + key.slice(1)}
+                  {linkLabel(key)}
                 </a>
               ))}
             </div>
@@ -528,7 +546,7 @@ export default function PublicationsPage() {
   const [showAdvancedFilters, setShowAdvancedFilters] = createSignal(false);
 
   return (
-    <main class="container page-shell page-enter">
+    <div class="container page-shell page-enter">
       <Title>Publications - Jean-Romain Luttringer</Title>
       <header class="page-heading fade-in">
         <p class="page-kicker">Research Output</p>
@@ -540,7 +558,7 @@ export default function PublicationsPage() {
       
       {/* Publications Statistics Chart */}
       <div class="publications-chart">
-        <canvas ref={chartRef}></canvas>
+        <canvas ref={chartRef} role="img" aria-label="Number of publications per year and type"></canvas>
       </div>
       
       <div class="publications-filter-panel">
@@ -563,6 +581,7 @@ export default function PublicationsPage() {
             {searchQuery() && (
               <button 
                 onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
                 class="publications-clear-button"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -616,10 +635,7 @@ export default function PublicationsPage() {
         <div class="publications-filter-footer">
           <button
             onClick={() => {
-              setSearchQuery("");
-              setSelectedTypes(["journals", "conferences", "national_conferences", "workshops", "preprints", "thesis"]);
-              setSelectedVenues([]);
-              setSelectedAuthors([]);
+              resetFilters();
               setShowAdvancedFilters(false);
             }}
             class="publications-reset-button"
@@ -636,7 +652,7 @@ export default function PublicationsPage() {
               style={{
                 width: '0.75rem', 
                 height: '0.75rem', 
-                marginLeft: '0.375rem',
+                'margin-left': '0.375rem',
                 transform: showAdvancedFilters() ? 'rotate(180deg)' : 'rotate(0deg)',
                 transition: 'transform 0.2s'
               }}
@@ -715,16 +731,13 @@ export default function PublicationsPage() {
         <div class="publications-empty">
           <p>No publications found matching your search criteria.</p>
           <button 
-            onClick={() => {
-              setSearchQuery("");
-              setSelectedTypes(["journals", "conferences", "national_conferences", "workshops", "preprints", "thesis"]);
-            }}
+            onClick={resetFilters}
             class="button"
           >
             Reset Filters
           </button>
         </div>
       )}
-    </main>
+    </div>
   );
 }

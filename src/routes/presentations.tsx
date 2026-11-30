@@ -1,8 +1,8 @@
 import { Title } from "@solidjs/meta";
+import { A } from "@solidjs/router";
 import { presentations, formatDate, type Presentation } from "~/lib/presentations";
 import "./presentations.css";
 
-export const prerender = true;
 
 export default function PresentationsPage() {
   const PresentationCard = (props: { presentation: Presentation }) => {
@@ -33,7 +33,7 @@ export default function PresentationsPage() {
   };
 
   return (
-    <main class="container page-shell page-enter">
+    <div class="container page-shell page-enter">
       <Title>Presentations - Jean-Romain Luttringer</Title>
       <header class="page-heading fade-in">
         <p class="page-kicker">Talks</p>
@@ -48,9 +48,9 @@ export default function PresentationsPage() {
         <p>
           <strong>Note:</strong> This page contains standalone presentations. 
           For slides related to scientific papers, please visit the{" "}
-          <a href="/publications">Publications</a> section. 
+          <A href="/publications">Publications</A> section. 
           For project presentation slides, please visit the{" "}
-          <a href="/projects">Projects</a> section.
+          <A href="/projects">Projects</A> section.
         </p>
       </div>
 
@@ -73,6 +73,6 @@ export default function PresentationsPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

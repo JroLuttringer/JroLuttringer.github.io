@@ -1,4 +1,4 @@
-import type { ParentProps } from "solid-js";
+import { Suspense, type ParentProps } from "solid-js";
 import { MetaProvider, Title } from "@solidjs/meta";
 import { Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
@@ -10,7 +10,7 @@ const Layout = (props: ParentProps) => {
     <>
       <Navbar />
       <main>
-        {props.children}
+        <Suspense>{props.children}</Suspense>
       </main>
     </>
   );

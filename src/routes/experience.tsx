@@ -1,7 +1,6 @@
 import { Title } from "@solidjs/meta";
 import "./experience.css";
 
-export const prerender = true;
 
 export default function Experience() {
   return (

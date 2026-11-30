@@ -3,7 +3,6 @@ import { For, Show } from "solid-js";
 import { tools } from "~/lib/tools";
 import "./tools.css";
 
-export const prerender = true;
 
 const categoryOrder = [
   "Teaching Tools",
@@ -52,7 +51,7 @@ export default function Tools() {
                 {(tool) => (
                   <article class="tool-entry">
                     <div class="tool-image">
-                      <img src={tool.image} alt={tool.alt ?? ""} />
+                      <img src={tool.image} alt={tool.alt} loading="lazy" />
                     </div>
                     <div class="tool-entry-main">
                       <h3>{tool.title}</h3>

@@ -1,7 +1,6 @@
 import { Title } from "@solidjs/meta";
 import "./projects.css";
 
-export const prerender = true;
 
 export default function Projects() {
   return (
@@ -23,12 +22,12 @@ export default function Projects() {
               <h2>GARDEN</h2>
               <h3>leveraGing programmAbility to cReate aDaptive grEen Networks</h3>
               <div class="project-badge-container">
-                <span className="project-badge lead">Project Lead</span>
-                <span className="project-badge">ANR JCJC Project</span>
-                <span className="project-badge">ANR-24-CE25-6318</span>
+                <span class="project-badge lead">Project Lead</span>
+                <span class="project-badge">ANR JCJC Project</span>
+                <span class="project-badge">ANR-24-CE25-6318</span>
                 <a 
                   href="https://seafile.unistra.fr/f/5be29aa827b14d4795d2/" 
-                  className="project-badge project-badge-link" 
+                  class="project-badge project-badge-link" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   title="5-minute presentation slides"
@@ -57,7 +56,7 @@ export default function Projects() {
                 </div>
                 <div class="info-item">
                   <span class="info-label">Website:</span>
-                  <a href="http://garden.icube.unistra.fr" target="_blank" rel="noopener noreferrer">
+                  <a href="https://garden.icube.unistra.fr" target="_blank" rel="noopener noreferrer">
                     garden.icube.unistra.fr
                   </a>
                 </div>
@@ -73,12 +72,12 @@ export default function Projects() {
               <h2>TURFU</h2>
               <h3>Transcending the Usual Rationale for the Future of Ubiquitous NETworks</h3>
               <div class="project-badge-container">
-                <span className="project-badge">Collaborator</span>
-                <span className="project-badge">ANR TSIA Project</span>
-                <span className="project-badge">ANR-24-IAS1-0001</span>
+                <span class="project-badge">Collaborator</span>
+                <span class="project-badge">ANR TSIA Project</span>
+                <span class="project-badge">ANR-24-IAS1-0001</span>
                 <a 
                   href="https://seafile.unistra.fr/f/3e7cd8f6c91544778dfb/" 
-                  className="project-badge project-badge-link" 
+                  class="project-badge project-badge-link" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   title="5-minute presentation slides"

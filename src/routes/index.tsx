@@ -2,7 +2,6 @@ import { Title } from "@solidjs/meta";
 import { Show, createSignal } from "solid-js";
 import "./index.css";
 
-export const prerender = true; 
 
 export default function Home() {
   const [emailRevealed, setEmailRevealed] = createSignal(false);

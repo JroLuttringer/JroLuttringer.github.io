@@ -1,7 +1,6 @@
 import { Title } from "@solidjs/meta";
 import "./awards.css";
 
-export const prerender = true;
 
 export default function Awards() {
   return (

@@ -43,13 +43,20 @@ export default function Navbar() {
           <A href="/" class="logo-link">Jean-Romain Luttringer</A>
         </div>
 
-        <button class="menu-toggle" onClick={toggleMenu} aria-label="Toggle menu">
+        <button
+          type="button"
+          class="menu-toggle"
+          onClick={toggleMenu}
+          aria-label="Menu"
+          aria-expanded={isMenuOpen()}
+          aria-controls="main-menu"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
         </button>
 
-        <div class={`navbar-links ${isMenuOpen() ? 'active' : ''}`}>
+        <div id="main-menu" class={`navbar-links ${isMenuOpen() ? 'active' : ''}`}>
           {navLinks.map(link => (
             <A
               href={link.href}

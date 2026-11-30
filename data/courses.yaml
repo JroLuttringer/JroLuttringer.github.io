@@ -41,28 +41,28 @@ currentCourses:
 
 previousCourses:
   - title: "Computer Architecture"
-    level: "Bs.c 1st year"
+    level: "B.Sc. 1st year"
     duration: "2019 - 2020"
     description: "Introduced computer architecture through the CARDIAC model, assembly, and C."
     role: "instructor"
     materials: ""
   
   - title: "Local Networks"
-    level: " Pro. Bs.c"
+    level: "Pro. B.Sc."
     duration: "2019 - 2020"
     description: "Covered local-area networking concepts, including VLANs and the Spanning Tree Protocol."
     role: "instructor"
     materials: ""
   
   - title: "Local Networks"
-    level: "Bs.c 2nd year"
+    level: "B.Sc. 2nd year"
     duration: "2020 - 2023"
     description: "Explored switched networks, VLANs, STP, and error-correcting codes."
     role: "co-coordinator"
     materials: "https://seafile.unistra.fr/d/73c2aff79cf94453a981/"
   
   - title: "Network Algorithms"
-    level: "Bs.c 3rd year"
+    level: "B.Sc. 3rd year"
     duration: "2019 - 2023"
     description: "Studied transport-layer concepts and network algorithms through C socket programming."
     role: "co-coordinator"
@@ -90,14 +90,14 @@ previousCourses:
     materials: ""
 
   - title: "Systems Programming"
-    level: "Bs.c 2nd year"
+    level: "B.Sc. 2nd year"
     duration: "2022 - 2023"
     description: "Covered C language primitives, processes, and multithreaded programming."
     role: "instructor"
     materials: ""
     
   - title: "IP Networks"
-    level: "Bs.c 2nd year"
+    level: "B.Sc. 2nd year"
     duration: "2022 - 2023"
     description: "Introduced Layer 2 switching and Layer 3 IP networking principles."
     role: "instructor"
@@ -113,15 +113,15 @@ terSubjects:
     - "P4Dummies, Generating code for programmable networks"
     - "BGP Blackjack"
     - "Quality of Service with Segment Routing"
-    - "Lord of the Links : Evolving Network Topologies"
+    - "Lord of the Links: Evolving Network Topologies"
 
   
   column2:
     - "The Insecurity of BGP"
     - "BGP is Turing-Complete"
     - "Towards Neuro-Symbolic AI for Network Diagnostics"
-    - "Visualizing OPTIC, an inter-intradomaine FRR solution"
+    - "Visualizing OPTIC, an inter-intradomain FRR solution"
     - "Visualizing Best2cop, a DCLC algorithm"
     - "Visualizing Time-traveling algorithms"
     - "Checking the coherence of time-travels to prevent paradoxes"
-    - "Back to the Future : Evaluating Green Networking Solutions"
+    - "Back to the Future: Evaluating Green Networking Solutions"

@@ -9,7 +9,7 @@ tools:
     alt: "Graphic Subnetting Tool screenshot"
     primaryAction:
       label: "Use Tool"
-      href: "https://jr.luttringer.pages.unistra.fr/gst/"
+      href: "https://jro.pages.unistra.fr/gst/"
     secondaryActions:
       - label: "Documentation"
         href: "https://git.unistra.fr/jr.luttringer/gst"
@@ -20,7 +20,7 @@ tools:
       - "Layer 2"
       - "Layer 3"
     description: "Visual configurable network simulation to illustrate Layer 2 and Layer 3 concepts (encapsulation, spanning tree, learning switches...)."
-    image: "/images/L2P-picture.png"
+    image: "/images/L2P-picture.webp"
     alt: "L2P screenshot"
     primaryAction:
       label: "Use Tool"
@@ -33,7 +33,7 @@ tools:
       - "LEO/GEO"
       - "Latency"
     description: "A linear-scale solar system and beyond, showing LEO/GEO orbits and deep-space communication latency."
-    image: "/images/TSF-picture.png"
+    image: "/images/TSF-picture.webp"
     alt: "The Signal Frontier screenshot"
     primaryAction:
       label: "Use Tool"
@@ -60,7 +60,7 @@ tools:
   - title: "Bienvenue en Fransse"
     category: "Experimental / Random"
     description: "Prepare for the French civil exam when applying for citizenship or a visa."
-    image: "/images/BEF.png"
+    image: "/images/BEF.webp"
     primaryAction:
       label: "Check it out"
       href: "https://jro.pages.unistra.fr/bienvenuenfransse/"
@@ -68,7 +68,7 @@ tools:
   - title: "Should I Grab the Coin?"
     category: "Experimental / Random"
     description: "Check whether grabbing a coin on the ground is worth your time."
-    image: "/images/SIGTC.png"
+    image: "/images/SIGTC.webp"
     primaryAction:
       label: "Check it out"
       href: "https://jro.pages.unistra.fr/shouldigrabthecoin/"  

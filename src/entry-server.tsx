@@ -1,6 +1,7 @@
 // @refresh reload
 import { createHandler, StartServer } from "@solidjs/start/server";
 
+// "async" waits for all content, so the static HTML is complete without JavaScript.
 export default createHandler(() => (
   <StartServer
     document={({ assets, children, scripts }) => (
@@ -19,4 +20,4 @@ export default createHandler(() => (
       </html>
     )}
   />
-));
+), { mode: "async" });

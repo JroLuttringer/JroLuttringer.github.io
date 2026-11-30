@@ -20,7 +20,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 2rem;
-  max-width: 1200px;
+  max-width: calc(1200px + 4rem);
   margin: 0 auto;
 }
 
@@ -136,13 +136,15 @@
     gap: 0;
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.2s ease-out, opacity 0.15s ease-out;
+    transition: max-height 0.2s ease-out, opacity 0.15s ease-out, visibility 0.2s;
     opacity: 0;
+    visibility: hidden; /* keep closed links out of the tab order */
   }
 
   .navbar-links.active {
     max-height: 500px;
     opacity: 1;
+    visibility: visible;
     padding: 0.75rem 2rem;
   }
 

@@ -1,7 +1,6 @@
 import { Title } from "@solidjs/meta";
 import "./activities.css";
 
-export const prerender = true;
 
 export default function Activities() {
   return (

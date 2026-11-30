@@ -1,8 +1,9 @@
-// src/lib/presentations.ts
+import yaml from "js-yaml";
+import raw from "../../data/presentations.yaml?raw"; // Vite raw import
 
 export interface Presentation {
   title: string;
-  date: string;
+  date: string; // ISO date, e.g. "2024-01-31"
   venue: string;
   description: string;
   slides: string;
@@ -13,46 +14,13 @@ export interface PresentationsData {
   misc: Presentation[];
 }
 
-// Presentations data - updated with actual data from presentations.yaml
-export const presentations: PresentationsData = {
-  scientific: [
-    {
-      title: "Tackling Complex Traffic-Engineering Problems in Wired Networks : An experimental and serendipitous approach",
-      date: "2024-01-31",
-      venue: "GDR RSD",
-      description: "Discovering a new DCLC algorithm for SR while trying to evaluate our own",
-      slides: "https://seafile.unistra.fr/f/a60d4c0153f54f4d9301/"
-    }
-  ],
-  misc: [
-    {
-      title: "Retour d'expérience sur les auditions en tant que jeune Maître de Conférences",
-      date: "2024-04-17",
-      venue: "Séminaire mentoring - GDR RSD",
-      description: "Comment préparer son audition pour le concours Maître de Conférences",
-      slides: "https://seafile.unistra.fr/f/e43c5bbafa814743b047/"
-    }
-  ]
-};
+export const presentations = yaml.load(raw) as PresentationsData;
 
-// Helper function to get all presentations sorted by date (newest first)
-export const getAllPresentations = (): Presentation[] => {
-  const allPresentations = [
-    ...presentations.scientific,
-    ...presentations.misc
-  ];
-  
-  return allPresentations.sort((a, b) => 
-    new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
-};
-
-// Helper function to format date
-export const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', { 
-    year: 'numeric', 
-    month: 'long', 
-    day: 'numeric' 
+// UTC so that the displayed day does not depend on the visitor's time zone
+export const formatDate = (dateString: string): string =>
+  new Date(dateString).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
   });
-};

@@ -14,13 +14,13 @@ journals:
   - title: "A Simple and General Operational Framework to Deploy Optimal Routes with Source Routing"
     year: 2025
     venue: "Transactions on Networking"
-    editor: "IEEE/ACM"
+    editor: "IEEE"
     authors:
       - "Quentin Bramas"
       - "Jean-Romain Luttringer"
       - "Pascal Mérindol"
     links:
-      doi: "https://doi.org/11.1109/TON.2025.3534332"
+      doi: "https://doi.org/10.1109/TON.2025.3534332"
       preprint: "https://arxiv.org/abs/2311.17769"
 
   - title: "Deploying Near-Optimal Delay-Constrained Paths with Segment Routing in Massive-Scale Networks"
@@ -42,17 +42,17 @@ journals:
   - title: "Let there be light: Revealing hidden MPLS tunnels with TNT"
     venue: "TNSM"
     editor: "IEEE"
-    year: 2019
+    year: 2020
     authors:
       - "Jean-Romain Luttringer"
       - "Yves Vanaubel"
       - "Pascal Mérindol"
-      - "Benoit Donnet"
       - "Jean-Jacques Pansiot"
+      - "Benoit Donnet"
     abstract: "This work introduces TNT, a tool for revealing MPLS tunnels in the Internet using advanced probing techniques."
     links:
-      doi: "https://doi.org/10.1109/TNSM.2019.2907242"
-      preprint: "https://arxiv.org/abs/1901.10156"
+      doi: "https://doi.org/10.1109/TNSM.2019.2962278"
+      preprint: "https://hal.science/hal-02993507/document"
 
 conferences:
   - title: "BA: Time-Travel Planning with Tenet Turnstiles"
@@ -91,7 +91,7 @@ conferences:
       - "Sébastien Tixeuil"
     links:
       doi: "https://doi.org/10.1007/978-3-031-44274-2_35"
-      Preprint : "https://hal.science/hal-03655239v2/document"
+      preprint: "https://hal.science/hal-03655239v2/document"
 
 
   - title: "A Fast-Convergence Routing of the Hot-Potato"
@@ -105,7 +105,7 @@ conferences:
       - "Pascal Mérindol"
     abstract: "The paper proposes a routing algorithm that achieves fast convergence in hot-potato routing scenarios."
     links:
-      doi: "https://doi.org/10.1109/INFOCOM42981.2021.9488845"
+      doi: "https://doi.org/10.1109/INFOCOM42981.2021.9488880"
       preprint: "https://arxiv.org/abs/2101.09002"
       slides: "https://seafile.unistra.fr/f/5e987c0979e64e54838e/"
 
@@ -122,7 +122,7 @@ conferences:
       - "Cristel Pelsser"
     abstract: "The paper discusses efficient algorithms for computing delay-constrained least-cost paths in Segment Routing networks."
     links:
-      doi: "https://doi.org/10.1109/NCA51143.2020.9306694"
+      doi: "https://doi.org/10.1109/NCA51143.2020.9306706"
       preprint: "https://arxiv.org/abs/2011.05191"
       slides: "https://seafile.unistra.fr/f/af558c463afd4c05a1c0/"
 
@@ -140,6 +140,7 @@ conferences:
     links:
       doi: "https://doi.org/10.23919/TMA.2019.8784525"
       OA Link: "https://tma.roc.cnam.fr/Proceedings/TMA_Paper_9.pdf"
+      preprint: "https://arxiv.org/abs/1901.10156"
     awards:
       - "Best Paper Award"
       - "Best Dataset Runner-up"
@@ -149,7 +150,7 @@ workshops:
 
 national_conferences:
   - title: 🥾 Le guide du routard temporel 🥾
-    venue: "AlGOTEL"
+    venue: "ALGOTEL"
     year: 2024
     authors:
       - "Quentin Bramas"
@@ -182,7 +183,7 @@ national_conferences:
     abstract: "This paper addresses the computation and deployment of multi-constrained paths using Segment Routing."
     links:
       OA Link: "https://hal.science/hal-03216327"
-      Slides: "https://seafile.unistra.fr/f/bd424ca1504145868dde/"
+      slides: "https://seafile.unistra.fr/f/bd424ca1504145868dde/"
     awards:
       - "Best Paper Award"
 
@@ -197,7 +198,7 @@ national_conferences:
     abstract: "The paper discusses strategies for anticipating IGP changes to optimize hot-potato routing."
     links:
       OA Link: "https://hal.science/hal-03221273"
-      Slides: https://seafile.unistra.fr/f/bfaf9cf9b92d47a7a618/
+      slides: https://seafile.unistra.fr/f/bfaf9cf9b92d47a7a618/
 
   - title: "La ROUTOURNE va tourner: le retour des tours de détours sous leurs plus beaux atours"
     venue: "ALGOTEL"
@@ -223,7 +224,7 @@ thesis:
       - "Jean-Romain Luttringer"
     abstract: "This thesis focuses on path computation in IP networks, addressing reliable hot-potato routing and multi-constrained tunnels."
     links:
-      url: "https://publication-theses.unistra.fr/public/theses_doctorat/2022/LUTTRINGER_Jean-Romain_2022_ED269.pdf"
+      PDF: "https://publication-theses.unistra.fr/public/theses_doctorat/2022/LUTTRINGER_Jean-Romain_2022_ED269.pdf"
       poster: "https://seafile.unistra.fr/f/b5c939c806214c118de0/"
       slides: "https://seafile.unistra.fr/f/c79e162a5ae347a0b964/"
     awards:
@@ -235,6 +236,6 @@ thesis:
     authors:
       - "Jean-Romain Luttringer"
     links: 
-      url: "https://clarinet.icube.unistra.fr/~merindol/uploads/Research/optic.pdf"
+      PDF: "https://clarinet.icube.unistra.fr/~merindol/uploads/Research/optic.pdf"
       slides: "https://seafile.unistra.fr/f/4e3662eb0e2d4de8b3f4/"
 

@@ -1,54 +1,30 @@
-# SolidStart
+# JroLuttringer.github.io
 
-Everything you need to build a Solid project, powered by [`solid-start`](https://start.solidjs.com);
+Personal academic website, built with [SolidStart](https://start.solidjs.com) and
+published as a fully static site on GitHub Pages.
 
-## Creating a project
+## Editing the content
 
-```bash
-# create a new project in the current directory
-npm init solid@latest
+- `data/*.yaml`: publications, presentations, courses, mentoring, tools
+- `src/routes/*.tsx`: the other pages (home, experience, projects, awards, activities)
+- `public/images/`: images
 
-# create a new project in my-app
-npm init solid@latest my-app
-```
+Adding `src/routes/foo.tsx` is enough to create and prerender the page `/foo`.
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Requires Node 22 or later.
 
 ```bash
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+## Building and deploying
 
-Solid apps are built with _presets_, which optimise your project for deployment to different environments.
+`npm run build` renders every page to a static HTML file in `.output/public`.
 
-By default, `npm run build` will generate a Node app that you can run with `npm start`. To use a different preset, add it to the `devDependencies` in `package.json` and specify in your `app.config.js`.
-
-## This project was created with the [Solid CLI](https://solid-cli.netlify.app)
-
-
-## Deployment Memo: GitHub Pages
-
-To deploy this site to GitHub Pages:
-
-1. **Build the site:**
-	```bash
-	npm run build
-	```
-
-2. **Deploy to GitHub Pages:**
-	```bash
-	npx gh-pages --dotfiles -d docs
-	```
-
-3. **Push to your repository** (if needed):
-	```bash
-	git push
-	```
-
-
+```bash
+npm run deploy   # builds, then publishes .output/public to the gh-pages branch
+git push         # publishes the sources
+```
