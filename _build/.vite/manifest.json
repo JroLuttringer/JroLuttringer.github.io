@@ -1,97 +1,74 @@
 {
-  "_HttpStatusCode-DjTx85av.js": {
-    "file": "assets/HttpStatusCode-DjTx85av.js",
-    "name": "HttpStatusCode"
-  },
-  "_Navbar-BPe__7pR.js": {
-    "file": "assets/Navbar-BPe__7pR.js",
-    "name": "Navbar",
+  "_components-9pXDkLPF.js": {
+    "file": "assets/components-9pXDkLPF.js",
+    "name": "components",
     "imports": [
-      "_web-YBJNgLqY.js"
-    ],
-    "css": [
-      "assets/Navbar-DlyHgZeu.css"
+      "_index-Bt17R3W-.js"
     ]
   },
-  "_Navbar-DlyHgZeu.css": {
-    "file": "assets/Navbar-DlyHgZeu.css",
-    "src": "_Navbar-DlyHgZeu.css"
-  },
-  "_index-DCoksHYJ.js": {
-    "file": "assets/index-DCoksHYJ.js",
-    "name": "index",
-    "imports": [
-      "_web-YBJNgLqY.js"
-    ]
+  "_index-Bt17R3W-.js": {
+    "file": "assets/index-Bt17R3W-.js",
+    "name": "index"
   },
   "_js-yaml-mbYHt68G.js": {
     "file": "assets/js-yaml-mbYHt68G.js",
     "name": "js-yaml"
   },
-  "_web-YBJNgLqY.js": {
-    "file": "assets/web-YBJNgLqY.js",
-    "name": "web"
+  "_preload-helper-ug3pwPZ1.js": {
+    "file": "assets/preload-helper-ug3pwPZ1.js",
+    "name": "preload-helper"
+  },
+  "node_modules/chart.js/dist/chart.js": {
+    "file": "assets/chart-BaIULsZS.js",
+    "name": "chart",
+    "src": "node_modules/chart.js/dist/chart.js",
+    "isDynamicEntry": true
   },
   "src/routes/[...404].tsx?pick=default&pick=$css": {
-    "file": "assets/_...404_-yajgOG1I.js",
+    "file": "assets/_...404_-BD5LaKtZ.js",
     "name": "_...404_",
     "src": "src/routes/[...404].tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js",
-      "_HttpStatusCode-DjTx85av.js"
-    ]
-  },
-  "src/routes/about.tsx?pick=default&pick=$css": {
-    "file": "assets/about-mS_SJX19.js",
-    "name": "about",
-    "src": "src/routes/about.tsx?pick=default&pick=$css",
-    "isEntry": true,
-    "isDynamicEntry": true,
-    "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
+      "_index-Bt17R3W-.js",
+      "_components-9pXDkLPF.js"
     ]
   },
   "src/routes/activities.tsx?pick=default&pick=$css": {
-    "file": "assets/activities-CnCLZJGZ.js",
+    "file": "assets/activities-BFn3mhA8.js",
     "name": "activities",
     "src": "src/routes/activities.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
+      "_index-Bt17R3W-.js"
     ],
     "css": [
       "assets/activities-CcJAvXi0.css"
     ]
   },
   "src/routes/awards.tsx?pick=default&pick=$css": {
-    "file": "assets/awards-CRIz3wRH.js",
+    "file": "assets/awards-BmhDUZSj.js",
     "name": "awards",
     "src": "src/routes/awards.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
+      "_index-Bt17R3W-.js"
     ],
     "css": [
       "assets/awards-Cylkwt9v.css"
     ]
   },
   "src/routes/courses.tsx?pick=default&pick=$css": {
-    "file": "assets/courses-CN5fv9xM.js",
+    "file": "assets/courses-BqzqqzDD.js",
     "name": "courses",
     "src": "src/routes/courses.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js",
+      "_index-Bt17R3W-.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
@@ -99,53 +76,39 @@
     ]
   },
   "src/routes/experience.tsx?pick=default&pick=$css": {
-    "file": "assets/experience-C-yXQvga.js",
+    "file": "assets/experience-B_4-2Mp1.js",
     "name": "experience",
     "src": "src/routes/experience.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
+      "_index-Bt17R3W-.js"
     ],
     "css": [
       "assets/experience-CaNDaddT.css"
     ]
   },
   "src/routes/index.tsx?pick=default&pick=$css": {
-    "file": "assets/index-IaT3LzKT.js",
+    "file": "assets/index-tSQbLt0w.js",
     "name": "index",
     "src": "src/routes/index.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
+      "_index-Bt17R3W-.js"
     ],
     "css": [
       "assets/index-C8AgIi_E.css"
     ]
   },
-  "src/routes/layout.tsx?pick=default&pick=$css": {
-    "file": "assets/layout-CHCHldrn.js",
-    "name": "layout",
-    "src": "src/routes/layout.tsx?pick=default&pick=$css",
-    "isEntry": true,
-    "isDynamicEntry": true,
-    "imports": [
-      "_web-YBJNgLqY.js",
-      "_Navbar-BPe__7pR.js"
-    ]
-  },
   "src/routes/mentoring.tsx?pick=default&pick=$css": {
-    "file": "assets/mentoring-Ct8rPwC2.js",
+    "file": "assets/mentoring-B9Bo494P.js",
     "name": "mentoring",
     "src": "src/routes/mentoring.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js",
+      "_index-Bt17R3W-.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
@@ -153,78 +116,59 @@
     ]
   },
   "src/routes/presentations.tsx?pick=default&pick=$css": {
-    "file": "assets/presentations-DaQujRz0.js",
+    "file": "assets/presentations-CEs3z9Sn.js",
     "name": "presentations",
     "src": "src/routes/presentations.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
+      "_index-Bt17R3W-.js",
+      "_js-yaml-mbYHt68G.js",
+      "_components-9pXDkLPF.js"
     ],
     "css": [
       "assets/presentations-D1ydV1n0.css"
     ]
   },
   "src/routes/projects.tsx?pick=default&pick=$css": {
-    "file": "assets/projects-D3auQD4Y.js",
+    "file": "assets/projects-BMg5U3gM.js",
     "name": "projects",
     "src": "src/routes/projects.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
+      "_index-Bt17R3W-.js"
     ],
     "css": [
       "assets/projects-SiJ-pLhS.css"
     ]
   },
   "src/routes/publications.tsx?pick=default&pick=$css": {
-    "file": "assets/publications-D1V9vWVC.js",
+    "file": "assets/publications-BrBuj9-k.js",
     "name": "publications",
     "src": "src/routes/publications.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_js-yaml-mbYHt68G.js",
-      "_index-DCoksHYJ.js"
+      "_preload-helper-ug3pwPZ1.js",
+      "_index-Bt17R3W-.js",
+      "_js-yaml-mbYHt68G.js"
+    ],
+    "dynamicImports": [
+      "node_modules/chart.js/dist/chart.js"
     ],
     "css": [
       "assets/publications-BQsFEQRw.css"
     ]
   },
-  "src/routes/root.tsx?pick=default&pick=$css": {
-    "file": "assets/root-DnnNmorS.js",
-    "name": "root",
-    "src": "src/routes/root.tsx?pick=default&pick=$css",
-    "isEntry": true,
-    "isDynamicEntry": true,
-    "imports": [
-      "_web-YBJNgLqY.js"
-    ]
-  },
-  "src/routes/tools-materials.tsx?pick=default&pick=$css": {
-    "file": "assets/tools-materials-uQ1LogEZ.js",
-    "name": "tools-materials",
-    "src": "src/routes/tools-materials.tsx?pick=default&pick=$css",
-    "isEntry": true,
-    "isDynamicEntry": true,
-    "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js"
-    ]
-  },
   "src/routes/tools.tsx?pick=default&pick=$css": {
-    "file": "assets/tools-B3khorky.js",
+    "file": "assets/tools-46g8Sio1.js",
     "name": "tools",
     "src": "src/routes/tools.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_index-DCoksHYJ.js",
+      "_index-Bt17R3W-.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
@@ -232,35 +176,30 @@
     ]
   },
   "virtual:$vinxi/handler/client": {
-    "file": "assets/client-yZUGnFaR.js",
+    "file": "assets/client-D8orIBMT.js",
     "name": "client",
     "src": "virtual:$vinxi/handler/client",
     "isEntry": true,
     "imports": [
-      "_web-YBJNgLqY.js",
-      "_Navbar-BPe__7pR.js",
-      "_index-DCoksHYJ.js",
-      "_HttpStatusCode-DjTx85av.js"
+      "_index-Bt17R3W-.js",
+      "_preload-helper-ug3pwPZ1.js",
+      "_components-9pXDkLPF.js"
     ],
     "dynamicImports": [
-      "src/routes/[...404].tsx?pick=default&pick=$css",
-      "src/routes/about.tsx?pick=default&pick=$css",
       "src/routes/activities.tsx?pick=default&pick=$css",
       "src/routes/awards.tsx?pick=default&pick=$css",
       "src/routes/courses.tsx?pick=default&pick=$css",
       "src/routes/experience.tsx?pick=default&pick=$css",
       "src/routes/index.tsx?pick=default&pick=$css",
-      "src/routes/layout.tsx?pick=default&pick=$css",
       "src/routes/mentoring.tsx?pick=default&pick=$css",
       "src/routes/presentations.tsx?pick=default&pick=$css",
       "src/routes/projects.tsx?pick=default&pick=$css",
       "src/routes/publications.tsx?pick=default&pick=$css",
-      "src/routes/root.tsx?pick=default&pick=$css",
-      "src/routes/tools-materials.tsx?pick=default&pick=$css",
-      "src/routes/tools.tsx?pick=default&pick=$css"
+      "src/routes/tools.tsx?pick=default&pick=$css",
+      "src/routes/[...404].tsx?pick=default&pick=$css"
     ],
     "css": [
-      "assets/client-BlQlmh7d.css"
+      "assets/client-OR1p4_40.css"
     ]
   }
 }
