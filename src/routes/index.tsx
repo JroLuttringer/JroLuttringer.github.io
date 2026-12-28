@@ -1,181 +1,155 @@
 import { Title } from "@solidjs/meta";
 import { A } from "@solidjs/router";
-import { createSignal, For, Show } from "solid-js";
+import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { mountTopology } from "~/components/topology";
+import { courses } from "~/lib/courses";
 import { projects } from "~/lib/projects";
 import { allPublications } from "~/lib/publications";
+import { quotes } from "~/lib/quotes";
 import { tools } from "~/lib/tools";
 import "./index.css";
 
-// Marked "selected: true" in data/publications.yaml and data/tools.yaml
+// Marked "selected: true" in data/publications.yaml
 const selectedPapers = allPublications.filter((pub) => pub.selected).sort((a, b) => b.year - a.year);
-const selectedTools = tools.filter((tool) => tool.selected);
 
-// Shown next to the email buttons
+// Shown next to the email button
 const profiles = [{ label: "ORCID", href: "https://orcid.org/0000-0002-1809-7723" }];
+
+// Like on a road sign: where to go, and how much there is
+const destinations = [
+  { href: "/publications", label: "Publications", via: "Routing, traffic engineering, measurements, time travel", count: allPublications.length },
+  { href: "/research", label: "Research", via: `${projects.map((p) => p.acronym).join(", ")}, talks and awards`, count: projects.length },
+  { href: "/teaching", label: "Teaching", via: "Courses, materials, TER subjects, students", count: courses.currentCourses.length + courses.previousCourses.length },
+  { href: "/tools", label: "Tools", via: tools.filter((tool) => tool.selected).map((tool) => tool.title).join(", ") + " and others", count: tools.length },
+  { href: "/about", label: "About", via: "Experience, education, activities" },
+];
 
 export default function Home() {
   const [emailRevealed, setEmailRevealed] = createSignal(false);
-  const emailAddress = () => {
-    const user = ["jr", ".", "luttringer"].join("");
-    const domain = ["unistra", ".", "fr"].join("");
-    return `${user}@${domain}`;
-  };
-  const obfuscatedEmail = () => ["jr", "[dot]", "luttringer", "[at]", "unistra", "[dot]", "fr"].join(" ");
-
-  const revealEmail = () => setEmailRevealed(true);
+  const emailAddress = () => ["jr", ".", "luttringer", "@", "unistra", ".", "fr"].join("");
+  const obfuscatedEmail = "jr [dot] luttringer [at] unistra [dot] fr";
   const openEmail = () => {
     setEmailRevealed(true);
     window.location.href = `mailto:${emailAddress()}`;
   };
 
+  const [delivery, setDelivery] = createSignal({ quote: quotes[0], hops: 0 });
+  const [status, setStatus] = createSignal({ cuts: 0, reachable: true });
+  const [paused, setPaused] = createSignal(false);
+  let stage!: HTMLDivElement;
+  let topology: ReturnType<typeof mountTopology> | undefined;
+
+  onMount(() => {
+    topology = mountTopology(stage, "/images/jro-pic.jpg", quotes, {
+      onDeliver: (quote, hops) => setDelivery({ quote, hops }),
+      onStatus: setStatus,
+    });
+  });
+  onCleanup(() => topology?.destroy());
+
+  const togglePaused = () => {
+    setPaused(!paused());
+    topology?.setPaused(paused());
+  };
+
+  const statusText = () => {
+    const { cuts, reachable } = status();
+    if (!reachable) return "Destination unreachable. No opinion can get to him.";
+    if (cuts === 0) return "Click a link to cut it, or a colleague to hear from them.";
+    return `${cuts} ${cuts === 1 ? "link" : "links"} cut, still routing.`;
+  };
+
   return (
-    <div>
+    <div class="home">
       <Title>Jean-Romain Luttringer - Academic Portfolio</Title>
 
-      <header class="profile">
-        <img
-          src="/images/jro-pic.jpg"
-          alt="Jean-Romain Luttringer"
-          class="profile-photo"
-          width="270"
-          height="270"
-        />
-        <div>
-          <h1>Jean-Romain Luttringer</h1>
-          <p class="profile-role">Assistant Professor at the University of Strasbourg</p>
-          <p class="profile-affiliation">
-            <span>IUT Robert Schuman, CS Department</span>
-            <span>ICube Laboratory, Network Research Group</span>
-          </p>
-          <div class="profile-contact">
-            <button type="button" class="button button-primary" onClick={openEmail}>
-              Email me
-            </button>
-            <Show
-              when={emailRevealed()}
-              fallback={
-                <button type="button" class="button" onClick={revealEmail}>
-                  Show address
-                </button>
-              }
-            >
-              <p class="contact-address" aria-label="Email address">
-                {obfuscatedEmail()}
-              </p>
-            </Show>
-            <For each={profiles}>
-              {(profile) => (
-                <a class="profile-link" href={profile.href} target="_blank" rel="me noopener noreferrer">
-                  {profile.label}
-                </a>
-              )}
-            </For>
+      <header class="hero">
+        <h1>Jean-Romain Luttringer</h1>
+
+        <div class="hero-text">
+          <figure class="quote">
+            <blockquote>“{delivery().quote.text}”</blockquote>
+            <figcaption>
+              {delivery().quote.signature}
+              <Show when={delivery().hops}>
+                <span class="quote-hops">delivered in {delivery().hops} hops</span>
+              </Show>
+            </figcaption>
+          </figure>
+
+          <div class="identity">
+            <p class="identity-role">Assistant Professor at the University of Strasbourg</p>
+            <p>
+              IUT Robert Schuman, CS Department
+              <br />
+              ICube Laboratory, Network Research Group
+            </p>
+            <p class="contact">
+              <Show when={emailRevealed()} fallback={<button type="button" onClick={openEmail}>Email me</button>}>
+                <span>{obfuscatedEmail}</span>
+              </Show>
+              <For each={profiles}>
+                {(profile) => (
+                  <a href={profile.href} target="_blank" rel="me noopener noreferrer">
+                    {profile.label}
+                  </a>
+                )}
+              </For>
+            </p>
           </div>
-          <p class="biography">
-            My work focuses on <strong>routing and network discovery</strong>, from inter-domain routing to intra-domain traffic
-            engineering, programmable networks and Internet topology discovery. My courses cover computer networks, routing protocols,
-            software development, CI/CD, and network programming.
-          </p>
+        </div>
+
+        <div class="topology" ref={stage} />
+        <div class="topology-bar">
+          <p class="topology-status" classList={{ unreachable: !status().reachable }}>{statusText()}</p>
+          <Show when={status().cuts > 0}>
+            <button type="button" onClick={() => topology?.repair()}>Repair</button>
+          </Show>
+          <button type="button" class="topology-pause" onClick={togglePaused}>
+            {paused() ? "Play" : "Pause"}
+          </button>
         </div>
       </header>
 
-      <section class="row home-row">
-        <h2>What colleagues say</h2>
-        <div class="reviews">
-          <figure>
-            <blockquote>“Sometimes has intuitions that can sometimes prove useful”</blockquote>
-            <figcaption>Very esteemed colleague</figcaption>
-          </figure>
-          <figure>
-            <blockquote>“Almost as competent as he is funny”</blockquote>
-            <figcaption>Esteemed colleague</figcaption>
-          </figure>
-          <figure>
-            <blockquote>“Just shy of being interesting”</blockquote>
-            <figcaption>Very esteemed colleague</figcaption>
-          </figure>
-          <figure>
-            <blockquote>“You’re the only one working around here”</blockquote>
-            <figcaption>W. (context irrelevant)</figcaption>
-          </figure>
-          <figure>
-            <blockquote>“You’re the best colleague-type human in the entire universe”</blockquote>
-            <figcaption>W. (he’s a fan)</figcaption>
-          </figure>
-        </div>
+      <section class="statement">
+        <p class="statement-lead">
+          I study how networks choose their paths, what happens when those paths break, and how to map the parts that stay hidden.
+        </p>
+        <p>
+          I also teach computer networks, routing protocols, software development, CI/CD, and network programming.
+        </p>
       </section>
 
-      <section class="row home-row">
-        <div class="home-label">
-          <h2>Selected papers</h2>
-          <A href="/publications">All publications</A>
-        </div>
-        <div class="home-papers">
-          <For each={selectedPapers}>
-            {(paper) => (
-              <article>
-                <h3>
-                  <A href={`/publications#${paper.id}`}>{paper.title}</A>
-                </h3>
-                <p>
-                  {paper.venue}, {paper.year}
-                  <Show when={paper.awards?.length}>
-                    <strong class="home-awards">{paper.awards!.join(", ")}</strong>
-                  </Show>
-                </p>
-              </article>
-            )}
-          </For>
-        </div>
+      <section class="papers">
+        <h2>Three papers to start with</h2>
+        <For each={selectedPapers}>
+          {(paper) => (
+            <article>
+              <h3>
+                <A href={`/publications#${paper.id}`}>{paper.title}</A>
+              </h3>
+              <p>
+                {paper.venue}, {paper.year}
+              </p>
+              <Show when={paper.awards?.length}>
+                <p>{paper.awards!.join(", ")}</p>
+              </Show>
+            </article>
+          )}
+        </For>
       </section>
 
-      <section class="row home-row">
-        <div class="home-label">
-          <h2>Projects</h2>
-          <A href="/research">All research</A>
-        </div>
-        <div class="home-projects">
-          <For each={projects}>
-            {(project) => (
-              <article>
-                <h3>
-                  <a href={`https://${project.website}`} target="_blank" rel="noopener noreferrer">
-                    {project.acronym}
-                  </a>
-                  <span class="home-note">
-                    {project.funding}, {project.role.toLowerCase()}
-                  </span>
-                </h3>
-                <p>{project.summary}</p>
-              </article>
-            )}
-          </For>
-        </div>
-      </section>
-
-      <section class="row home-row">
-        <div class="home-label">
-          <h2>Tools</h2>
-          <A href="/tools">All tools</A>
-        </div>
-        <div class="home-tools">
-          <For each={selectedTools}>
-            {(tool) => (
-              <article>
-                <img src={tool.image} alt="" />
-                <div>
-                  <h3>
-                    <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
-                      {tool.title}
-                    </a>
-                  </h3>
-                  <p>{tool.summary ?? tool.description}</p>
-                </div>
-              </article>
-            )}
-          </For>
-        </div>
-      </section>
+      <nav class="sign" aria-label="Pages">
+        <For each={destinations}>
+          {(destination) => (
+            <A href={destination.href}>
+              <span class="sign-name">{destination.label}</span>
+              <span class="sign-via">{destination.via}</span>
+              <span class="sign-count">{destination.count}</span>
+            </A>
+          )}
+        </For>
+      </nav>
     </div>
   );
 }

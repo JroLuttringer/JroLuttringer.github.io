@@ -11,17 +11,22 @@
   --color-surface-alt: #f3f5f7;
 
   /* Text */
-  --color-text: #17232e;
-  --color-text-secondary: #44525f;
-  --color-text-muted: #5f6d79;
+  --color-text: #0f2138;
+  --color-text-secondary: #42536a;
+  --color-text-muted: #5c6b80;
 
-  /* Accent: the orange of the favicon. The darker one is for text (contrast). */
-  --color-accent: #e8622a;
-  --color-link: #b4430f;
+  /* The blue of motorway signs, which the Overpass typeface also comes from */
+  --color-blue: #0b4da2;
+  --color-on-blue-muted: #c3d7f2;
+  --color-accent: var(--color-blue);
+  --color-link: var(--color-blue);
+
+  /* Orange is kept for the hot potato, and what reacts to the pointer on blue */
+  --color-potato: #ff8a3d;
 
   /* Lines */
   --color-border: #dbe1e6;
-  --color-border-strong: #17232e;
+  --color-border-strong: #0f2138;
 
   /* Publication types (distinguishable with colour-vision deficiencies) */
   --color-pub-journals: #d9601f;
@@ -36,7 +41,7 @@
   --text-base: 1.0625rem;
   --text-lg: 1.1875rem;
   --text-xl: 1.5rem;
-  --text-xxl: 2.5rem;
+  --text-xxl: 4rem;
 
   /* Layout: every page shares these two columns */
   --page-width: 1080px;
@@ -44,6 +49,7 @@
   --col-label: 12rem;
   --col-gap: 2.5rem;
   --navbar-height: 4rem;
+  --main-top: 3rem;
 }
 
 html {
@@ -57,10 +63,11 @@ body {
   margin: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
+  overflow-x: clip; /* full-width blue bands */
 }
 
 ::selection {
-  background-color: #fbdccd;
+  background-color: #ffcfae;
 }
 
 a {
@@ -93,7 +100,7 @@ input {
 main {
   max-width: calc(var(--page-width) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: 3.5rem var(--page-gutter) 5rem;
+  padding: var(--main-top) var(--page-gutter) 6rem;
 }
 
 h1, h2, h3, p {
@@ -102,9 +109,9 @@ h1, h2, h3, p {
 
 h1 {
   font-size: var(--text-xxl);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 h2 {
@@ -121,20 +128,23 @@ h3 {
   text-wrap: pretty;
 }
 
-/* ── Page heading ── */
+/* ── Page heading: a full-width blue band ── */
 .page-heading {
-  margin-bottom: 3rem;
+  margin: calc(-1 * var(--main-top)) calc(50% - 50vw) 3rem;
+  padding: 3rem calc(50vw - 50%) 2.5rem;
+  background-color: var(--color-blue);
+  color: #ffffff;
 }
 
 .page-summary {
-  margin-top: 0.75rem;
+  margin-top: 1rem;
   max-width: 68ch;
+  color: var(--color-on-blue-muted);
   text-wrap: pretty;
-  color: var(--color-text-secondary);
 }
 
 .page-heading.page-heading-with-nav {
-  margin-bottom: 1rem;
+  margin-bottom: 0;
 }
 
 /* ── Sections ── */
@@ -246,15 +256,18 @@ h3 {
 
 @media (max-width: 720px) {
   :root {
-    --text-xxl: 2rem;
+    --text-xxl: 2.75rem;
+    --main-top: 2rem;
     --page-gutter: 1.25rem;
   }
 
   main {
-    padding-top: 2rem;
+    padding-bottom: 4rem;
   }
 
   .page-heading {
+    padding-top: 2rem;
+    padding-bottom: 1.75rem;
     margin-bottom: 2.25rem;
   }
 

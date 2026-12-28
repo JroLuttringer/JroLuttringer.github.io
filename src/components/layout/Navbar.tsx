@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import { A, useLocation } from "@solidjs/router";
 import "./Navbar.css";
 
@@ -27,9 +27,18 @@ export default function Navbar() {
   return (
     <nav class="navbar">
       <div class="navbar-container">
-        <A href="/" class="logo-link">
-          <img src="/images/favicon.svg" alt="" />
-          Jean-Romain Luttringer
+        <A href="/" class="logo-link" aria-label="Jean-Romain Luttringer, home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true">
+            <path d="M12 5L4.5 14M12 5l7.5 9M4.5 14L12 20M19.5 14L12 20M4.5 14h15" />
+            <g fill="#0b4da2">
+              <circle cx="4.5" cy="14" r="2.6" />
+              <circle cx="19.5" cy="14" r="2.6" />
+              <circle cx="12" cy="20" r="2.6" />
+            </g>
+            <circle cx="12" cy="5" r="3" fill="#ff8a3d" stroke="none" />
+          </svg>
+          {/* The home page already displays the name in full size */}
+          <Show when={location.pathname !== "/"}>Jean-Romain Luttringer</Show>
         </A>
 
         <button

@@ -1,160 +1,373 @@
-/* The photo column has the same width as the label column of the rows below */
-.profile {
+/* ── Hero: one blue field with the name, a quote and the network ── */
+.hero {
+  margin: calc(-1 * var(--main-top)) calc(50% - 50vw) 0;
+  padding: clamp(1.5rem, 4vh, 3rem) calc(50vw - 50%) 1.75rem;
+  background-color: var(--color-blue);
+  color: #ffffff;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 8.4vw, 5.9rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.hero-text {
   display: grid;
-  grid-template-columns: var(--col-label) minmax(0, 1fr);
-  column-gap: var(--col-gap);
-  align-items: start;
-  margin-bottom: 1.75rem;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: 1.5rem 4rem;
+  margin-top: clamp(1rem, 3vh, 2rem);
 }
 
-.profile-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
+.hero button,
+.hero .contact a {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }
 
-.profile-role {
-  margin: 0.8rem 0 0.35rem;
-  font-size: var(--text-lg);
-  font-weight: 600;
+.hero button:hover,
+.hero .contact a:hover {
+  text-decoration-color: var(--color-potato);
 }
 
-.profile-affiliation {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1.75rem;
-  color: var(--color-text-secondary);
+.hero :focus-visible {
+  outline-color: #ffffff;
 }
 
-.profile-contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.contact-address {
-  color: var(--color-text-secondary);
-}
-
-.home-row {
-  padding: 1.4rem 0;
-}
-
-.home-row h2 {
-  font-size: var(--text-lg);
-  line-height: 1.5;
-}
-
-.biography {
-  max-width: 72ch;
-  margin-top: 1.1rem;
-}
-
-.profile-link {
-  margin-left: 0.5rem;
-  font-weight: 600;
-}
-
-/* ── Selection of papers, projects and tools ── */
-.home-label a {
-  font-size: var(--text-sm);
-}
-
-.home-row article p {
-  color: var(--color-text-secondary);
-}
-
-.home-row h3 a {
-  color: var(--color-text);
-}
-
-.home-row h3 a:hover {
-  color: var(--color-link);
-}
-
-.home-note {
-  margin-left: 0.6rem;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  font-weight: 400;
-}
-
-.home-awards {
-  margin-left: 0.75rem;
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-.home-papers {
-  display: grid;
-  gap: 0.8rem;
-}
-
-.home-projects,
-.home-tools {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
-}
-
-.home-tools article {
-  display: flex;
-  gap: 1rem;
-}
-
-.home-tools img {
-  flex: none;
-  width: 8.5rem;
-  height: 5.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  object-fit: cover;
-}
-
-.reviews {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem 2rem;
-}
-
-.reviews figure {
+.quote {
+  min-height: 7.4rem; /* two lines and the signature: nothing moves when it changes */
   margin: 0;
 }
 
-.reviews blockquote {
-  margin: 0 0 0.2rem;
-  font-style: italic;
-  line-height: 1.45;
+.quote blockquote {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-.reviews figcaption {
-  color: var(--color-text-muted);
+.quote figcaption {
+  margin-top: 0.6rem;
+}
+
+.quote-hops {
+  margin-left: 0.75rem;
+  color: var(--color-on-blue-muted);
+}
+
+.identity {
+  color: var(--color-on-blue-muted);
+}
+
+.identity-role {
+  text-wrap: balance;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Network ── */
+.topology {
+  aspect-ratio: 3;
+  margin-top: 1rem;
+}
+
+.topology svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.link,
+.colleague {
+  cursor: pointer;
+}
+
+.link:focus,
+.colleague:focus {
+  outline: none;
+}
+
+.link-target {
+  stroke: transparent;
+  stroke-width: 30;
+}
+
+.link-line {
+  stroke: #5d8fd0;
+  stroke-width: 4;
+  transition: stroke 0.2s;
+}
+
+.link.on-path .link-line {
+  stroke: #ffffff;
+  stroke-width: 6;
+}
+
+.link:hover .link-line,
+.link:focus-visible .link-line {
+  stroke: var(--color-potato);
+}
+
+.link.cut .link-line {
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+}
+
+.link-cut {
+  display: none;
+}
+
+.link.cut .link-cut {
+  display: block;
+}
+
+.link-cut circle {
+  fill: var(--color-blue);
+}
+
+.link-cut path {
+  stroke: var(--color-potato);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.router {
+  fill: var(--color-blue);
+  stroke: #ffffff;
+  stroke-width: 4;
+  pointer-events: none;
+}
+
+.colleague circle {
+  fill: #ffffff;
+}
+
+.colleague text {
+  fill: #ffffff;
+  stroke: var(--color-blue);
+  stroke-width: 6;
+  paint-order: stroke;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.colleague:hover circle,
+.colleague:focus-visible circle {
+  fill: var(--color-potato);
+}
+
+.me {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 6;
+}
+
+.me.received {
+  animation: received 0.9s ease-out;
+}
+
+@keyframes received {
+  from {
+    stroke: var(--color-potato);
+    stroke-width: 22;
+  }
+}
+
+.potato {
+  pointer-events: none;
+}
+
+.potato path {
+  fill: var(--color-potato);
+}
+
+.potato .potato-eyes {
+  fill: none;
+  stroke: #8a3a06;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.topology-bar {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1rem;
   font-size: var(--text-sm);
 }
 
+.topology-status {
+  color: var(--color-on-blue-muted);
+}
+
+.topology-status.unreachable {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.topology-pause {
+  margin-left: auto;
+}
+
+/* ── What I do ── */
+.statement {
+  padding: 7rem 0 0;
+}
+
+.statement-lead {
+  max-width: 24em;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+/* ── Papers ── */
+.papers {
+  padding: 7rem 0;
+}
+
+.papers h2 {
+  margin-bottom: 2.5rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.papers article + article {
+  margin-top: 2.75rem;
+}
+
+.papers h3 {
+  max-width: 30em;
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.papers article p {
+  color: var(--color-text-secondary);
+}
+
+/* ── Road sign ── */
+.sign {
+  padding: 0.9rem 2.5rem 0.7rem;
+  border-radius: 20px;
+  background-color: var(--color-blue);
+  box-shadow: inset 0 0 0 7px var(--color-blue), inset 0 0 0 11px #ffffff;
+}
+
+.sign a {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.1rem 0.5rem 0.7rem;
+  color: #ffffff;
+}
+
+.sign a + a {
+  border-top: 2px solid #3d74bf;
+}
+
+.sign-name,
+.sign-count {
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.sign-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.sign-via {
+  color: var(--color-on-blue-muted);
+}
+
+.sign a:hover {
+  text-decoration: none;
+}
+
+.sign a:hover .sign-name {
+  text-decoration: underline;
+  text-decoration-color: var(--color-potato);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.18em;
+}
+
+.sign a:focus-visible {
+  outline-color: #ffffff;
+}
+
 @media (max-width: 720px) {
-  .profile {
+  .hero h1 {
+    font-size: clamp(2.6rem, 13.5vw, 4.5rem);
+  }
+
+  .hero-text {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.5rem;
-    margin-bottom: 2.25rem;
   }
 
-  .profile-photo {
-    width: 9rem;
+  .identity {
+    order: -1;
   }
 
-  .home-row {
-    row-gap: 0.75rem;
-    padding: 1.5rem 0;
+  .quote {
+    min-height: 9rem;
+    margin-top: 1rem;
   }
 
-  .home-projects,
-  .home-tools,
-  .reviews {
-    grid-template-columns: minmax(0, 1fr);
+  .topology {
+    aspect-ratio: 0.7;
+    margin-top: 1.5rem;
+  }
+
+  .topology-bar {
+    flex-wrap: wrap;
+  }
+
+  .statement {
+    padding-top: 4.5rem;
+  }
+
+  .papers {
+    padding: 4.5rem 0;
+  }
+
+  .sign {
+    padding: 0.9rem 1.4rem 0.7rem;
+  }
+
+  .sign a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+  }
+
+  .sign-via {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 }
