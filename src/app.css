@@ -21,8 +21,8 @@
   --color-accent: var(--color-blue);
   --color-link: var(--color-blue);
 
-  /* Orange is kept for the hot potato, and what reacts to the pointer on blue */
-  --color-potato: #ff8a3d;
+  /* Orange is kept for the packets of the home page, and what reacts to the pointer on blue */
+  --color-packet: #ff8a3d;
 
   /* Lines */
   --color-border: #dbe1e6;

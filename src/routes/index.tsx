@@ -1,7 +1,7 @@
 import { Title } from "@solidjs/meta";
 import { A } from "@solidjs/router";
 import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { mountTopology } from "~/components/topology";
+import { mountTopology, type TopologyStatus } from "~/components/topology";
 import { courses } from "~/lib/courses";
 import { projects } from "~/lib/projects";
 import { allPublications } from "~/lib/publications";
@@ -33,17 +33,13 @@ export default function Home() {
     window.location.href = `mailto:${emailAddress()}`;
   };
 
-  const [delivery, setDelivery] = createSignal({ quote: quotes[0], hops: 0 });
-  const [status, setStatus] = createSignal({ cuts: 0, reachable: true });
+  const [status, setStatus] = createSignal<TopologyStatus>({ cuts: 0, hops: 4 });
   const [paused, setPaused] = createSignal(false);
   let stage!: HTMLDivElement;
   let topology: ReturnType<typeof mountTopology> | undefined;
 
   onMount(() => {
-    topology = mountTopology(stage, "/images/jro-pic.jpg", quotes, {
-      onDeliver: (quote, hops) => setDelivery({ quote, hops }),
-      onStatus: setStatus,
-    });
+    topology = mountTopology(stage, setStatus);
   });
   onCleanup(() => topology?.destroy());
 
@@ -53,10 +49,10 @@ export default function Home() {
   };
 
   const statusText = () => {
-    const { cuts, reachable } = status();
-    if (!reachable) return "Destination unreachable. No opinion can get to him.";
-    if (cuts === 0) return "Click a link to cut it, or a colleague to hear from them.";
-    return `${cuts} ${cuts === 1 ? "link" : "links"} cut, still routing.`;
+    const { cuts, hops } = status();
+    if (!hops) return "No route left. Even routing has its limits.";
+    if (cuts === 0) return "Click a link to cut it.";
+    return `${cuts} ${cuts === 1 ? "link" : "links"} cut, rerouted in ${hops} hops.`;
   };
 
   return (
@@ -67,16 +63,7 @@ export default function Home() {
         <h1>Jean-Romain Luttringer</h1>
 
         <div class="hero-text">
-          <figure class="quote">
-            <blockquote>“{delivery().quote.text}”</blockquote>
-            <figcaption>
-              {delivery().quote.signature}
-              <Show when={delivery().hops}>
-                <span class="quote-hops">delivered in {delivery().hops} hops</span>
-              </Show>
-            </figcaption>
-          </figure>
-
+          <img src="/images/jro-pic.jpg" alt="Jean-Romain Luttringer" width="270" height="270" />
           <div class="identity">
             <p class="identity-role">Assistant Professor at the University of Strasbourg</p>
             <p>
@@ -99,25 +86,42 @@ export default function Home() {
           </div>
         </div>
 
-        <div class="topology" ref={stage} />
-        <div class="topology-bar">
-          <p class="topology-status" classList={{ unreachable: !status().reachable }}>{statusText()}</p>
-          <Show when={status().cuts > 0}>
-            <button type="button" onClick={() => topology?.repair()}>Repair</button>
-          </Show>
-          <button type="button" class="topology-pause" onClick={togglePaused}>
-            {paused() ? "Play" : "Pause"}
-          </button>
-        </div>
       </header>
 
-      <section class="statement">
-        <p class="statement-lead">
-          I study how networks choose their paths, what happens when those paths break, and how to map the parts that stay hidden.
-        </p>
-        <p>
-          I also teach computer networks, routing protocols, software development, CI/CD, and network programming.
-        </p>
+      <section class="quotes" aria-labelledby="quotes-title">
+        <h2 id="quotes-title">What colleagues say</h2>
+        <For each={quotes}>
+          {(quote) => (
+            <figure>
+              <blockquote>“{quote.text}”</blockquote>
+              <figcaption>{quote.signature}</figcaption>
+            </figure>
+          )}
+        </For>
+      </section>
+
+      <section class="work">
+        <div>
+          <h2>What I work on</h2>
+          <p class="work-lead">
+            I study how networks choose their paths, what happens when those paths break, and how to map the parts that stay hidden.
+          </p>
+          <p>
+            I also teach computer networks, routing protocols, software development, CI/CD, and network programming.
+          </p>
+        </div>
+        <div>
+          <div class="topology" ref={stage} />
+          <div class="topology-bar">
+            <p>{statusText()}</p>
+            <Show when={status().cuts > 0}>
+              <button type="button" onClick={() => topology?.repair()}>Repair</button>
+            </Show>
+            <button type="button" class="topology-pause" onClick={togglePaused}>
+              {paused() ? "Play" : "Pause"}
+            </button>
+          </div>
+        </div>
       </section>
 
       <section class="papers">
