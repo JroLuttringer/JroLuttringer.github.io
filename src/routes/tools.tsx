@@ -29,10 +29,9 @@ export default function Tools() {
   ];
 
   return (
-    <div class="container page-shell page-enter">
+    <div>
       <Title>Tools - Jean-Romain Luttringer</Title>
-      <header class="page-heading fade-in">
-        <p class="page-kicker">Software</p>
+      <header class="page-heading">
         <h1>Tools</h1>
         <p class="page-summary">
           Small, practical pieces of software for teaching, experimentation, and network research.
@@ -41,41 +40,36 @@ export default function Tools() {
 
       <For each={categories}>
         {(category) => (
-          <section class="tool-category-section stagger-in">
-            <header class="tool-category-header">
-              <h2>{category}</h2>
-            </header>
+          <section class="section">
+            <h2>{category}</h2>
 
-            <div class="tools-list">
+            <div>
               <For each={toolsByCategory[category] ?? []}>
                 {(tool) => (
-                  <article class="tool-entry">
+                  <article class="row tool-entry">
                     <div class="tool-image">
                       <img src={tool.image} alt={tool.alt} loading="lazy" />
                     </div>
-                    <div class="tool-entry-main">
+                    <div class="row-main">
                       <h3>{tool.title}</h3>
                       <p>{tool.description}</p>
                       <Show when={tool.focus?.length > 0}>
-                        <p class="tool-focus">
-                          <span>Focus</span>
-                          {tool.focus.join(" · ")}
-                        </p>
+                        <p class="row-detail">{tool.focus.join(", ")}</p>
                       </Show>
-                    </div>
-                    <div class="tool-actions">
-                      <Show when={tool.primaryAction?.href && tool.primaryAction?.label}>
-                        <a href={tool.primaryAction!.href} class="tool-link tool-link-primary" target="_blank" rel="noopener noreferrer">
-                          {tool.primaryAction!.label}
-                        </a>
-                      </Show>
-                      <For each={tool.secondaryActions ?? []}>
-                        {(action) => (
-                          <a href={action.href} class="tool-link tool-link-secondary" target="_blank" rel="noopener noreferrer">
-                            {action.label}
+                      <div class="links">
+                        <Show when={tool.primaryAction?.href && tool.primaryAction?.label}>
+                          <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
+                            {tool.primaryAction!.label}
                           </a>
-                        )}
-                      </For>
+                        </Show>
+                        <For each={tool.secondaryActions ?? []}>
+                          {(action) => (
+                            <a href={action.href} target="_blank" rel="noopener noreferrer">
+                              {action.label}
+                            </a>
+                          )}
+                        </For>
+                      </div>
                     </div>
                   </article>
                 )}

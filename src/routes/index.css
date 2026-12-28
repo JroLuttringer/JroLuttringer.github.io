@@ -1,294 +1,116 @@
-/* Homepage grid layout */
-.home-grid {
+/* The photo column has the same width as the label column of the rows below */
+.profile {
   display: grid;
-  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 2fr);
-  gap: 2.5rem;
-  padding: 1rem 0 0;
-}
-
-/* Profile column (left) */
-.profile-column {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: var(--col-label) minmax(0, 1fr);
+  column-gap: var(--col-gap);
   align-items: center;
-  text-align: center;
-}
-
-.profile-photo-container {
-  width: 100%;
-  max-width: 280px;
-  margin-bottom: 1.1rem;
+  margin-bottom: 3rem;
 }
 
 .profile-photo {
+  display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
-  border: 1px solid var(--color-border);
-  box-shadow: none;
-  object-fit: cover;
-  aspect-ratio: 1/1;
-  background-color: var(--color-border);
+  border-radius: 6px;
 }
 
-.profile-info {
-  width: 100%;
+.profile-role {
+  margin: 0.8rem 0 0.35rem;
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
-.profile-kicker {
-  margin: 0 0 0.28rem;
-  color: var(--color-text-muted) !important;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.profile-info h1 {
-  margin: 0 0 0.55rem;
-  font-size: 1.65rem;
-  line-height: 1.2;
-}
-
-.profile-info p {
-  margin: 0.25rem 0;
+.profile-affiliation {
   color: var(--color-text-secondary);
 }
 
 .profile-contact {
-  margin-top: 1.25rem;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-}
-
-.contact-button,
-.contact-reveal {
-  border-radius: 4px;
-  padding: 0.5rem 0.95rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.contact-button {
-  border: 1px solid var(--color-accent);
-  background-color: var(--color-accent);
-  color: var(--color-surface);
-}
-
-.contact-button:hover {
-  background-color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: var(--color-surface);
-}
-
-.contact-reveal {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-text-secondary);
-}
-
-.contact-reveal:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin-top: 1.25rem;
 }
 
 .contact-address {
-  width: 100%;
-  margin: 0.15rem 0 0;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  letter-spacing: 0.01em;
+  color: var(--color-text-secondary);
 }
 
-/* Content column (right) */
-.content-column {
-  display: flex;
-  flex-direction: column;
-  gap: 1.7rem;
+.home-row {
+  padding: 1.75rem 0;
 }
 
-.biography-section {
+.home-row h2 {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.biography {
+  max-width: 68ch;
+}
+
+.interests {
   margin: 0;
-  padding-top: 0.1rem;
-}
-
-.biography-section p {
-  margin: 0;
-  line-height: 1.68;
-  font-size: 1rem;
-}
-
-.biography-section p strong {
-  color: var(--color-text);
-}
-
-/* Info grid for interests and education */
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.8rem;
-}
-
-.interests-section h3,
-.education-section h3 {
-  margin-bottom: 0.8rem;
-  font-size: 1.22rem;
-  position: relative;
-  padding-bottom: 0.5rem;
-}
-
-.interests-section h3:after,
-.education-section h3:after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 50px;
-  height: 2px;
-  background-color: var(--color-accent);
-}
-
-.interests-section ul {
-  list-style-type: none;
   padding: 0;
-  margin: 0;
+  list-style: none;
 }
 
-.interests-section li {
-  padding: 0.42rem 0;
-  padding-left: 1.15rem;
-  position: relative;
+.interests li + li {
+  margin-top: 0.3rem;
+}
+
+.education {
+  display: grid;
+  gap: 1rem;
+}
+
+.education h3 {
+  font-size: var(--text-base);
+}
+
+.education p {
   color: var(--color-text-secondary);
-  font-size: 0.91rem;
 }
 
-.interests-section li:before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.85rem;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: var(--color-accent);
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
 }
 
-.education-item {
-  margin-bottom: 0;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.education-item h4 {
-  margin-bottom: 0.18rem;
-  font-size: 0.91rem;
-  font-weight: 500;
-}
-
-.education-item p {
+.reviews figure {
   margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 0.82rem;
 }
 
-/* Reviews section styling */
-.reviews-section {
-  margin-top: 0.2rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.reviews-section h2 {
-  margin-bottom: 0.9rem;
-  font-size: 1.25rem;
-  text-align: left;
-  position: relative;
-  padding-bottom: 0.5rem;
-}
-
-.reviews-section h2:after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 42px;
-  height: 2px;
-  background-color: var(--color-accent);
-}
-
-.reviews-container {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.review-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.55rem 0.8rem 0.55rem 1.2rem;
-  border-left: 2px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border-light);
-  text-align: left;
-}
-
-.review-card:hover {
-  border-left-color: var(--color-accent);
-}
-
-.review-card:nth-child(even) {
-  text-align: right;
-  padding: 0.55rem 1.2rem 0.55rem 0.8rem;
-  border-left: none;
-  border-right: 2px solid var(--color-border);
-}
-
-.review-card:nth-child(even):hover {
-  border-right-color: var(--color-accent);
-}
-
-.review-text {
-  font-size: 0.92rem;
-  color: var(--color-text-secondary);
-  margin: 0;
-  line-height: 1.55;
-}
-
-.reviewer {
-  font-size: 0.76rem;
-  color: var(--color-text-muted);
-  margin: 0;
+.reviews blockquote {
+  margin: 0 0 0.4rem;
   font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .home-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .profile-column {
-    margin-bottom: 0.5rem;
-  }
-  
-  .info-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  
-  .reviews-container {
-    gap: 0.85rem;
-  }
-
-  .review-card {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
-    border-bottom: none;
-  }
+.reviews figcaption {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
-/* No longer needed — auto-fill handles responsive columns */
+@media (max-width: 720px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .profile-photo {
+    width: 9rem;
+  }
+
+  .home-row {
+    row-gap: 0.5rem;
+    padding: 1.5rem 0;
+  }
+
+  .reviews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

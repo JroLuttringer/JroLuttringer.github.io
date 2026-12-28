@@ -1,168 +1,42 @@
-/* Projects page styling */
-.projects-container {
-  max-width: 980px;
-  margin: 0 auto;
+.project {
+  padding: 2rem 0 2.25rem;
 }
 
-.project-dossier {
-  background-color: var(--color-surface);
-  border-radius: 4px;
-  border: 1px solid var(--color-border);
-  margin-bottom: 1.25rem;
-  overflow: hidden;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+.project-role {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
-.project-dossier:hover {
-  background-color: var(--color-surface-alt);
+.project-role.lead {
+  color: var(--color-link);
+  font-weight: 600;
 }
 
-/* Special styling for lead project */
-.lead-project {
-  border-top: 2px solid var(--color-project-lead);
-}
-
-/* Special styling for collaborator project */
-.collaborator-project {
-  border-top: 2px solid var(--color-project-collab);
-}
-
-.project-header {
-  padding: 1rem 1.1rem 0.8rem;
-  background-color: transparent;
-  border-bottom: 1px solid var(--color-border);
-  display: flex;
-  flex-direction: column;
-}
-
-.project-header h2 {
-  margin: 0;
-  font-size: 1.45rem;
-  color: var(--color-text);
-}
-
-.project-header h3 {
-  margin: 0.35rem 0 0.85rem 0;
-  font-size: 0.9rem;
-  font-weight: 400;
+.row-main > .project-name {
+  max-width: none;
+  margin: 0 0 0.75rem;
   color: var(--color-text-secondary);
-  font-style: italic;
-  opacity: 0.9;
+  font-size: var(--text-lg);
 }
 
-.project-badge-container {
+.project-name b {
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+.project-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-top: 0;
+  gap: 1rem 3rem;
+  margin: 1.25rem 0;
 }
 
-.project-badge {
-  background-color: transparent;
-  border: 1px solid var(--color-border);
-  padding: 0.12rem 0.42rem;
-  border-radius: 999px;
-  font-size: 0.64rem;
-  font-weight: 500;
+.project-facts dt {
   color: var(--color-text-muted);
-  letter-spacing: 0.02em;
+  font-size: var(--text-sm);
 }
 
-.project-badge.lead {
-  border-color: color-mix(in srgb, var(--color-project-lead) 35%, var(--color-border));
-  color: var(--color-project-lead);
-}
-
-.project-content {
-  padding: 0.95rem 1.1rem 1.05rem;
-}
-
-.project-details p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: 0 0 0.85rem;
-  color: var(--color-text-secondary);
-}
-
-.project-info {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 0.75rem;
-}
-
-.info-item {
-  display: flex;
-  flex-direction: column;
-  padding-top: 0.45rem;
-  border-top: 1px solid var(--color-border-light);
-}
-
-.info-label {
-  font-weight: 600;
-  font-size: 0.72rem;
-  color: var(--color-text-muted);
-  margin-bottom: 0.2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.info-value, .info-item a {
-  font-size: 0.92rem;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.info-item a {
-  color: var(--color-accent);
-  transition: color 0.2s ease;
-}
-
-.info-item a:hover {
-  color: var(--color-accent-hover);
-}
-
-/* Project badge link styling */
-.project-badge-link {
-  background-color: transparent !important;
-  border-color: var(--color-accent);
-  color: var(--color-accent) !important;
-  text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.project-badge-link:hover {
-  background-color: transparent !important;
-  color: var(--color-accent-hover) !important;
-  border-color: var(--color-accent-hover);
-}
-
-/* For collaborator projects, use different styling */
-.collaborator-project .project-badge-link {
-  border-color: var(--color-text-muted);
-  color: var(--color-text-secondary) !important;
-}
-
-.collaborator-project .project-badge-link:hover {
-  background-color: transparent !important;
-  color: var(--color-text) !important;
-  border-color: var(--color-text-secondary);
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .project-header {
-    padding: 0.88rem;
-  }
-  
-  .project-content {
-    padding: 0.88rem;
-  }
-  
-  .project-header h2 {
-    font-size: 1.25rem;
-  }
-  
-  .project-header h3 {
-    font-size: 0.9rem;
-  }
+.project-facts dd {
+  margin: 0;
 }

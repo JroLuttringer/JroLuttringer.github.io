@@ -1,20 +1,12 @@
-import { createSignal, onMount, onCleanup } from "solid-js";
+import { createSignal } from "solid-js";
 import { A, useLocation } from "@solidjs/router";
 import "./Navbar.css";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = createSignal(false);
-  const [scrolled, setScrolled] = createSignal(false);
   const location = useLocation();
-  let navRef: HTMLElement | undefined;
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen());
-
-  onMount(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onCleanup(() => window.removeEventListener("scroll", onScroll));
-  });
 
   // Helper function to check if a link is active
   const isActive = (path: string) => {
@@ -28,20 +20,21 @@ export default function Navbar() {
     { href: "/experience", path: "/experience", label: "Experience" },
     { href: "/publications", path: "/publications", label: "Publications" },
     { href: "/presentations", path: "/presentations", label: "Presentations" },
-    { href: "/courses", path: "/courses", label: "Courses & Materials" },
+    { href: "/courses", path: "/courses", label: "Courses" },
     { href: "/mentoring", path: "/mentoring", label: "Mentoring" },
     { href: "/projects", path: "/projects", label: "Projects" },
     { href: "/tools", path: "/tools", label: "Tools" },
     { href: "/awards", path: "/awards", label: "Awards" },
-    { href: "/activities", path: "/activities", label: "Other Activities" }
+    { href: "/activities", path: "/activities", label: "Activities" }
   ];
 
   return (
-    <nav class={`navbar ${scrolled() ? 'scrolled' : ''}`} ref={navRef}>
+    <nav class="navbar">
       <div class="navbar-container">
-        <div class="navbar-logo">
-          <A href="/" class="logo-link">Jean-Romain Luttringer</A>
-        </div>
+        <A href="/" class="logo-link">
+          <img src="/images/favicon.svg" alt="" />
+          Jean-Romain Luttringer
+        </A>
 
         <button
           type="button"

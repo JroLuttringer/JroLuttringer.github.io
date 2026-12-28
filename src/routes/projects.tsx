@@ -1,120 +1,96 @@
 import { Title } from "@solidjs/meta";
+import { For } from "solid-js";
 import "./projects.css";
 
+const projects = [
+  {
+    acronym: "GARDEN",
+    name: "leveraGing programmAbility to cReate aDaptive grEen Networks",
+    role: "Project Lead",
+    lead: true,
+    funding: "ANR JCJC Project",
+    grant: "ANR-24-CE25-6318",
+    description:
+      "GARDEN is focused on creating adaptive and energy-efficient network infrastructures through programmable networking technologies.",
+    duration: "2024 - 2028",
+    coordinator: "Jean-Romain Luttringer",
+    website: "garden.icube.unistra.fr",
+    slides: "https://seafile.unistra.fr/f/5be29aa827b14d4795d2/",
+  },
+  {
+    acronym: "TURFU",
+    name: "Transcending the Usual Rationale for the Future of Ubiquitous NETworks",
+    role: "Collaborator",
+    lead: false,
+    funding: "ANR TSIA Project",
+    grant: "ANR-24-IAS1-0001",
+    description:
+      "TURFU explores novel approaches for next-generation ubiquitous networks, addressing challenges in connectivity, efficiency, and scalability.",
+    duration: "2024 - 2028",
+    coordinator: "Quentin Bramas",
+    website: "turfu.icube.unistra.fr",
+    slides: "https://seafile.unistra.fr/f/3e7cd8f6c91544778dfb/",
+  },
+];
+
+// The capital letters of a project's full name spell its acronym: make them stand out.
+const AcronymExpansion = (props: { name: string }) => (
+  <p class="project-name">
+    {props.name.split(/([A-Z]+)/).map((part, i) => (i % 2 ? <b>{part}</b> : part))}
+  </p>
+);
 
 export default function Projects() {
   return (
-    <div class="container page-shell page-enter">
+    <div>
       <Title>Projects - Jean-Romain Luttringer</Title>
-      <header class="page-heading fade-in">
-        <p class="page-kicker">Programs</p>
+      <header class="page-heading">
         <h1>Research Projects</h1>
         <p class="page-summary">
           Funded research programs.
         </p>
       </header>
-      
-      <div class="projects-container stagger-in">
-        {/* Project as Lead */}
-        <article class="project-dossier lead-project">
-          <div class="project-header">
+
+      <For each={projects}>
+        {(project) => (
+          <article class="row project">
             <div>
-              <h2>GARDEN</h2>
-              <h3>leveraGing programmAbility to cReate aDaptive grEen Networks</h3>
-              <div class="project-badge-container">
-                <span class="project-badge lead">Project Lead</span>
-                <span class="project-badge">ANR JCJC Project</span>
-                <span class="project-badge">ANR-24-CE25-6318</span>
-                <a 
-                  href="https://seafile.unistra.fr/f/5be29aa827b14d4795d2/" 
-                  class="project-badge project-badge-link" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  title="5-minute presentation slides"
-                >
+              <h2>{project.acronym}</h2>
+              <p class="project-role" classList={{ lead: project.lead }}>{project.role}</p>
+            </div>
+
+            <div class="row-main">
+              <AcronymExpansion name={project.name} />
+              <p>{project.description}</p>
+
+              <dl class="project-facts">
+                <div>
+                  <dt>Funding</dt>
+                  <dd>{project.funding}</dd>
+                  <dd>{project.grant}</dd>
+                </div>
+                <div>
+                  <dt>Duration</dt>
+                  <dd>{project.duration}</dd>
+                </div>
+                <div>
+                  <dt>Coordinator</dt>
+                  <dd>{project.coordinator}</dd>
+                </div>
+              </dl>
+
+              <div class="links">
+                <a href={`https://${project.website}`} target="_blank" rel="noopener noreferrer">
+                  {project.website}
+                </a>
+                <a href={project.slides} target="_blank" rel="noopener noreferrer" title="5-minute presentation slides">
                   Slides
                 </a>
               </div>
             </div>
-          </div>
-          
-          <div class="project-content">
-            <div class="project-details">
-              <p>
-                GARDEN is focused on creating adaptive and energy-efficient network infrastructures 
-                through programmable networking technologies.
-              </p>
-              
-              <div class="project-info">
-                <div class="info-item">
-                  <span class="info-label">Duration:</span>
-                  <span class="info-value">2024 - 2028</span>
-                </div>
-                <div class="info-item">
-                  <span class="info-label">Coordinator:</span>
-                  <span class="info-value">Jean-Romain Luttringer</span>
-                </div>
-                <div class="info-item">
-                  <span class="info-label">Website:</span>
-                  <a href="https://garden.icube.unistra.fr" target="_blank" rel="noopener noreferrer">
-                    garden.icube.unistra.fr
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-        
-        {/* Project as Collaborator */}
-        <article class="project-dossier collaborator-project">
-          <div class="project-header">
-            <div>
-              <h2>TURFU</h2>
-              <h3>Transcending the Usual Rationale for the Future of Ubiquitous NETworks</h3>
-              <div class="project-badge-container">
-                <span class="project-badge">Collaborator</span>
-                <span class="project-badge">ANR TSIA Project</span>
-                <span class="project-badge">ANR-24-IAS1-0001</span>
-                <a 
-                  href="https://seafile.unistra.fr/f/3e7cd8f6c91544778dfb/" 
-                  class="project-badge project-badge-link" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  title="5-minute presentation slides"
-                >
-                  Slides
-                </a>
-              </div>
-            </div>
-          </div>
-          
-          <div class="project-content">
-            <div class="project-details">
-              <p>
-                TURFU explores novel approaches for next-generation ubiquitous networks,
-                addressing challenges in connectivity, efficiency, and scalability.
-              </p>
-              
-              <div class="project-info">
-                <div class="info-item">
-                  <span class="info-label">Duration:</span>
-                  <span class="info-value">2024 - 2028</span>
-                </div>
-                <div class="info-item">
-                  <span class="info-label">Coordinator:</span>
-                  <span class="info-value">Quentin Bramas</span>
-                </div>
-                <div class="info-item">
-                  <span class="info-label">Website:</span>
-                  <a href="https://turfu.icube.unistra.fr" target="_blank" rel="noopener noreferrer">
-                    turfu.icube.unistra.fr
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
+          </article>
+        )}
+      </For>
     </div>
   );
 }

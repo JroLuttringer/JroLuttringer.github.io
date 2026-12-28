@@ -9,18 +9,17 @@ export default function PresentationsPage() {
     const { presentation } = props;
     
     return (
-      <article class="presentation-row">
-        <div class="presentation-meta-col">
-          <p class="date">{formatDate(presentation.date)}</p>
-          <p class="venue">{presentation.venue}</p>
+      <article class="row">
+        <div class="row-label">
+          <p>{formatDate(presentation.date)}</p>
+          <p>{presentation.venue}</p>
         </div>
-        <div class="presentation-main">
+        <div class="row-main">
           <h3>{presentation.title}</h3>
-          <p class="description">{presentation.description}</p>
-          <div class="presentation-links">
+          <p>{presentation.description}</p>
+          <div class="links">
           <a
             href={presentation.slides}
-            class="button button-presentation"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -33,20 +32,18 @@ export default function PresentationsPage() {
   };
 
   return (
-    <div class="container page-shell page-enter">
+    <div>
       <Title>Presentations - Jean-Romain Luttringer</Title>
-      <header class="page-heading fade-in">
-        <p class="page-kicker">Talks</p>
+      <header class="page-heading">
         <h1>Presentations</h1>
         {/* <p class="page-summary">
           Standalone talks and seminar interventions, organized as a compact record of dates, venues, and supporting slides.
         </p> */}
       </header>
       
-      {/* Disclaimer */}
-      <div class="disclaimer">
+      <div class="presentations-note">
         <p>
-          <strong>Note:</strong> This page contains standalone presentations. 
+          This page contains standalone presentations. 
           For slides related to scientific papers, please visit the{" "}
           <A href="/publications">Publications</A> section. 
           For project presentation slides, please visit the{" "}
@@ -55,9 +52,9 @@ export default function PresentationsPage() {
       </div>
 
       {/* Scientific Presentations */}
-      <section class="presentation-section">
-        <h2 class="section-title">Scientific Presentations</h2>
-        <div class="presentations-list stagger-in">
+      <section class="section">
+        <h2>Scientific Presentations</h2>
+        <div>
           {presentations.scientific.map((presentation) => (
             <PresentationCard presentation={presentation} />
           ))}
@@ -65,9 +62,9 @@ export default function PresentationsPage() {
       </section>
 
       {/* Miscellaneous Presentations */}
-      <section class="presentation-section">
-        <h2 class="section-title">Miscellaneous Presentations</h2>
-        <div class="presentations-list stagger-in">
+      <section class="section">
+        <h2>Miscellaneous Presentations</h2>
+        <div>
           {presentations.misc.map((presentation) => (
             <PresentationCard presentation={presentation} />
           ))}

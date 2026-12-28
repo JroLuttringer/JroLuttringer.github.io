@@ -1,131 +1,61 @@
-/* Timeline styling */
-.timeline {
+/* The career drawn as a path: one node per position, linked along the column gap */
+.timeline-item {
   position: relative;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 0.15rem 0 0;
+  border-top: none;
+  padding: 0 0 2.25rem;
 }
 
-/* The vertical line */
-.timeline:before {
-  content: "";
+.timeline-item::before,
+.timeline-item::after {
+  content: '';
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 148px;
-  width: 1px;
+}
+
+/* Link to the next node */
+.timeline-item::before {
+  top: 0.9rem;
+  bottom: -0.9rem;
+  left: calc(var(--node-x) - 1px);
+  width: 2px;
   background-color: var(--color-border);
 }
 
-/* Timeline items */
-.timeline-item {
-  position: relative;
-  margin-bottom: 0;
-  display: flex;
+.timeline-item:last-child::before {
+  display: none;
 }
 
-/* The dots/circles on the timeline */
-.timeline-dot {
-  position: absolute;
-  left: 142px;
-  width: 10px;
-  height: 10px;
+/* Node */
+.timeline-item::after {
+  top: 0.45rem;
+  left: calc(var(--node-x) - 7px);
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-text-muted);
   border-radius: 50%;
-  background-color: var(--color-surface);
-  border: 2px solid var(--color-accent);
-  z-index: 1;
-  top: 4px;
+  background-color: var(--color-bg);
 }
 
-/* Date styling */
-.timeline-date {
-  width: 130px;
-  padding-right: 20px;
-  text-align: right;
-  font-size: 0.74rem;
-  color: var(--color-text-muted);
-  flex-shrink: 0;
-  letter-spacing: 0.01em;
+/* Current position */
+.timeline-item:first-child::after {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
 }
 
-/* Content styling */
-.timeline-content {
-  margin-left: 48px;
-  padding: 0 0 1.3rem 1.2rem;
-  flex-grow: 1;
-  border: none;
-  border-bottom: 1px solid var(--color-border-light);
-  transition: border-color 0.15s ease;
+.timeline {
+  --node-x: calc(var(--col-label) + var(--col-gap) / 2 - 0.5rem);
 }
 
-.timeline-content:hover {
-  border-bottom-color: var(--color-border);
+.timeline .row-detail {
+  margin-top: 0.1rem;
+  max-width: none;
 }
 
-.timeline-content h3 {
-  margin-top: 0;
-  margin-bottom: 0.28rem;
-  font-size: 1.05rem;
-  color: var(--color-text);
-}
-
-.timeline-content h4 {
-  margin-top: 0;
-  margin-bottom: 0.25rem;
-  font-size: 0.83rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-}
-
-.timeline-content .location {
-  font-style: normal;
-  color: var(--color-text-muted);
-  margin-bottom: 0.5rem;
-  font-size: 0.76rem;
-}
-
-.timeline-content p {
-  margin-bottom: 0.45rem;
-  line-height: 1.5;
-  font-size: 0.89rem;
-}
-
-.timeline-content p:last-child {
-  margin-bottom: 0;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .timeline::before {
-    left: 18px;
+@media (max-width: 720px) {
+  .timeline {
+    --node-x: 7px;
   }
-  
+
   .timeline-item {
-    display: block;
-    padding-left: 48px;
-    padding-bottom: 1.2rem;
-  }
-  
-  .timeline-dot {
-    left: 12px;
-    top: 0.2rem;
-  }
-  
-  .timeline-date {
-    width: 100%;
-    text-align: left;
-    padding: 0;
-    padding-right: 0;
-    margin-bottom: 0.28rem;
-  }
-  
-  .timeline-date span {
-    display: inline-block;
-  }
-
-  .timeline-content {
-    margin-left: 0;
-    padding: 0 0 0.1rem;
-    border-bottom: none;
+    padding-left: 2rem;
   }
 }

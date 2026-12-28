@@ -3,6 +3,8 @@ import { MetaProvider, Title } from "@solidjs/meta";
 import { Router } from "@solidjs/router";
 import { FileRoutes } from "@solidjs/start/router";
 import Navbar from "~/components/layout/Navbar";
+import "@fontsource-variable/overpass/wght.css";
+import "@fontsource-variable/overpass/wght-italic.css";
 import "./app.css";
 
 const Layout = (props: ParentProps) => {

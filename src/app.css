@@ -4,79 +4,78 @@
   box-sizing: border-box;
 }
 
-/* ── Design Tokens ── */
+/* ── Design tokens ── */
 :root {
-  /* Backgrounds */
-  --color-bg: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f8f8f8;
+  /* Surfaces */
+  --color-bg: #ffffff;
+  --color-surface-alt: #f3f5f7;
 
   /* Text */
-  --color-text: #1a1a1a;
-  --color-text-secondary: #4a4a4a;
-  --color-text-muted: #666666;
+  --color-text: #17232e;
+  --color-text-secondary: #44525f;
+  --color-text-muted: #5f6d79;
 
-  /* Accent */
-  --color-accent: #e8753a;
-  --color-accent-hover: #d4682f;
-  --color-accent-light: #fef0ea;
+  /* Accent: the orange of the favicon. The darker one is for text (contrast). */
+  --color-accent: #e8622a;
+  --color-link: #b4430f;
 
-  /* Borders & dividers */
-  --color-border: #e5e5e5;
-  --color-border-light: #f0f0f0;
+  /* Lines */
+  --color-border: #dbe1e6;
+  --color-border-strong: #17232e;
 
-  /* Publication type colors (muted academic palette) */
-  --color-pub-journal: #c46a3a;
-  --color-pub-conference: #5b8fb9;
-  --color-pub-national: #5a9e6f;
-  --color-pub-workshop: #8b7bb0;
-  --color-pub-preprint: #c4a24e;
-  --color-pub-thesis: #5a6b7a;
+  /* Publication types (distinguishable with colour-vision deficiencies) */
+  --color-pub-journals: #d9601f;
+  --color-pub-conferences: #2f6fb0;
+  --color-pub-national_conferences: #2a9470;
+  --color-pub-thesis: #8c5fc0;
+  --color-pub-workshops: #c4951a;
+  --color-pub-preprints: #c2487f;
 
-  /* Project colors */
-  --color-project-lead: #2e8b57;
-  --color-project-collab: #4a4a4a;
+  /* Type scale */
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-xxl: 2.5rem;
 
-  /* Role badge colors */
-  --color-role-coordinator: var(--color-accent);
-  --color-role-cocoordinator: #5b8fb9;
-  --color-role-instructor: #8a8a8a;
+  /* Layout: every page shares these two columns */
+  --page-width: 1080px;
+  --page-gutter: 1.5rem;
+  --col-label: 12rem;
+  --col-gap: 2.5rem;
+}
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.12);
-
-  /* Spacing */
-  --space-card: 1.5rem;
-  --space-grid: 1.5rem;
-  --space-section: 3rem;
-
-  /* Card */
-  --card-radius: 8px;
+html {
+  scroll-padding-top: 6rem; /* sticky navbar */
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family: 'Overpass Variable', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.6;
   margin: 0;
-  padding: 0;
   background-color: var(--color-bg);
   color: var(--color-text);
-  line-height: 1.6;
 }
 
 ::selection {
-  background-color: var(--color-accent-light);
-  color: var(--color-text);
+  background-color: #fbdccd;
 }
 
 a {
-  color: var(--color-text);
+  color: var(--color-link);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
@@ -85,219 +84,147 @@ a:hover {
 }
 
 button,
-input,
-textarea,
-select {
+input {
   font: inherit;
+  color: inherit;
 }
 
 main {
-  max-width: calc(1200px + 4rem); /* content + padding */
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: 2rem;
-  min-height: calc(100vh - 160px); /* Adjust based on navbar height */
+  padding: 3.5rem var(--page-gutter) 5rem;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  line-height: 1.2;
-  margin-top: 0;
-  margin-bottom: 1rem;
+h1, h2, h3, p {
+  margin: 0;
 }
 
 h1 {
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  color: var(--color-text);
+  font-size: var(--text-xxl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-p {
-  margin-bottom: 1.5rem;
-}
-
-/* Container styles */
-.container {
-  width: 100%;
-  max-width: calc(1200px + 2rem);
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.page-shell {
-  max-width: calc(1100px + 2rem);
-}
-
-.page-heading {
-  max-width: 820px;
-  margin-bottom: 2.25rem;
-}
-
-.page-kicker {
-  margin: 0 0 0.4rem;
-  font-size: 0.72rem;
+h2 {
+  font-size: var(--text-xl);
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
-.page-heading h1 {
-  margin-bottom: 0.75rem;
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
-.page-summary {
-  margin: 0;
-  max-width: 62ch;
-  color: var(--color-text-secondary);
-  font-size: 1rem;
-  line-height: 1.65;
-}
-
-/* Section styles */
-.section {
+/* ── Page heading ── */
+.page-heading {
   margin-bottom: 3rem;
 }
 
-/* Section heading — use on all h2 section titles */
-.section-heading {
-  font-size: 1.8rem;
+.page-summary {
+  margin-top: 0.75rem;
+  max-width: 68ch;
+  text-wrap: pretty;
+  color: var(--color-text-secondary);
+}
+
+/* ── Sections ── */
+.section + .section {
+  margin-top: 4rem;
+}
+
+.section > h2 {
+  margin-bottom: 1rem;
+}
+
+.section-summary {
+  margin: -0.5rem 0 1rem;
+  color: var(--color-text-secondary);
+}
+
+/* ── Rows: a label (date, year...) on the left, the content on the right ── */
+.row {
+  display: grid;
+  grid-template-columns: var(--col-label) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.row-label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-main > p {
+  text-wrap: pretty;
+  max-width: 68ch;
+  margin-top: 0.3rem;
+  color: var(--color-text-secondary);
+}
+
+.row-main > .row-detail {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.45rem;
   font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: 1.5rem;
-  position: relative;
-  padding-bottom: 0.5rem;
 }
 
-.section-heading::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 50px;
-  height: 2px;
-  background-color: var(--color-accent);
-}
-
-/* Card styles — base for all cards across the site */
-.card {
-  background-color: var(--color-surface);
-  border-radius: var(--card-radius);
-  box-shadow: var(--shadow-sm);
-  padding: var(--space-card);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-}
-
-/* ── Page-load animations ── */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Apply to any grid/container whose children should stagger in */
-.stagger-in > * {
-  opacity: 0;
-  animation: fadeUp 0.45s ease-out forwards;
-}
-
-.stagger-in > *:nth-child(1)  { animation-delay: 0.06s; }
-.stagger-in > *:nth-child(2)  { animation-delay: 0.12s; }
-.stagger-in > *:nth-child(3)  { animation-delay: 0.18s; }
-.stagger-in > *:nth-child(4)  { animation-delay: 0.24s; }
-.stagger-in > *:nth-child(5)  { animation-delay: 0.30s; }
-.stagger-in > *:nth-child(6)  { animation-delay: 0.36s; }
-.stagger-in > *:nth-child(7)  { animation-delay: 0.42s; }
-.stagger-in > *:nth-child(8)  { animation-delay: 0.48s; }
-.stagger-in > *:nth-child(9)  { animation-delay: 0.54s; }
-.stagger-in > *:nth-child(10) { animation-delay: 0.60s; }
-.stagger-in > *:nth-child(n+11) { animation-delay: 0.65s; }
-
-/* Single fade-up for standalone elements (headings, sections) */
-.fade-in {
-  opacity: 0;
-  animation: fadeUp 0.5s ease-out forwards;
-}
-
-/* Section-level stagger: each section fades in with a slight delay */
-.page-enter > * {
-  opacity: 0;
-  animation: fadeUp 0.5s ease-out forwards;
-}
-
-.page-enter > *:nth-child(1) { animation-delay: 0.05s; }
-.page-enter > *:nth-child(2) { animation-delay: 0.15s; }
-.page-enter > *:nth-child(3) { animation-delay: 0.25s; }
-.page-enter > *:nth-child(4) { animation-delay: 0.35s; }
-.page-enter > *:nth-child(5) { animation-delay: 0.45s; }
-.page-enter > *:nth-child(6) { animation-delay: 0.55s; }
-.page-enter > *:nth-child(n+7) { animation-delay: 0.60s; }
-
-/* Respect reduced-motion preference */
-@media (prefers-reduced-motion: reduce) {
-  .stagger-in > *,
-  .fade-in,
-  .page-enter > * {
-    animation: none;
-    opacity: 1;
-  }
-}
-
-/* Button styles */
+/* ── Buttons ── */
 .button {
-  display: inline-block;
-  background-color: var(--color-text);
-  color: var(--color-surface);
-  padding: 0.6rem 1.2rem;
+  padding: 0.55rem 1.1rem 0.45rem;
+  border: 1px solid var(--color-border-strong);
   border-radius: 4px;
-  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.5;
   cursor: pointer;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
 }
 
 .button:hover {
-  background-color: var(--color-accent);
-  color: var(--color-surface);
+  background-color: var(--color-surface-alt);
 }
 
-.button-outline {
-  background-color: transparent;
-  border: 1px solid var(--color-text);
-  color: var(--color-text);
-}
-
-.button-outline:hover {
+.button-primary {
   background-color: var(--color-text);
-  color: var(--color-surface);
+  color: #ffffff;
 }
 
-/* Responsive design */
-@media (max-width: 768px) {
+.button-primary:hover {
+  border-color: var(--color-link);
+  background-color: var(--color-link);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --text-xxl: 2rem;
+    --page-gutter: 1.25rem;
+  }
+
   main {
-    padding: 1rem;
+    padding-top: 2rem;
   }
 
   .page-heading {
-    margin-bottom: 1.8rem;
+    margin-bottom: 2.25rem;
   }
-  
-  h1 {
-    font-size: 2rem;
-  }
-}
 
-@media (max-width: 480px) {
-  h1 {
-    font-size: 1.75rem;
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
   }
 }
