@@ -1,43 +1,9 @@
 import { Title } from "@solidjs/meta";
 import { createMemo, createSignal, For, Show } from "solid-js";
-import { publications } from "~/lib/publications";
+import { allPublications, allTypes, type Publication, type PublicationType } from "~/lib/publications";
 import "./publications.css";
 
 const ME = "Jean-Romain Luttringer";
-
-// Order of the types within a year. Each has a --color-pub-<id> in app.css.
-const allTypes = [
-  { id: "journals", label: "Journal", plural: "Journals" },
-  { id: "conferences", label: "International conference", plural: "International conferences" },
-  { id: "national_conferences", label: "National conference", plural: "National conferences" },
-  { id: "workshops", label: "Workshop", plural: "Workshops" },
-  { id: "preprints", label: "Preprint", plural: "Preprints" },
-  { id: "thesis", label: "Thesis", plural: "Theses" },
-] as const;
-
-type PublicationType = (typeof allTypes)[number];
-
-type Publication = {
-  id: string;
-  type: PublicationType;
-  title: string;
-  year: number;
-  venue: string;
-  editor?: string;
-  authors: string[];
-  awards?: string[];
-  links: Record<string, string>;
-};
-
-const allPublications: Publication[] = allTypes.flatMap((type) =>
-  (publications[type.id] ?? []).map((pub, i) => ({
-    ...pub,
-    id: `${type.id}-${i + 1}`,
-    type,
-    authors: pub.authors ?? [],
-    links: pub.links ?? {},
-  })),
-);
 
 const unique = (values: string[]) => Array.from(new Set(values)).sort();
 

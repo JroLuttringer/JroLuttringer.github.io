@@ -1,37 +1,6 @@
-import { Title } from "@solidjs/meta";
 import { For } from "solid-js";
+import { projects } from "~/lib/projects";
 import "./projects.css";
-
-const projects = [
-  {
-    acronym: "GARDEN",
-    name: "leveraGing programmAbility to cReate aDaptive grEen Networks",
-    role: "Project Lead",
-    lead: true,
-    funding: "ANR JCJC Project",
-    grant: "ANR-24-CE25-6318",
-    description:
-      "GARDEN is focused on creating adaptive and energy-efficient network infrastructures through programmable networking technologies.",
-    duration: "2024 - 2028",
-    coordinator: "Jean-Romain Luttringer",
-    website: "garden.icube.unistra.fr",
-    slides: "https://seafile.unistra.fr/f/5be29aa827b14d4795d2/",
-  },
-  {
-    acronym: "TURFU",
-    name: "Transcending the Usual Rationale for the Future of Ubiquitous NETworks",
-    role: "Collaborator",
-    lead: false,
-    funding: "ANR TSIA Project",
-    grant: "ANR-24-IAS1-0001",
-    description:
-      "TURFU explores novel approaches for next-generation ubiquitous networks, addressing challenges in connectivity, efficiency, and scalability.",
-    duration: "2024 - 2028",
-    coordinator: "Quentin Bramas",
-    website: "turfu.icube.unistra.fr",
-    slides: "https://seafile.unistra.fr/f/3e7cd8f6c91544778dfb/",
-  },
-];
 
 // The capital letters of a project's full name spell its acronym: make them stand out.
 const AcronymExpansion = (props: { name: string }) => (
@@ -42,20 +11,13 @@ const AcronymExpansion = (props: { name: string }) => (
 
 export default function Projects() {
   return (
-    <div>
-      <Title>Projects - Jean-Romain Luttringer</Title>
-      <header class="page-heading">
-        <h1>Research Projects</h1>
-        <p class="page-summary">
-          Funded research programs.
-        </p>
-      </header>
-
+    <section id="projects" class="section">
+      <h2>Projects</h2>
       <For each={projects}>
         {(project) => (
           <article class="row project">
             <div>
-              <h2>{project.acronym}</h2>
+              <h3>{project.acronym}</h3>
               <p class="project-role" classList={{ lead: project.lead }}>{project.role}</p>
             </div>
 
@@ -91,6 +53,6 @@ export default function Projects() {
           </article>
         )}
       </For>
-    </div>
+    </section>
   );
 }

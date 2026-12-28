@@ -15,6 +15,8 @@ tools:
         href: "https://git.unistra.fr/jr.luttringer/gst"
 
   - title: "Net Playground"
+    selected: true # shown on the home page, with this summary
+    summary: "Visual network simulation to illustrate Layer 2 and Layer 3 concepts."
     category: "Teaching Tools"
     focus:
       - "Layer 2"
@@ -28,6 +30,8 @@ tools:
     secondaryActions: []
 
   - title: "The Signal Frontier"
+    selected: true # shown on the home page, with this summary
+    summary: "Orbits and deep-space communication latency, to scale."
     category: "Interactive Visualizations"
     focus:
       - "LEO/GEO"

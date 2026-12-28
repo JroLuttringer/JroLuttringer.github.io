@@ -8,6 +8,8 @@ export type ToolAction = {
 
 export type Tool = {
   title: string;
+  selected: boolean; // shown on the home page
+  summary?: string; // home page only, defaults to the description
   category: string;
   focus: string[];
   description: string;
@@ -25,6 +27,8 @@ const parsed = (yaml.load(raw) as { tools?: RawTool[] })?.tools ?? [];
 
 export const tools: Tool[] = parsed.map((tool) => ({
   title: tool.title ?? tool.name ?? "Untitled Tool",
+  selected: tool.selected ?? false,
+  summary: tool.summary,
   category: tool.category ?? "Experimental / Random",
   focus: Array.isArray(tool.focus) ? tool.focus : [],
   description: tool.description ?? "",

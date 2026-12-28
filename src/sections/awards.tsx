@@ -1,4 +1,3 @@
-import { Title } from "@solidjs/meta";
 import { For, Show } from "solid-js";
 
 const awards: { year: number; title: string; work: string; note?: string }[] = [
@@ -39,15 +38,8 @@ const awards: { year: number; title: string; work: string; note?: string }[] = [
 
 export default function Awards() {
   return (
-    <div>
-      <Title>Awards - Jean-Romain Luttringer</Title>
-      <header class="page-heading">
-        <h1>Awards & Recognition</h1>
-        <p class="page-summary">
-          Selected awards and distinctions received for research outputs, datasets, and doctoral work.
-        </p>
-      </header>
-
+    <section id="awards" class="section">
+      <h2>Awards</h2>
       <For each={awards}>
         {(award) => (
           <article class="row">
@@ -62,6 +54,6 @@ export default function Awards() {
           </article>
         )}
       </For>
-    </div>
+    </section>
   );
 }

@@ -1,18 +1,10 @@
-import { Title } from "@solidjs/meta";
 import "./experience.css";
 
 
 export default function Experience() {
   return (
-    <div>
-      <Title>Experience - Jean-Romain Luttringer</Title>
-      <header class="page-heading">
-        <h1>Professional Experience</h1>
-        {/* <p class="page-summary">
-          A chronological timeline of teaching and research roles, with emphasis on continuity in networking and programmable systems.
-        </p> */}
-      </header>
-      
+    <section id="experience" class="section">
+      <h2>Experience</h2>
       <div class="timeline">
         <div class="row timeline-item">
           <div class="row-label">
@@ -95,6 +87,6 @@ export default function Experience() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

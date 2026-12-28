@@ -1,7 +1,17 @@
 import { Title } from "@solidjs/meta";
-import { Show, createSignal } from "solid-js";
+import { A } from "@solidjs/router";
+import { createSignal, For, Show } from "solid-js";
+import { projects } from "~/lib/projects";
+import { allPublications } from "~/lib/publications";
+import { tools } from "~/lib/tools";
 import "./index.css";
 
+// Marked "selected: true" in data/publications.yaml and data/tools.yaml
+const selectedPapers = allPublications.filter((pub) => pub.selected).sort((a, b) => b.year - a.year);
+const selectedTools = tools.filter((tool) => tool.selected);
+
+// Shown next to the email buttons
+const profiles = [{ label: "ORCID", href: "https://orcid.org/0000-0002-1809-7723" }];
 
 export default function Home() {
   const [emailRevealed, setEmailRevealed] = createSignal(false);
@@ -51,44 +61,87 @@ export default function Home() {
                 {obfuscatedEmail()}
               </p>
             </Show>
+            <For each={profiles}>
+              {(profile) => (
+                <a class="profile-link" href={profile.href} target="_blank" rel="me noopener noreferrer">
+                  {profile.label}
+                </a>
+              )}
+            </For>
           </div>
+          <p class="biography">
+            My work focuses on <strong>routing and network discovery</strong>, from inter-domain routing to intra-domain traffic
+            engineering, programmable networks and Internet topology discovery. My courses cover computer networks, routing protocols,
+            software development, CI/CD, and network programming.
+          </p>
         </div>
       </header>
 
       <section class="row home-row">
-        <h2>About</h2>
-        <p class="biography">
-          I hold a <strong>Ph.D. in Computer Networks</strong> and work as an <strong>Assistant Professor</strong> at the University of Strasbourg,
-          in the <strong>Network Research Group</strong> of the ICube laboratory. My work focuses on <strong>routing and network discovery</strong>,
-          from inter-domain routing to intra-domain traffic engineering and Internet topology discovery. My courses cover computer networks,
-          routing protocols, software development, CI/CD, and network programming.
-        </p>
+        <div class="home-label">
+          <h2>Selected papers</h2>
+          <A href="/publications">All publications</A>
+        </div>
+        <div class="home-papers">
+          <For each={selectedPapers}>
+            {(paper) => (
+              <article>
+                <h3>
+                  <A href={`/publications#${paper.id}`}>{paper.title}</A>
+                </h3>
+                <p>
+                  {paper.venue}, {paper.year}
+                </p>
+                <Show when={paper.awards?.length}>
+                  <p class="home-awards">{paper.awards!.join(", ")}</p>
+                </Show>
+              </article>
+            )}
+          </For>
+        </div>
       </section>
 
       <section class="row home-row">
-        <h2>Interests</h2>
-        <ul class="interests">
-          <li>Routing & Path computation</li>
-          <li>Programmable Networks</li>
-          <li>Network measurements/discovery</li>
-        </ul>
+        <div class="home-label">
+          <h2>Projects</h2>
+          <A href="/research">All research</A>
+        </div>
+        <div class="home-projects">
+          <For each={projects}>
+            {(project) => (
+              <article>
+                <h3>
+                  <a href={`https://${project.website}`} target="_blank" rel="noopener noreferrer">
+                    {project.acronym}
+                  </a>
+                </h3>
+                <p>{project.summary}</p>
+                <p class="home-note">
+                  {project.funding}, {project.role.toLowerCase()}
+                </p>
+              </article>
+            )}
+          </For>
+        </div>
       </section>
 
       <section class="row home-row">
-        <h2>Education</h2>
-        <div class="education">
-          <div>
-            <h3>PhD in Computer Science</h3>
-            <p>University of Strasbourg, 2019-2022</p>
-          </div>
-          <div>
-            <h3>MSc in Computer Networks and Embedded Systems</h3>
-            <p>University of Strasbourg, 2019, with high honors</p>
-          </div>
-          <div>
-            <h3>BSc in Mathematics and Computer Science</h3>
-            <p>University of Strasbourg, 2017, with honors</p>
-          </div>
+        <div class="home-label">
+          <h2>Tools</h2>
+          <A href="/tools">All tools</A>
+        </div>
+        <div class="home-tools">
+          <For each={selectedTools}>
+            {(tool) => (
+              <article>
+                <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
+                  <img src={tool.image} alt="" />
+                  <h3>{tool.title}</h3>
+                </a>
+                <p>{tool.summary ?? tool.description}</p>
+              </article>
+            )}
+          </For>
         </div>
       </section>
 

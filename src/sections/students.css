@@ -9,9 +9,8 @@
   font-weight: 600;
 }
 
-.supervision {
-  color: var(--color-text-secondary);
-  font-weight: 400;
+.supervision::first-letter {
+  text-transform: uppercase;
 }
 
 @media (max-width: 720px) {

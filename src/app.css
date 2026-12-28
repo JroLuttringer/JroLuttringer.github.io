@@ -43,6 +43,7 @@
   --page-gutter: 1.5rem;
   --col-label: 12rem;
   --col-gap: 2.5rem;
+  --navbar-height: 4rem;
 }
 
 html {
@@ -132,6 +133,10 @@ h3 {
   color: var(--color-text-secondary);
 }
 
+.page-heading.page-heading-with-nav {
+  margin-bottom: 1rem;
+}
+
 /* ── Sections ── */
 .section + .section {
   margin-top: 4rem;
@@ -182,6 +187,23 @@ h3 {
   font-weight: 600;
 }
 
+/* Rows with a third column of short facts (level, role...) */
+.row-with-facts {
+  grid-template-columns: var(--col-label) minmax(0, 1fr) 11rem;
+}
+
+.row-facts {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.row-facts strong {
+  color: var(--color-text);
+}
+
 /* ── Buttons ── */
 .button {
   padding: 0.55rem 1.1rem 0.45rem;
@@ -209,6 +231,19 @@ h3 {
   background-color: var(--color-link);
 }
 
+@media (max-width: 900px) {
+  .row-with-facts {
+    grid-template-columns: var(--col-label) minmax(0, 1fr);
+  }
+
+  .row-facts {
+    grid-column: 2;
+    flex-flow: row wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.4rem;
+  }
+}
+
 @media (max-width: 720px) {
   :root {
     --text-xxl: 2rem;
@@ -226,5 +261,9 @@ h3 {
   .row {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0.15rem;
+  }
+
+  .row-facts {
+    grid-column: 1;
   }
 }

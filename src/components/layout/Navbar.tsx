@@ -17,15 +17,11 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { href: "/experience", path: "/experience", label: "Experience" },
-    { href: "/publications", path: "/publications", label: "Publications" },
-    { href: "/presentations", path: "/presentations", label: "Presentations" },
-    { href: "/courses", path: "/courses", label: "Courses" },
-    { href: "/mentoring", path: "/mentoring", label: "Mentoring" },
-    { href: "/projects", path: "/projects", label: "Projects" },
-    { href: "/tools", path: "/tools", label: "Tools" },
-    { href: "/awards", path: "/awards", label: "Awards" },
-    { href: "/activities", path: "/activities", label: "Activities" }
+    { href: "/research", label: "Research" },
+    { href: "/publications", label: "Publications" },
+    { href: "/teaching", label: "Teaching" },
+    { href: "/tools", label: "Tools" },
+    { href: "/about", label: "About" },
   ];
 
   return (
@@ -53,7 +49,7 @@ export default function Navbar() {
           {navLinks.map(link => (
             <A
               href={link.href}
-              class={`nav-link ${isActive(link.path) ? 'active' : ''}`}
+              class={`nav-link ${isActive(link.href) ? 'active' : ''}`}
               onClick={() => setIsMenuOpen(false)}
             >
               {link.label}

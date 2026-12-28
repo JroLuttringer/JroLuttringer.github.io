@@ -7,6 +7,10 @@ import "@fontsource-variable/overpass/wght.css";
 import "@fontsource-variable/overpass/wght-italic.css";
 import "./app.css";
 
+// Load the styles of every page upfront: a stylesheet arriving after a page is
+// displayed shifts its content, and links such as /publications#... miss their target.
+import.meta.glob("./{routes,sections}/*.css", { eager: true });
+
 const Layout = (props: ParentProps) => {
   return (
     <>

@@ -3,8 +3,8 @@
   display: grid;
   grid-template-columns: var(--col-label) minmax(0, 1fr);
   column-gap: var(--col-gap);
-  align-items: center;
-  margin-bottom: 3rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
 }
 
 .profile-photo {
@@ -47,29 +47,66 @@
 
 .biography {
   max-width: 68ch;
+  margin-top: 1.5rem;
 }
 
-.interests {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.profile-link {
+  margin-left: 0.5rem;
+  font-weight: 600;
 }
 
-.interests li + li {
-  margin-top: 0.3rem;
+/* ── Selection of papers, projects and tools ── */
+.home-label a {
+  font-size: var(--text-sm);
 }
 
-.education {
-  display: grid;
-  gap: 1rem;
-}
-
-.education h3 {
-  font-size: var(--text-base);
-}
-
-.education p {
+.home-row article p {
   color: var(--color-text-secondary);
+}
+
+.home-row h3 a {
+  color: var(--color-text);
+}
+
+.home-row a:hover h3,
+.home-row h3 a:hover {
+  color: var(--color-link);
+}
+
+.home-row .home-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.home-row .home-awards {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.home-papers {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.home-projects,
+.home-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.home-tools img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.home-tools h3 {
+  color: var(--color-text);
 }
 
 .reviews {
@@ -106,10 +143,12 @@
   }
 
   .home-row {
-    row-gap: 0.5rem;
+    row-gap: 0.75rem;
     padding: 1.5rem 0;
   }
 
+  .home-projects,
+  .home-tools,
   .reviews {
     grid-template-columns: minmax(0, 1fr);
   }
