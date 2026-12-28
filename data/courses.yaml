@@ -15,7 +15,7 @@ currentCourses:
     role: "co-coordinator"
     materials: "https://seafile.unistra.fr/d/a506d1e1749a4f88b4bb/"
   
-  - title: "Software Quality"
+  - title: "Software Development Quality"
     level: "BUT3"
     duration: "2023 - Present"
     volume: "14h CI + 24h TP"

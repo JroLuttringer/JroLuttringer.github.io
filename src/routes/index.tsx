@@ -113,6 +113,7 @@ export default function Home() {
           </figure>
           <figure>
             <blockquote>“You’re the best colleague-type human in the entire universe”</blockquote>
+            <figcaption>W. (he’s a fan)</figcaption>
           </figure>
         </div>
       </section>
