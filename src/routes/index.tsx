@@ -107,6 +107,13 @@ export default function Home() {
             <blockquote>“Just shy of being interesting”</blockquote>
             <figcaption>Very esteemed colleague</figcaption>
           </figure>
+          <figure>
+            <blockquote>“You’re the only one working around here”</blockquote>
+            <figcaption>W. (context irrelevant)</figcaption>
+          </figure>
+          <figure>
+            <blockquote>“You’re the best colleague-type human in the entire universe”</blockquote>
+          </figure>
         </div>
       </section>
     </div>

@@ -5,7 +5,7 @@ currentCourses:
     volume: "8h CI, 12h TP"
     description: "Covers Git workflows and continuous integration."
     role: "coordinator"
-    materials: "https://seafile.unistra.fr/d/f2e3240bf7a94857ba70/"
+    materials: "https://but-a51-jr-luttringer-7e7d4bad8120b0e767389ef8c6511c447589cdeaa.pages.unistra.fr/"
   
   - title: "Programmable Networks"
     level: "Master 2"
@@ -15,7 +15,7 @@ currentCourses:
     role: "co-coordinator"
     materials: "https://seafile.unistra.fr/d/a506d1e1749a4f88b4bb/"
   
-  - title: "Development Quality"
+  - title: "Software Quality"
     level: "BUT3"
     duration: "2023 - Present"
     volume: "14h CI + 24h TP"
@@ -26,18 +26,18 @@ currentCourses:
   - title: "Introduction to Networking"
     level: "BUT1"
     duration: "2022 - Present"
-    volume: "12h TD + 34h TP"
+    volume: "14h TD + 34h TP"
     description: "Introduces Layer 2 and Layer 3 networking, from switching and STP to routing."
-    role: "instructor"
+    role: "coordinator"
     materials: ""
   
   - title: "Network Programming"
     level: "BUT2"
     duration: "2023 - Present"
-    volume: "24h TP" 
+    volume: "6h CM, 24h TP"
     description: "Develops networked applications using C sockets."
-    role: "instructor"
-    materials: ""
+    role: "coordinator"
+    materials: "https://wemmert.pages.unistra.fr/s32/"
 
 previousCourses:
   - title: "Computer Architecture"

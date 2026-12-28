@@ -18,6 +18,14 @@ export default function Activities() {
           <h2>Conference Organization</h2>
           <div>
             <article class="row">
+              <div class="row-label">2026</div>
+              <div class="row-main">
+                <h3>Algotel/Cores 2026</h3>
+                <p>Co-coordinator of the Shadow PC.</p>
+              </div>
+            </article>
+
+            <article class="row">
               <div class="row-label">2022</div>
               <div class="row-main">
                 <h3>IMC 2022 Conference</h3>
