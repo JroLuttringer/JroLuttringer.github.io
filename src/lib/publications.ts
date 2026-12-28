@@ -17,7 +17,7 @@ export type PublicationType = (typeof allTypes)[number];
 
 export type Publication = {
   id: string;
-  selected?: boolean; // shown on the home page
+  home?: "choose" | "recover" | "reveal"; // research question it illustrates on the home page
   type: PublicationType;
   title: string;
   year: number;

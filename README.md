@@ -6,7 +6,7 @@ published as a fully static site on GitHub Pages.
 ## Editing the content
 
 - `data/*.yaml`: publications, projects, presentations, courses, mentoring, tools.
-  `selected: true` shows a publication or a tool on the home page
+  `selected: true` shows a tool on the home page, `home: ...` ties a publication to one of its research questions
 - `src/sections/*.tsx`: the sections of the Research, Teaching and About pages.
   Awards, experience, education and activities are written directly there
 - `src/routes/*.tsx`: the pages themselves
