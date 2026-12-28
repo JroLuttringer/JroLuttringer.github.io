@@ -43,8 +43,10 @@ export default function Home() {
         <div>
           <h1>Jean-Romain Luttringer</h1>
           <p class="profile-role">Assistant Professor at the University of Strasbourg</p>
-          <p class="profile-affiliation">IUT Robert Schuman, CS Department</p>
-          <p class="profile-affiliation">ICube Laboratory, Network Research Group</p>
+          <p class="profile-affiliation">
+            <span>IUT Robert Schuman, CS Department</span>
+            <span>ICube Laboratory, Network Research Group</span>
+          </p>
           <div class="profile-contact">
             <button type="button" class="button button-primary" onClick={openEmail}>
               Email me
@@ -78,74 +80,6 @@ export default function Home() {
       </header>
 
       <section class="row home-row">
-        <div class="home-label">
-          <h2>Selected papers</h2>
-          <A href="/publications">All publications</A>
-        </div>
-        <div class="home-papers">
-          <For each={selectedPapers}>
-            {(paper) => (
-              <article>
-                <h3>
-                  <A href={`/publications#${paper.id}`}>{paper.title}</A>
-                </h3>
-                <p>
-                  {paper.venue}, {paper.year}
-                </p>
-                <Show when={paper.awards?.length}>
-                  <p class="home-awards">{paper.awards!.join(", ")}</p>
-                </Show>
-              </article>
-            )}
-          </For>
-        </div>
-      </section>
-
-      <section class="row home-row">
-        <div class="home-label">
-          <h2>Projects</h2>
-          <A href="/research">All research</A>
-        </div>
-        <div class="home-projects">
-          <For each={projects}>
-            {(project) => (
-              <article>
-                <h3>
-                  <a href={`https://${project.website}`} target="_blank" rel="noopener noreferrer">
-                    {project.acronym}
-                  </a>
-                </h3>
-                <p>{project.summary}</p>
-                <p class="home-note">
-                  {project.funding}, {project.role.toLowerCase()}
-                </p>
-              </article>
-            )}
-          </For>
-        </div>
-      </section>
-
-      <section class="row home-row">
-        <div class="home-label">
-          <h2>Tools</h2>
-          <A href="/tools">All tools</A>
-        </div>
-        <div class="home-tools">
-          <For each={selectedTools}>
-            {(tool) => (
-              <article>
-                <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
-                  <img src={tool.image} alt="" />
-                  <h3>{tool.title}</h3>
-                </a>
-                <p>{tool.summary ?? tool.description}</p>
-              </article>
-            )}
-          </For>
-        </div>
-      </section>
-
-      <section class="row home-row">
         <h2>What colleagues say</h2>
         <div class="reviews">
           <figure>
@@ -168,6 +102,78 @@ export default function Home() {
             <blockquote>“You’re the best colleague-type human in the entire universe”</blockquote>
             <figcaption>W. (he’s a fan)</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="row home-row">
+        <div class="home-label">
+          <h2>Selected papers</h2>
+          <A href="/publications">All publications</A>
+        </div>
+        <div class="home-papers">
+          <For each={selectedPapers}>
+            {(paper) => (
+              <article>
+                <h3>
+                  <A href={`/publications#${paper.id}`}>{paper.title}</A>
+                </h3>
+                <p>
+                  {paper.venue}, {paper.year}
+                  <Show when={paper.awards?.length}>
+                    <strong class="home-awards">{paper.awards!.join(", ")}</strong>
+                  </Show>
+                </p>
+              </article>
+            )}
+          </For>
+        </div>
+      </section>
+
+      <section class="row home-row">
+        <div class="home-label">
+          <h2>Projects</h2>
+          <A href="/research">All research</A>
+        </div>
+        <div class="home-projects">
+          <For each={projects}>
+            {(project) => (
+              <article>
+                <h3>
+                  <a href={`https://${project.website}`} target="_blank" rel="noopener noreferrer">
+                    {project.acronym}
+                  </a>
+                  <span class="home-note">
+                    {project.funding}, {project.role.toLowerCase()}
+                  </span>
+                </h3>
+                <p>{project.summary}</p>
+              </article>
+            )}
+          </For>
+        </div>
+      </section>
+
+      <section class="row home-row">
+        <div class="home-label">
+          <h2>Tools</h2>
+          <A href="/tools">All tools</A>
+        </div>
+        <div class="home-tools">
+          <For each={selectedTools}>
+            {(tool) => (
+              <article>
+                <img src={tool.image} alt="" />
+                <div>
+                  <h3>
+                    <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
+                      {tool.title}
+                    </a>
+                  </h3>
+                  <p>{tool.summary ?? tool.description}</p>
+                </div>
+              </article>
+            )}
+          </For>
         </div>
       </section>
     </div>
