@@ -10,23 +10,20 @@ import "./index.css";
 
 // Each question is illustrated by a scene of the network, and by the publication
 // that has the same "home" value in data/publications.yaml
-const questions: { scene: Scene; label: string; short: string; caption: string }[] = [
+const questions: { scene: Scene; label: string; caption: string }[] = [
   {
     scene: "choose",
     label: "choose their paths",
-    short: "Source Routing",
     caption: "The default route is not always the best one. With source routing, packets carry the waypoints to go through.",
   },
   {
     scene: "recover",
     label: "recover when those paths break",
-    short: "Hot-Potato",
     caption: "When a link fails, traffic has to find another way, and fast. Click any link to cut it.",
   },
   {
     scene: "reveal",
     label: "hide some of their parts, and how to map them",
-    short: "TNT",
     caption: "Some routers sit inside tunnels, where usual measurements do not see them. The right probes reveal them.",
   },
 ];
@@ -66,117 +63,111 @@ export default function Home() {
     <div>
       <Title>Jean-Romain Luttringer - Academic Portfolio</Title>
 
-      <div class="intro">
+      <header class="split identity">
+        <div class="identity-name">
+          <img src="/images/jro-pic.jpg" alt="" width="270" height="270" />
+          <h1>Jean-Romain Luttringer</h1>
+        </div>
         <div>
-          <header class="identity">
-            <img src="/images/jro-pic.jpg" alt="" width="270" height="270" />
-            <div>
-              <h1>Jean-Romain Luttringer</h1>
-              <p>
-                Assistant Professor
-                <br />
-                University of Strasbourg, ICube lab
-              </p>
-              <p class="links">
-                <Show when={emailRevealed()} fallback={<button type="button" onClick={openEmail}>Email</button>}>
-                  <span>jr [dot] luttringer [at] unistra [dot] fr</span>
-                </Show>
-                <For each={profiles}>
-                  {(profile) => (
-                    <a href={profile.href} target="_blank" rel="me noopener noreferrer">
-                      {profile.label}
-                    </a>
-                  )}
-                </For>
-              </p>
-            </div>
-          </header>
-
-          <h2 class="questions-title">I study how networks</h2>
-          <div class="questions">
-            <For each={questions}>
-              {(item) => (
-                <button type="button" aria-pressed={question() === item} onClick={() => select(item)}>
-                  <strong>{item.label}</strong>
-                  <span>
-                    {item.short}, {paperOf(item.scene).year}
-                  </span>
-                </button>
+          <p>
+            Assistant Professor at the University of Strasbourg. I teach at the IUT Robert Schuman and do research at the ICube lab.
+          </p>
+          <p class="links">
+            <Show when={emailRevealed()} fallback={<button type="button" onClick={openEmail}>Email</button>}>
+              <span>jr [dot] luttringer [at] unistra [dot] fr</span>
+            </Show>
+            <For each={profiles}>
+              {(profile) => (
+                <a href={profile.href} target="_blank" rel="me noopener noreferrer">
+                  {profile.label}
+                </a>
               )}
             </For>
-          </div>
+          </p>
         </div>
+      </header>
 
+      <section class="split work">
+        <div class="questions">
+          <h2>I study how networks</h2>
+          <For each={questions}>
+            {(item) => (
+              <button type="button" aria-pressed={question() === item} onClick={() => select(item)}>
+                {item.label}
+              </button>
+            )}
+          </For>
+          <p class="topology-caption" aria-live="polite">
+            {status().reachable ? question().caption : "No route left: nothing gets through until a link is repaired."}
+          </p>
+          <p class="topology-links">
+            <A href={`/publications#${paperOf(question().scene).id}`}>Read the paper</A>
+          </p>
+        </div>
         <div>
           <div class="topology" ref={stage} />
-          <div class="topology-caption">
-            <p aria-live="polite">
-              {status().reachable ? question().caption : "No route left: nothing gets through until a link is repaired."}
-            </p>
-            <p class="links">
-              <A href={`/publications#${paperOf(question().scene).id}`}>Read the paper</A>
-              <Show when={status().cuts > 0}>
-                <button type="button" onClick={() => topology?.repair()}>Repair</button>
-              </Show>
-              <button type="button" class="topology-pause" onClick={togglePaused}>
-                {paused() ? "Play" : "Pause"}
-              </button>
-            </p>
-          </div>
+          <p class="topology-links">
+            <Show when={status().cuts > 0}>
+              <button type="button" onClick={() => topology?.repair()}>Repair the network</button>
+            </Show>
+            <button type="button" class="topology-pause" onClick={togglePaused}>
+              {paused() ? "Play" : "Pause"}
+            </button>
+          </p>
         </div>
-      </div>
+      </section>
 
-      <div class="glimpse">
+      <section class="split">
         <div>
-          <section>
-            <h2>Current courses</h2>
-            <ul class="home-courses">
-              <For each={courses.currentCourses}>
-                {(course) => (
-                  <li>
-                    <strong>{course.title}</strong>
-                    <span>{course.level}</span>
-                    <Show when={course.materials} fallback={<span />}>
-                      <a href={course.materials} target="_blank" rel="noopener noreferrer" aria-label={`Materials of ${course.title}`}>
-                        Materials
-                      </a>
-                    </Show>
-                  </li>
-                )}
-              </For>
-            </ul>
-            <A href="/teaching">All courses and student projects</A>
-          </section>
-
-          <section>
-            <h2>Tools to play with</h2>
-            <div class="home-tools">
-              <For each={selectedTools}>
-                {(tool) => (
-                  <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
-                    <img src={tool.image} alt="" />
-                    <strong>{tool.title}</strong>
-                    <span>{tool.summary ?? tool.description}</span>
-                  </a>
-                )}
-              </For>
-            </div>
-            <A href="/tools">All tools</A>
-          </section>
+          <h2>Current courses</h2>
+          <A href="/teaching">All my teaching</A>
         </div>
+        <ul class="home-courses">
+          <For each={courses.currentCourses}>
+            {(course) => (
+              <li>
+                <Show when={course.materials} fallback={<span>{course.title}</span>}>
+                  <a href={course.materials} target="_blank" rel="noopener noreferrer">{course.title}</a>
+                </Show>
+                <span class="muted">{course.level}</span>
+              </li>
+            )}
+          </For>
+        </ul>
+      </section>
 
-        <aside aria-labelledby="quotes-title">
-          <h2 id="quotes-title">What colleagues say</h2>
+      <section class="split">
+        <div>
+          <h2>What colleagues say</h2>
+        </div>
+        <div class="pair">
           <For each={quotes}>
             {(quote) => (
               <figure>
                 <blockquote>“{quote.text}”</blockquote>
-                <figcaption>{quote.signature}</figcaption>
+                <figcaption class="muted">{quote.signature}</figcaption>
               </figure>
             )}
           </For>
-        </aside>
-      </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>Tools to play with</h2>
+          <A href="/tools">All my tools</A>
+        </div>
+        <div class="pair home-tools">
+          <For each={selectedTools}>
+            {(tool) => (
+              <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
+                <img src={tool.image} alt="" />
+                {tool.title}
+              </a>
+            )}
+          </For>
+        </div>
+      </section>
     </div>
   );
 }
