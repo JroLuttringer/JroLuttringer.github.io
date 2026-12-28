@@ -1,191 +1,222 @@
 {
-  "_components-9pXDkLPF.js": {
-    "file": "assets/components-9pXDkLPF.js",
+  "_components-DQYw5lKE.js": {
+    "file": "assets/components-DQYw5lKE.js",
     "name": "components",
     "imports": [
-      "_index-Bt17R3W-.js"
+      "_index-DeenVQ-l.js"
     ]
   },
-  "_index-Bt17R3W-.js": {
-    "file": "assets/index-Bt17R3W-.js",
+  "_index-DeenVQ-l.js": {
+    "file": "assets/index-DeenVQ-l.js",
     "name": "index"
   },
   "_js-yaml-mbYHt68G.js": {
     "file": "assets/js-yaml-mbYHt68G.js",
     "name": "js-yaml"
   },
-  "_preload-helper-ug3pwPZ1.js": {
-    "file": "assets/preload-helper-ug3pwPZ1.js",
-    "name": "preload-helper"
+  "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-ext-wght-italic.woff2": {
+    "file": "assets/overpass-cyrillic-ext-wght-italic-DDCbndlr.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-ext-wght-italic.woff2"
   },
-  "node_modules/chart.js/dist/chart.js": {
-    "file": "assets/chart-BaIULsZS.js",
-    "name": "chart",
-    "src": "node_modules/chart.js/dist/chart.js",
-    "isDynamicEntry": true
+  "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/overpass-cyrillic-ext-wght-normal-fyyL7ZOh.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-wght-italic.woff2": {
+    "file": "assets/overpass-cyrillic-wght-italic-4lf3YB4H.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-wght-normal.woff2": {
+    "file": "assets/overpass-cyrillic-wght-normal-dWk476iz.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-extra-wght-italic.woff2": {
+    "file": "assets/overpass-extra-wght-italic-BvhTKFsj.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-extra-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-extra-wght-normal.woff2": {
+    "file": "assets/overpass-extra-wght-normal-DS-aBcVK.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-latin-ext-wght-italic.woff2": {
+    "file": "assets/overpass-latin-ext-wght-italic-WMjq7TXS.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-latin-ext-wght-normal.woff2": {
+    "file": "assets/overpass-latin-ext-wght-normal-DkMkMsHI.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-italic.woff2": {
+    "file": "assets/overpass-latin-wght-italic-DgkhNtsr.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2": {
+    "file": "assets/overpass-latin-wght-normal-ck-mgHKF.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-vietnamese-wght-italic.woff2": {
+    "file": "assets/overpass-vietnamese-wght-italic-DIpRlSWG.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-vietnamese-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/overpass/files/overpass-vietnamese-wght-normal.woff2": {
+    "file": "assets/overpass-vietnamese-wght-normal-D9hQihmS.woff2",
+    "src": "node_modules/@fontsource-variable/overpass/files/overpass-vietnamese-wght-normal.woff2"
   },
   "src/routes/[...404].tsx?pick=default&pick=$css": {
-    "file": "assets/_...404_-BD5LaKtZ.js",
+    "file": "assets/_...404_-CeHSTmVH.js",
     "name": "_...404_",
     "src": "src/routes/[...404].tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js",
-      "_components-9pXDkLPF.js"
+      "_index-DeenVQ-l.js",
+      "_components-DQYw5lKE.js"
     ]
   },
   "src/routes/activities.tsx?pick=default&pick=$css": {
-    "file": "assets/activities-BFn3mhA8.js",
+    "file": "assets/activities-bW4VfAYq.js",
     "name": "activities",
     "src": "src/routes/activities.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js"
+      "_index-DeenVQ-l.js"
     ],
     "css": [
-      "assets/activities-CcJAvXi0.css"
+      "assets/activities-XabEFHDh.css"
     ]
   },
   "src/routes/awards.tsx?pick=default&pick=$css": {
-    "file": "assets/awards-BmhDUZSj.js",
+    "file": "assets/awards-CASZVr7q.js",
     "name": "awards",
     "src": "src/routes/awards.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js"
-    ],
-    "css": [
-      "assets/awards-Cylkwt9v.css"
+      "_index-DeenVQ-l.js"
     ]
   },
   "src/routes/courses.tsx?pick=default&pick=$css": {
-    "file": "assets/courses-BqzqqzDD.js",
+    "file": "assets/courses-DPP-KqPW.js",
     "name": "courses",
     "src": "src/routes/courses.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js",
+      "_index-DeenVQ-l.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
-      "assets/courses-B66XIO4g.css"
+      "assets/courses-F1RyTh5L.css"
     ]
   },
   "src/routes/experience.tsx?pick=default&pick=$css": {
-    "file": "assets/experience-B_4-2Mp1.js",
+    "file": "assets/experience-CHqklEdj.js",
     "name": "experience",
     "src": "src/routes/experience.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js"
+      "_index-DeenVQ-l.js"
     ],
     "css": [
-      "assets/experience-CaNDaddT.css"
+      "assets/experience-D451zz3l.css"
     ]
   },
   "src/routes/index.tsx?pick=default&pick=$css": {
-    "file": "assets/index-tSQbLt0w.js",
+    "file": "assets/index-DqLjLx6W.js",
     "name": "index",
     "src": "src/routes/index.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js"
+      "_index-DeenVQ-l.js"
     ],
     "css": [
-      "assets/index-C8AgIi_E.css"
+      "assets/index-DIG9uPXj.css"
     ]
   },
   "src/routes/mentoring.tsx?pick=default&pick=$css": {
-    "file": "assets/mentoring-B9Bo494P.js",
+    "file": "assets/mentoring-DoZ5xIbv.js",
     "name": "mentoring",
     "src": "src/routes/mentoring.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js",
+      "_index-DeenVQ-l.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
-      "assets/mentoring-Cw3LUIN8.css"
+      "assets/mentoring-D6rdVQEn.css"
     ]
   },
   "src/routes/presentations.tsx?pick=default&pick=$css": {
-    "file": "assets/presentations-CEs3z9Sn.js",
+    "file": "assets/presentations-Dyri-8ou.js",
     "name": "presentations",
     "src": "src/routes/presentations.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js",
+      "_index-DeenVQ-l.js",
       "_js-yaml-mbYHt68G.js",
-      "_components-9pXDkLPF.js"
+      "_components-DQYw5lKE.js"
     ],
     "css": [
-      "assets/presentations-D1ydV1n0.css"
+      "assets/presentations-BL9M91Zu.css"
     ]
   },
   "src/routes/projects.tsx?pick=default&pick=$css": {
-    "file": "assets/projects-BMg5U3gM.js",
+    "file": "assets/projects-Cawk2_Fo.js",
     "name": "projects",
     "src": "src/routes/projects.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js"
+      "_index-DeenVQ-l.js"
     ],
     "css": [
-      "assets/projects-SiJ-pLhS.css"
+      "assets/projects-BOlKSsJ6.css"
     ]
   },
   "src/routes/publications.tsx?pick=default&pick=$css": {
-    "file": "assets/publications-BrBuj9-k.js",
+    "file": "assets/publications-DqEAzTW7.js",
     "name": "publications",
     "src": "src/routes/publications.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_preload-helper-ug3pwPZ1.js",
-      "_index-Bt17R3W-.js",
+      "_index-DeenVQ-l.js",
       "_js-yaml-mbYHt68G.js"
     ],
-    "dynamicImports": [
-      "node_modules/chart.js/dist/chart.js"
-    ],
     "css": [
-      "assets/publications-BQsFEQRw.css"
+      "assets/publications-Cgrk0C6k.css"
     ]
   },
   "src/routes/tools.tsx?pick=default&pick=$css": {
-    "file": "assets/tools-46g8Sio1.js",
+    "file": "assets/tools-BwLUJg5T.js",
     "name": "tools",
     "src": "src/routes/tools.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js",
+      "_index-DeenVQ-l.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
-      "assets/tools-DDEVVIOC.css"
+      "assets/tools-C8BntNxe.css"
     ]
   },
   "virtual:$vinxi/handler/client": {
-    "file": "assets/client-D8orIBMT.js",
+    "file": "assets/client-DUAZoIcU.js",
     "name": "client",
     "src": "virtual:$vinxi/handler/client",
     "isEntry": true,
     "imports": [
-      "_index-Bt17R3W-.js",
-      "_preload-helper-ug3pwPZ1.js",
-      "_components-9pXDkLPF.js"
+      "_index-DeenVQ-l.js",
+      "_components-DQYw5lKE.js"
     ],
     "dynamicImports": [
+      "src/routes/[...404].tsx?pick=default&pick=$css",
       "src/routes/activities.tsx?pick=default&pick=$css",
       "src/routes/awards.tsx?pick=default&pick=$css",
       "src/routes/courses.tsx?pick=default&pick=$css",
@@ -195,11 +226,24 @@
       "src/routes/presentations.tsx?pick=default&pick=$css",
       "src/routes/projects.tsx?pick=default&pick=$css",
       "src/routes/publications.tsx?pick=default&pick=$css",
-      "src/routes/tools.tsx?pick=default&pick=$css",
-      "src/routes/[...404].tsx?pick=default&pick=$css"
+      "src/routes/tools.tsx?pick=default&pick=$css"
     ],
     "css": [
-      "assets/client-OR1p4_40.css"
+      "assets/client-r8QzpSZx.css"
+    ],
+    "assets": [
+      "assets/overpass-cyrillic-wght-normal-dWk476iz.woff2",
+      "assets/overpass-cyrillic-ext-wght-normal-fyyL7ZOh.woff2",
+      "assets/overpass-latin-ext-wght-normal-DkMkMsHI.woff2",
+      "assets/overpass-vietnamese-wght-normal-D9hQihmS.woff2",
+      "assets/overpass-latin-wght-normal-ck-mgHKF.woff2",
+      "assets/overpass-extra-wght-normal-DS-aBcVK.woff2",
+      "assets/overpass-cyrillic-wght-italic-4lf3YB4H.woff2",
+      "assets/overpass-cyrillic-ext-wght-italic-DDCbndlr.woff2",
+      "assets/overpass-latin-ext-wght-italic-WMjq7TXS.woff2",
+      "assets/overpass-vietnamese-wght-italic-DIpRlSWG.woff2",
+      "assets/overpass-latin-wght-italic-DgkhNtsr.woff2",
+      "assets/overpass-extra-wght-italic-BvhTKFsj.woff2"
     ]
   }
 }
