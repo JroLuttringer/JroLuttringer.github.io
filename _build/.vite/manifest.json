@@ -1,6 +1,6 @@
 {
-  "_Contact-CUvyinrk.js": {
-    "file": "assets/Contact-CUvyinrk.js",
+  "_Contact-Dpof3laT.js": {
+    "file": "assets/Contact-Dpof3laT.js",
     "name": "Contact",
     "imports": [
       "_index-DRMdPEcN.js",
@@ -109,14 +109,14 @@
     ]
   },
   "src/routes/about.tsx?pick=default&pick=$css": {
-    "file": "assets/about-5GNvnqOL.js",
+    "file": "assets/about-DulcC93v.js",
     "name": "about",
     "src": "src/routes/about.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Contact-CUvyinrk.js",
+      "_Contact-Dpof3laT.js",
       "_Page-oM0PejsB.js",
       "_about-BwH5BNs5.js",
       "_js-yaml-mbYHt68G.js"
@@ -126,14 +126,14 @@
     ]
   },
   "src/routes/index.tsx?pick=default&pick=$css": {
-    "file": "assets/index-IM3mTGWp.js",
+    "file": "assets/index-BlfKNADQ.js",
     "name": "index",
     "src": "src/routes/index.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Contact-CUvyinrk.js",
+      "_Contact-Dpof3laT.js",
       "_Page-oM0PejsB.js"
     ],
     "css": [
@@ -200,7 +200,7 @@
     ]
   },
   "virtual:$vinxi/handler/client": {
-    "file": "assets/client-DkBsf1cD.js",
+    "file": "assets/client-BrgrDJn0.js",
     "name": "client",
     "src": "virtual:$vinxi/handler/client",
     "isEntry": true,
