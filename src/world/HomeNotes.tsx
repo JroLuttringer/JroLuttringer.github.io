@@ -22,13 +22,13 @@ type Place = { years: [number, number, string][]; work: [number, number, number,
 const up = (gap: number) => `top: auto; bottom: calc(100% + ${gap}px)`;
 const PLACES: Record<Variant, Place> = {
   desk: {
-    years: [[84, 620, "left: 0"], [276, 544, "left: 0"], [500, 491, "left: 0"], [546, 533, "left: 0"]],
+    years: [[84, 674, "left: 0"], [284, 566, "left: 0"], [500, 494, "left: 0"], [546, 536, "left: 0"]],
     work: [
-      [606, 544, 430, 96, "left: 90px"],
-      [764, 402, 84, 84, `left: 0; ${up(8)}`],
-      [866, 402, 64, 104, `left: 0; ${up(8)}`],
-      [682, 418, 40, 60, `left: -60px; ${up(32)}`],
-      [866, 582, 42, 52, "left: -60px"],
+      [606, 520, 430, 76, "left: 90px"],
+      [762, 370, 84, 82, `left: 0; ${up(8)}`],
+      [866, 366, 58, 100, `left: 0; ${up(8)}`],
+      [680, 396, 40, 62, `left: -60px; ${up(32)}`],
+      [876, 546, 42, 50, "left: -60px"],
     ],
   },
   phone: {

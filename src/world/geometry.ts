@@ -66,7 +66,7 @@ const SHELLS = [
   { r: 82, color: "#f8e0c6" },
 ];
 
-const desk = { width: 1280, height: 466, R: 2800, cx: 640, top: 322 };
+const desk = { width: 1280, height: 466, R: 2800, cx: 830, top: 322 };
 const phone = { width: 390, height: 330, R: 900, cx: 215, top: 262 };
 
 const page = (id: Exclude<PageId, "home" | "lost">, variant: Variant): View => {
@@ -99,8 +99,8 @@ export const VIEWS: Record<Variant, Record<PageId, View>> = {
     ...pages("desk"),
     home: {
       ...DAY,
-      width: 1280, height: 700, R: 1200, cx: 640, top: 465, angle: ANGLES.home,
-      sun: { x: 820, y: 412, r: 142 },
+      width: 1280, height: 720, R: 1200, cx: 760, top: 445, angle: ANGLES.home,
+      sun: { x: 842, y: 392, r: 142 },
       star: { x: 1118, y: 190, age: AGES.home, size: 1 },
       moon: { x: 862, y: 760, r: 172 },
     },

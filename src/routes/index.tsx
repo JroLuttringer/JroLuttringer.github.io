@@ -27,9 +27,9 @@ export default function Home() {
             </p>
             <p>
               Three papers to start with:{" "}
-              <a href="/publications#a-simple-and-general-operational-framework-to-deploy">optimal source routing</a> (ToN 2025),{" "}
-              <a href="/publications#a-fast-convergence-routing-of-the-hot-potato">faster hot-potato routing</a> (INFOCOM 2021), and, since “all its forms”
-              includes time travel, <a href="/publications#on-time-travel-planning-in-dynamic-graphs">planning trips through time</a> (TCS 2025).
+              <a href="/publications#a-simple-and-general-operational-framework-to-deploy">optimal source routing</a> (ToN 2025),{" "}
+              <a href="/publications#a-fast-convergence-routing-of-the-hot-potato">faster hot-potato routing</a> (INFOCOM 2021), and, since “all its forms”
+              includes time travel, <a href="/publications#on-time-travel-planning-in-dynamic-graphs">planning trips through time</a> (TCS 2025).
             </p>
             <p>
               See all <a href="/publications">publications</a>, <a href="/research#presentations">presentations</a>,{" "}

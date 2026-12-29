@@ -1,4 +1,4 @@
-<g transform="translate(576 322.7) rotate(-1.31) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(576 333.5) rotate(-5.20) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M-13 -21H13V0H-13Z" fill="#26292b" stroke-width="2.400">
 </path>
 <path d="M-5 -22C-5 -26 5 -26 5 -22" stroke-width="2">
@@ -12,7 +12,7 @@
 <path d="M9 -17.500H9.100" stroke="#e2935c" stroke-width="2.600">
 </path>
 </g>
-<g transform="translate(656 322.0) rotate(0.33) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(656 327.4) rotate(-3.56) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M-12 -4H7" stroke-width="7">
 </path>
 <path d="M-2 -11L13 -14L15 0" stroke-width="5">
@@ -38,7 +38,7 @@
 <path d="M-6 -27L-9 -18L1 -14.500" stroke-width="3.400">
 </path>
 </g>
-<g transform="translate(752 324.2) rotate(2.29) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(752 323.1) rotate(-1.60) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M-9 1L9 -3M-9 -3L9 1" stroke-width="3.600">
 </path>
 <g transform="translate(0 -4)"><g class="flame"><g transform="translate(0 4)"><path d="M0 -4C-8 -4 -9 -11 -5 -16C-4 -13.500 -2.500 -13 -2 -14C-3 -19 0 -23 2 -26C2 -21 8 -17 8 -11C8 -7 5 -4 0 -4Z" fill="#e2935c" stroke="none">
@@ -46,10 +46,10 @@
 <g transform="translate(0 -4)"><g class="flame two"><g transform="translate(0 4)"><path d="M0.500 -4C-3 -4 -4 -7.500 -2 -10C-1 -9 0 -10 0.500 -13C2 -10.500 4.500 -9.500 4.500 -7.500C4.500 -5.500 3 -4 0.500 -4Z" fill="#eecdb1" stroke="none">
 </path></g></g></g>
 </g>
-<g transform="translate(905 334.6) rotate(5.43) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="translate(905 323.0) rotate(1.53) scale(2.10 2.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="M0 -45L-12 0M0 -45L12 0M0 -45V-3" stroke-width="2.600">
 </path>
-<g transform="translate(0 -45) rotate(-28.9)">
+<g transform="translate(0 -45) rotate(-22.0)">
 <path d="M-21 -3H-8V3H-21ZM-9 -4.600H26V4.600H-9ZM24 -6.200H32V6.200H24Z" fill="#26292b" stroke="none">
 </path>
 <path d="M-2 -7.500H10" stroke-width="2">

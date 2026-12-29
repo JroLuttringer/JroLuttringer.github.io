@@ -1,19 +1,21 @@
-.page-home .hero { height: calc(700px * var(--s)); padding-top: calc(71px * var(--s)); }
+.page-home .hero { height: calc(720px * var(--s)); padding-top: calc(71px * var(--s)); }
 .page-home .hero h1 { font-size: calc(66px * var(--s)); }
 .page-home .hero p { width: calc(540px * var(--s)); margin-top: calc(18px * var(--s)); font-size: calc(23px * var(--s)); line-height: 1.38; text-wrap: wrap; }
 
 .home-content {
   display: grid;
-  grid-template-columns: minmax(0, 600px) minmax(0, 430px);
+  grid-template-columns: minmax(0, 536px) minmax(0, 430px);
   justify-content: space-between;
   align-items: start;
   gap: 48px;
   padding-top: 4px;
+  padding-left: calc(var(--side) + 92px * var(--s)); /* in the middle of the planet, which is not in the middle of the page */
   padding-bottom: 72px;
   font-size: 20px;
 }
 .home-content h2 { margin-bottom: 8px; font-size: 28px; line-height: 1.2; }
 .home-text { display: flex; flex-direction: column; gap: 34px; }
+.home-text p { text-wrap: pretty; }
 .home-text p + p { margin-top: 12px; }
 
 .quotes { display: flex; flex-direction: column; gap: 18px; }
