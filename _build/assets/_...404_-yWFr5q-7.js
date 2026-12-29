@@ -1,1 +1,0 @@
-import{P as e}from"./Page-DU7HXtg_.js";import{j as o}from"./index-DRMdPEcN.js";function r(){return o(e,{name:"lost",title:"404",summary:"You’ve wandered a bit too far. The lamp will take you home."})}export{r as default};

@@ -1,14 +1,14 @@
 {
-  "_Contact-Bciw1Xf-.js": {
-    "file": "assets/Contact-Bciw1Xf-.js",
+  "_Contact-CUvyinrk.js": {
+    "file": "assets/Contact-CUvyinrk.js",
     "name": "Contact",
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Page-DU7HXtg_.js"
+      "_Page-oM0PejsB.js"
     ]
   },
-  "_Page-DU7HXtg_.js": {
-    "file": "assets/Page-DU7HXtg_.js",
+  "_Page-oM0PejsB.js": {
+    "file": "assets/Page-oM0PejsB.js",
     "name": "Page",
     "imports": [
       "_index-DRMdPEcN.js"
@@ -21,13 +21,13 @@
       "_js-yaml-mbYHt68G.js"
     ]
   },
-  "_about-DdHG_n_B.css": {
-    "file": "assets/about-DdHG_n_B.css",
-    "src": "_about-DdHG_n_B.css"
+  "_about-Czg73Ery.css": {
+    "file": "assets/about-Czg73Ery.css",
+    "src": "_about-Czg73Ery.css"
   },
-  "_index-Cw8SXbop.css": {
-    "file": "assets/index-Cw8SXbop.css",
-    "src": "_index-Cw8SXbop.css"
+  "_index-BEw3RD0D.css": {
+    "file": "assets/index-BEw3RD0D.css",
+    "src": "_index-BEw3RD0D.css"
   },
   "_index-DRMdPEcN.js": {
     "file": "assets/index-DRMdPEcN.js",
@@ -37,8 +37,8 @@
     "file": "assets/js-yaml-mbYHt68G.js",
     "name": "js-yaml"
   },
-  "_publication-filter-DDJdcpIu.js": {
-    "file": "assets/publication-filter-DDJdcpIu.js",
+  "_publication-filter--9RSLjqg.js": {
+    "file": "assets/publication-filter--9RSLjqg.js",
     "name": "publication-filter",
     "imports": [
       "_js-yaml-mbYHt68G.js",
@@ -46,24 +46,24 @@
       "_index-DRMdPEcN.js"
     ],
     "css": [
-      "assets/publication-filter-dXUgEQTM.css"
+      "assets/publication-filter-aU-W30nu.css"
     ]
   },
-  "_publication-filter-dXUgEQTM.css": {
-    "file": "assets/publication-filter-dXUgEQTM.css",
-    "src": "_publication-filter-dXUgEQTM.css"
+  "_publication-filter-aU-W30nu.css": {
+    "file": "assets/publication-filter-aU-W30nu.css",
+    "src": "_publication-filter-aU-W30nu.css"
   },
-  "_research-D7YPcEaf.css": {
-    "file": "assets/research-D7YPcEaf.css",
-    "src": "_research-D7YPcEaf.css"
+  "_research-C-Y1GwYt.css": {
+    "file": "assets/research-C-Y1GwYt.css",
+    "src": "_research-C-Y1GwYt.css"
   },
   "_text-C-Nnzz2S.js": {
     "file": "assets/text-C-Nnzz2S.js",
     "name": "text"
   },
-  "_tools-CjenWMTn.css": {
-    "file": "assets/tools-CjenWMTn.css",
-    "src": "_tools-CjenWMTn.css"
+  "_tools-BusYYXOU.css": {
+    "file": "assets/tools-BusYYXOU.css",
+    "src": "_tools-BusYYXOU.css"
   },
   "node_modules/@fontsource-variable/jost/files/jost-cyrillic-wght-italic.woff2": {
     "file": "assets/jost-cyrillic-wght-italic-DPLPmwrb.woff2",
@@ -98,114 +98,114 @@
     "src": "node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2"
   },
   "src/routes/[...404].tsx?pick=default&pick=$css": {
-    "file": "assets/_...404_-yWFr5q-7.js",
+    "file": "assets/_...404_-NyzGKbOs.js",
     "name": "_...404_",
     "src": "src/routes/[...404].tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
-      "_Page-DU7HXtg_.js",
+      "_Page-oM0PejsB.js",
       "_index-DRMdPEcN.js"
     ]
   },
   "src/routes/about.tsx?pick=default&pick=$css": {
-    "file": "assets/about-DT506gbO.js",
+    "file": "assets/about-5GNvnqOL.js",
     "name": "about",
     "src": "src/routes/about.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Contact-Bciw1Xf-.js",
-      "_Page-DU7HXtg_.js",
+      "_Contact-CUvyinrk.js",
+      "_Page-oM0PejsB.js",
       "_about-BwH5BNs5.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
-      "assets/about-DdHG_n_B.css"
+      "assets/about-Czg73Ery.css"
     ]
   },
   "src/routes/index.tsx?pick=default&pick=$css": {
-    "file": "assets/index-Bzh-g0Fe.js",
+    "file": "assets/index-IM3mTGWp.js",
     "name": "index",
     "src": "src/routes/index.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Contact-Bciw1Xf-.js",
-      "_Page-DU7HXtg_.js"
+      "_Contact-CUvyinrk.js",
+      "_Page-oM0PejsB.js"
     ],
     "css": [
-      "assets/index-Cw8SXbop.css"
+      "assets/index-BEw3RD0D.css"
     ]
   },
   "src/routes/publications.tsx?pick=default&pick=$css": {
-    "file": "assets/publications-bRW8C4Gw.js",
+    "file": "assets/publications-DhRJ0ttV.js",
     "name": "publications",
     "src": "src/routes/publications.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Page-DU7HXtg_.js",
-      "_publication-filter-DDJdcpIu.js",
+      "_Page-oM0PejsB.js",
+      "_publication-filter--9RSLjqg.js",
       "_js-yaml-mbYHt68G.js",
       "_text-C-Nnzz2S.js"
     ]
   },
   "src/routes/research.tsx?pick=default&pick=$css": {
-    "file": "assets/research-B7T8EYgk.js",
+    "file": "assets/research-B2D9knq6.js",
     "name": "research",
     "src": "src/routes/research.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Page-DU7HXtg_.js",
+      "_Page-oM0PejsB.js",
       "_about-BwH5BNs5.js",
       "_js-yaml-mbYHt68G.js",
       "_text-C-Nnzz2S.js"
     ],
     "css": [
-      "assets/research-D7YPcEaf.css"
+      "assets/research-C-Y1GwYt.css"
     ]
   },
   "src/routes/teaching.tsx?pick=default&pick=$css": {
-    "file": "assets/teaching-vHXRYzNP.js",
+    "file": "assets/teaching-BvWlDem0.js",
     "name": "teaching",
     "src": "src/routes/teaching.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Page-DU7HXtg_.js",
+      "_Page-oM0PejsB.js",
       "_js-yaml-mbYHt68G.js",
       "_text-C-Nnzz2S.js"
     ]
   },
   "src/routes/tools.tsx?pick=default&pick=$css": {
-    "file": "assets/tools-UoO1_TuN.js",
+    "file": "assets/tools-sdbAQk6C.js",
     "name": "tools",
     "src": "src/routes/tools.tsx?pick=default&pick=$css",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_index-DRMdPEcN.js",
-      "_Page-DU7HXtg_.js",
+      "_Page-oM0PejsB.js",
       "_js-yaml-mbYHt68G.js"
     ],
     "css": [
-      "assets/tools-CjenWMTn.css"
+      "assets/tools-BusYYXOU.css"
     ]
   },
   "virtual:$vinxi/handler/client": {
-    "file": "assets/client-DRGYMkwM.js",
+    "file": "assets/client-DkBsf1cD.js",
     "name": "client",
     "src": "virtual:$vinxi/handler/client",
     "isEntry": true,
     "imports": [
-      "_publication-filter-DDJdcpIu.js",
+      "_publication-filter--9RSLjqg.js",
       "_index-DRMdPEcN.js",
       "_js-yaml-mbYHt68G.js",
       "_text-C-Nnzz2S.js"
@@ -220,11 +220,11 @@
       "src/routes/tools.tsx?pick=default&pick=$css"
     ],
     "css": [
-      "assets/client-B65uEBrx.css",
-      "assets/about-DdHG_n_B.css",
-      "assets/index-Cw8SXbop.css",
-      "assets/research-D7YPcEaf.css",
-      "assets/tools-CjenWMTn.css"
+      "assets/client-COSnjMfx.css",
+      "assets/about-Czg73Ery.css",
+      "assets/index-BEw3RD0D.css",
+      "assets/research-C-Y1GwYt.css",
+      "assets/tools-BusYYXOU.css"
     ],
     "assets": [
       "assets/jost-cyrillic-wght-normal-BWGiVJOL.woff2",
