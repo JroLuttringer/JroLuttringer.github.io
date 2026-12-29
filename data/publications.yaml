@@ -12,7 +12,6 @@ journals:
       doi: "https://doi.org/10.1016/j.tcs.2025.115501"
 
   - title: "A Simple and General Operational Framework to Deploy Optimal Routes with Source Routing"
-    home: "choose" # research question it illustrates on the home page
     year: 2025
     venue: "Transactions on Networking"
     editor: "IEEE"
@@ -96,7 +95,6 @@ conferences:
 
 
   - title: "A Fast-Convergence Routing of the Hot-Potato"
-    home: "recover" # research question it illustrates on the home page
     venue: "INFOCOM"
     editor: "IEEE"
     year: 2021
@@ -129,7 +127,6 @@ conferences:
       slides: "https://seafile.unistra.fr/f/af558c463afd4c05a1c0/"
 
   - title: "TNT, Watch me Explode: A Light in the Dark for Revealing MPLS Tunnels"
-    home: "reveal" # research question it illustrates on the home page
     venue: "TMA"
     editor: "IEEE"
     year: 2019

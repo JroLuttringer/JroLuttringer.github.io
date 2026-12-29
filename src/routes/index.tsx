@@ -1,173 +1,88 @@
 import { Title } from "@solidjs/meta";
-import { A } from "@solidjs/router";
-import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { mountTopology, type Scene, type TopologyStatus } from "~/components/topology";
-import { courses } from "~/lib/courses";
-import { allPublications } from "~/lib/publications";
+import { For } from "solid-js";
+import { Contact, Portrait } from "~/components/Contact";
+import { External } from "~/components/Page";
 import { quotes } from "~/lib/quotes";
-import { tools } from "~/lib/tools";
 import "./index.css";
 
-// Each question is illustrated by a scene of the network, and by the publication
-// that has the same "home" value in data/publications.yaml
-const questions: { scene: Scene; label: string; caption: string }[] = [
-  {
-    scene: "choose",
-    label: "choose their paths",
-    caption: "The default route is not always the best one. With source routing, packets carry the waypoints to go through.",
-  },
-  {
-    scene: "recover",
-    label: "recover when those paths break",
-    caption: "When a link fails, traffic has to find another way, and fast. Click any link to cut it.",
-  },
-  {
-    scene: "reveal",
-    label: "hide some of their parts, and how to map them",
-    caption: "Some routers sit inside tunnels, where usual measurements do not see them. The right probes reveal them.",
-  },
-];
-const paperOf = (scene: Scene) => allPublications.find((pub) => pub.home === scene)!;
-
-const selectedTools = tools.filter((tool) => tool.selected);
-
-const profiles = [{ label: "ORCID", href: "https://orcid.org/0000-0002-1809-7723" }];
-
 export default function Home() {
-  const [emailRevealed, setEmailRevealed] = createSignal(false);
-  const emailAddress = () => ["jr", ".", "luttringer", "@", "unistra", ".", "fr"].join("");
-  const openEmail = () => {
-    setEmailRevealed(true);
-    window.location.href = `mailto:${emailAddress()}`;
-  };
-
-  const [question, setQuestion] = createSignal(questions[0]);
-  const [status, setStatus] = createSignal<TopologyStatus>({ cuts: 0, reachable: true });
-  const [paused, setPaused] = createSignal(false);
-  let stage!: HTMLDivElement;
-  let topology: ReturnType<typeof mountTopology> | undefined;
-
-  onMount(() => (topology = mountTopology(stage, setStatus)));
-  onCleanup(() => topology?.destroy());
-
-  const select = (value: (typeof questions)[number]) => {
-    setQuestion(value);
-    topology?.setScene(value.scene);
-  };
-  const togglePaused = () => {
-    setPaused(!paused());
-    topology?.setPaused(paused());
-  };
-
   return (
-    <div>
-      <Title>Jean-Romain Luttringer - Academic Portfolio</Title>
+    <div class="page page-home">
+      <Title>Jean-Romain Luttringer</Title>
+      <div class="hero">
+        <h1>Jean-Romain<br />Luttringer</h1>
+        <p>
+          I’m an assistant professor at the University of Strasbourg. I mainly look for better ways to get data across
+          a network, even when it breaks. The rest of the time, I <em>try</em> to explain it all to students.
+        </p>
+      </div>
 
-      <header class="split identity">
-        <div class="identity-name">
-          <img src="/images/jro-pic.jpg" alt="" width="270" height="270" />
-          <h1>Jean-Romain Luttringer</h1>
+      <div class="content home-content">
+        <div class="home-text">
+          <section>
+            <h2>Research</h2>
+            <p>
+              I work on path computation in all its forms: finding efficient paths, keeping good ones when something
+              fails, and saving energy with <a href="/research#garden">GARDEN</a>, the project I lead.
+            </p>
+            <p>
+              Three papers to start with:{" "}
+              <a href="/publications#a-simple-and-general-operational-framework-to-deploy">optimal source routing</a> (ToN 2025),{" "}
+              <a href="/publications#a-fast-convergence-routing-of-the-hot-potato">faster hot-potato routing</a> (INFOCOM 2021), and, since “all its forms”
+              includes time travel, <a href="/publications#on-time-travel-planning-in-dynamic-graphs">planning trips through time</a> (TCS 2025).
+            </p>
+            <p>
+              See all <a href="/publications">publications</a>, <a href="/research#presentations">presentations</a>,{" "}
+              <a href="/research#projects">projects</a> and <a href="/research#students">supervised students</a>.
+            </p>
+          </section>
+
+          <section>
+            <h2>Teaching</h2>
+            <p>
+              I teach at the IUT Robert Schuman, and a bit at the UFR Math Info. It’s mostly networking, from learning
+              about switches and routers to <a href="/teaching#network-programming">C sockets</a> and{" "}
+              <a href="/teaching#programmable-networks">programmable networks</a>, but also how to{" "}
+              <a href="/teaching#production-pipeline-automation">build and deliver software</a>.
+            </p>
+            <p>See all <a href="/teaching#courses">courses and materials</a>.</p>
+          </section>
+
+          <section>
+            <h2>Tools</h2>
+            <p>
+              I like to build small tools, often because a drawing explains things better than I do. Some are useful:{" "}
+              <External href="https://jro.pages.unistra.fr/stpviz/">Net Playground</External> to teach about switches
+              and routers, the <External href="https://jro.pages.unistra.fr/gst/">Graphic Subnetting Tool</External> to
+              teach address plans, and{" "}
+              <External href="https://jro.pages.unistra.fr/thesignalfrontier/">The Signal Frontier</External> to show
+              how long messages take to reach various points in space.
+            </p>
+            <p>And <a href="/tools#less-useful">some are less useful</a>.</p>
+          </section>
         </div>
+
         <div>
-          <p>
-            Assistant Professor at the University of Strasbourg. I teach at the IUT Robert Schuman and do research at the ICube lab.
-          </p>
-          <p class="links">
-            <Show when={emailRevealed()} fallback={<button type="button" onClick={openEmail}>Email</button>}>
-              <span>jr [dot] luttringer [at] unistra [dot] fr</span>
-            </Show>
-            <For each={profiles}>
-              {(profile) => (
-                <a href={profile.href} target="_blank" rel="me noopener noreferrer">
-                  {profile.label}
-                </a>
+          <section class="quotes">
+            <h2>What colleagues say</h2>
+            <For each={quotes}>
+              {(quote) => (
+                <blockquote>
+                  <p>“{quote.text}”</p>
+                  <footer>{quote.signature}</footer>
+                </blockquote>
               )}
             </For>
-          </p>
+          </section>
+          <footer class="signature">
+            <Portrait />
+            <div>
+              <p>ICube lab, University of Strasbourg</p>
+              <Contact />
+            </div>
+          </footer>
         </div>
-      </header>
-
-      <section class="split work">
-        <div class="questions">
-          <h2>I study how networks</h2>
-          <For each={questions}>
-            {(item) => (
-              <button type="button" aria-pressed={question() === item} onClick={() => select(item)}>
-                {item.label}
-              </button>
-            )}
-          </For>
-          <p class="topology-caption" aria-live="polite">
-            {status().reachable ? question().caption : "No route left: nothing gets through until a link is repaired."}
-          </p>
-          <p class="topology-links">
-            <A href={`/publications#${paperOf(question().scene).id}`}>Read the paper</A>
-          </p>
-        </div>
-        <div>
-          <div class="topology" ref={stage} />
-          <p class="topology-links">
-            <Show when={status().cuts > 0}>
-              <button type="button" onClick={() => topology?.repair()}>Repair the network</button>
-            </Show>
-            <button type="button" class="topology-pause" onClick={togglePaused}>
-              {paused() ? "Play" : "Pause"}
-            </button>
-          </p>
-        </div>
-      </section>
-
-      <section class="split">
-        <div>
-          <h2>Current courses</h2>
-          <A href="/teaching">All my teaching</A>
-        </div>
-        <ul class="home-courses">
-          <For each={courses.currentCourses}>
-            {(course) => (
-              <li>
-                <Show when={course.materials} fallback={<span>{course.title}</span>}>
-                  <a href={course.materials} target="_blank" rel="noopener noreferrer">{course.title}</a>
-                </Show>
-                <span class="muted">{course.level}</span>
-              </li>
-            )}
-          </For>
-        </ul>
-      </section>
-
-      <section class="split">
-        <div>
-          <h2>What colleagues say</h2>
-        </div>
-        <div class="pair">
-          <For each={quotes}>
-            {(quote) => (
-              <figure>
-                <blockquote>“{quote.text}”</blockquote>
-                <figcaption class="muted">{quote.signature}</figcaption>
-              </figure>
-            )}
-          </For>
-        </div>
-      </section>
-
-      <section class="split">
-        <div>
-          <h2>Tools to play with</h2>
-          <A href="/tools">All my tools</A>
-        </div>
-        <div class="pair home-tools">
-          <For each={selectedTools}>
-            {(tool) => (
-              <a href={tool.primaryAction!.href} target="_blank" rel="noopener noreferrer">
-                <img src={tool.image} alt="" />
-                {tool.title}
-              </a>
-            )}
-          </For>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

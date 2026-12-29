@@ -1,0 +1,64 @@
+<g transform="translate(556 335.4) rotate(-5.62) scale(1.75 1.75)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-30 0L-24 -20M30 0L24 -20" stroke-width="3.600">
+</path>
+<rect x="-36" y="-62" width="72" height="44" rx="2.500" fill="#26292b" stroke="none">
+</rect>
+<path d="M-24 -30L-6 -50L10 -34L24 -52" stroke="#f7f7f5" stroke-width="2">
+</path>
+<path d="M-24 -30L10 -34" stroke="#8b9390" stroke-width="1.600" stroke-dasharray="2.500 3.500">
+</path>
+<circle cx="-24" cy="-30" r="3.400" fill="#f7f7f5" stroke="#26292b" stroke-width="1">
+</circle>
+<circle cx="-6" cy="-50" r="3.400" fill="#f7f7f5" stroke="#26292b" stroke-width="1">
+</circle>
+<circle cx="10" cy="-34" r="3.400" fill="#f7f7f5" stroke="#26292b" stroke-width="1">
+</circle>
+<circle cx="24" cy="-52" r="3.400" fill="#e2935c" stroke="#26292b" stroke-width="1">
+</circle>
+</g>
+<g transform="translate(672 326.5) rotate(-3.23) scale(1.75 1.75)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-3.500 0L-2 -17M5 0L2 -17" stroke-width="5">
+</path>
+<path d="M0 -19V-30" stroke-width="10">
+</path>
+<path d="M-3 -31L-13 -35L-24 -42M3 -31L10 -24L4 -18" stroke-width="3.400">
+</path>
+<circle cx="0" cy="-43" r="6.4" fill="#26292b" stroke="none">
+</circle>
+</g>
+<g transform="translate(836 322.0) rotate(0.12) scale(1.75 1.75)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-17 -22H15M-14 -22V0M12 -22V0" stroke-width="3.600">
+</path>
+<path d="M27 -13H36M31.500 -13V0" stroke-width="3.400">
+</path>
+<path d="M31 -16L18 -17L17 0H13" stroke-width="5">
+</path>
+<path d="M-12 -24.500H-1" stroke-width="2.600">
+</path>
+<path d="M31 -17L30 -32" stroke-width="10">
+</path>
+<path d="M29 -32L18 -25L6 -25M31 -32L36 -44L33 -57" stroke-width="3.400">
+</path>
+<circle cx="27" cy="-45" r="6.4" fill="#26292b" stroke="none">
+</circle>
+</g>
+<g transform="translate(1050 330.7) rotate(4.51) scale(1.75 1.75)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-17 -22H15M-14 -22V0M12 -22V0" stroke-width="3.600">
+</path>
+<path d="M27 -13H36M31.500 -13V0" stroke-width="3.400">
+</path>
+<path d="M31 -16L18 -17L17 0H13" stroke-width="5">
+</path>
+<path d="M31 -17L20 -28" stroke-width="10">
+</path>
+<path d="M20 -28L10 -25H-6" stroke-width="3.400">
+</path>
+<circle cx="7" cy="-31" r="6.4" fill="#26292b" stroke="none">
+</circle>
+<path transform="translate(3 -51) scale(0.7)" d="M0 0H7L0 8.500H7" stroke-width="2.71" opacity="1">
+</path>
+<path transform="translate(8 -63) scale(0.9)" d="M0 0H7L0 8.500H7" stroke-width="2.11" opacity="0.7">
+</path>
+<path transform="translate(4 -77) scale(1.15)" d="M0 0H7L0 8.500H7" stroke-width="1.65" opacity="0.4">
+</path>
+</g>

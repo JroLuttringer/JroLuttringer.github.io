@@ -1,272 +1,127 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+:root {
+  --color-ground: #f7f7f5;
+  --color-ink: #26292b;
+  --color-muted: #5d6264;
+  --color-sun: #e2935c;
+  --color-grey: #8b9390;
+
+  /* Width and scale of the drawings, see src/world. --s is updated by entry-server.tsx */
+  --w: 1280;
+  --s: 1;
+  --side: 64px;
 }
 
-/* ── Design tokens ── */
-:root {
-  /* Surfaces */
-  --color-bg: #ffffff;
-  --color-surface-alt: #f3f5f7;
-
-  /* Text */
-  --color-text: #0f2138;
-  --color-text-secondary: #42536a;
-  --color-text-muted: #5c6b80;
-
-  --color-blue: #0b4da2;
-  --color-accent: var(--color-blue);
-  --color-link: var(--color-blue);
-
-  /* Only for what fails or gets revealed in the network of the home page */
-  --color-orange: #e8622a;
-
-  /* Lines */
-  --color-border: #dbe1e6;
-  --color-border-strong: #0f2138;
-
-  /* Publication types (distinguishable with colour-vision deficiencies) */
-  --color-pub-journals: #d9601f;
-  --color-pub-conferences: #2f6fb0;
-  --color-pub-national_conferences: #2a9470;
-  --color-pub-thesis: #8c5fc0;
-  --color-pub-workshops: #c4951a;
-  --color-pub-preprints: #c2487f;
-
-  /* Type scale */
-  --text-base: 1.0625rem;
-  --text-medium: 1.375rem;
-  --text-large: 2.25rem;
-
-  /* Layout: every page shares these two columns */
-  --page-width: 1080px;
-  --page-gutter: 1.5rem;
-  --col-label: 12rem;
-  --col-gap: 2.5rem;
-  --navbar-height: 4rem;
-  --main-top: 3.5rem;
+@media (max-width: 999px) {
+  :root {
+    --w: 390;
+    --side: 20px;
+  }
 }
 
 html {
-  scroll-padding-top: 6rem; /* sticky navbar */
+  overflow-y: scroll; /* no jump between a short and a long page */
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: 'Overpass Variable', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  font-size: var(--text-base);
-  line-height: 1.6;
   margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-}
-
-::selection {
-  background-color: #cfe0f7;
-}
-
-a {
-  color: var(--color-link);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-p a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-button,
-input {
-  font: inherit;
-  color: inherit;
-}
-
-main {
-  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
-  margin: 0 auto;
-  padding: var(--main-top) var(--page-gutter) 6rem;
-}
-
-h1, h2, h3, p {
-  margin: 0;
-}
-
-h1 {
-  font-size: var(--text-large);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  font-size: var(--text-medium);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-h3 {
-  font-size: var(--text-base);
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: pretty;
-}
-
-/* ── Page heading ── */
-.page-heading {
-  margin-bottom: 3rem;
-}
-
-.page-summary {
-  margin-top: 0.6rem;
-  max-width: 68ch;
-  color: var(--color-text-secondary);
-  text-wrap: pretty;
-}
-
-.page-heading.page-heading-with-nav {
-  margin-bottom: 1rem;
-}
-
-/* ── Sections ── */
-.section + .section {
-  margin-top: 4rem;
-}
-
-.section > h2 {
-  margin-bottom: 1rem;
-}
-
-.section-summary {
-  margin: -0.5rem 0 1rem;
-  color: var(--color-text-secondary);
-}
-
-/* ── Rows: a label (date, year...) on the left, the content on the right ── */
-.row {
-  display: grid;
-  grid-template-columns: var(--col-label) minmax(0, 1fr);
-  column-gap: var(--col-gap);
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.row-label {
-  color: var(--color-text-muted);
-  font-size: var(--text-base);
-  line-height: 1.7;
-  font-variant-numeric: tabular-nums;
-}
-
-.row-main > p {
-  text-wrap: pretty;
-  max-width: 68ch;
-  margin-top: 0.3rem;
-  color: var(--color-text-secondary);
-}
-
-.row-main > .row-detail {
-  color: var(--color-text-muted);
-  font-size: var(--text-base);
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin-top: 0.45rem;
-  font-weight: 600;
-}
-
-/* Rows with a third column of short facts (level, role...) */
-.row-with-facts {
-  grid-template-columns: var(--col-label) minmax(0, 1fr) 11rem;
-}
-
-.row-facts {
-  display: flex;
-  flex-direction: column;
-  color: var(--color-text-secondary);
-  font-size: var(--text-base);
-  line-height: 1.7;
-}
-
-.row-facts strong {
-  color: var(--color-text);
-}
-
-/* ── Buttons ── */
-.button {
-  padding: 0.55rem 1.1rem 0.45rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 4px;
-  background-color: transparent;
-  color: var(--color-text);
-  font-size: var(--text-base);
-  font-weight: 600;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: "Jost Variable", "Futura", "Century Gothic", sans-serif;
+  font-size: 19px;
   line-height: 1.5;
-  cursor: pointer;
 }
 
-.button:hover {
-  background-color: var(--color-surface-alt);
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 500; }
+
+a, .link {
+  color: inherit;
+  text-decoration: underline var(--color-sun) 2px;
+  text-underline-offset: 4px;
+}
+a:hover, .link:hover { text-decoration-thickness: 4px; }
+a:focus-visible, button:focus-visible, .link:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+
+/* Everything stands on the planet, which is drawn behind the text and in front of the background */
+.site { position: relative; min-height: 100vh; color: var(--color-ink); }
+.site.night { --color-ground: #1f2224; --color-ink: #d5d8d6; background: var(--color-ground); }
+
+/* Menu */
+.menu {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 34px var(--side) 0;
+}
+.menu-links { display: flex; gap: 32px; margin-left: auto; }
+.menu a { text-decoration-color: transparent; }
+.menu a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.menu a[aria-current="page"] { text-decoration-color: var(--color-sun); }
+.menu-home { font-weight: 500; }
+.menu a { transition: color 0.8s; }
+.menu-home svg { display: none; }
+
+/* A page: a title in the sky, then the content on the ground */
+.page { position: relative; z-index: 1; box-sizing: border-box; max-width: 1280px; margin: 0 auto; }
+.hero { box-sizing: border-box; height: calc(466px * var(--s)); padding: calc(106px * var(--s)) var(--side) 0; }
+.hero h1 { font-size: calc(56px * var(--s)); line-height: 1; letter-spacing: -0.025em; }
+.hero p { width: calc(350px * var(--s)); margin-top: calc(14px * var(--s)); font-size: calc(20px * var(--s)); line-height: 1.4; text-wrap: balance; }
+.content { padding: 22px var(--side) 88px; }
+
+.section { margin-top: 64px; scroll-margin-top: 24px; }
+.section:first-child { margin-top: 16px; }
+.section > h2 { font-size: 34px; line-height: 1.1; letter-spacing: -0.015em; }
+.lead { margin-top: 6px; max-width: 700px; color: var(--color-muted); }
+
+/* One line of a list: when or what on the left, the rest on the right */
+.entry { display: grid; grid-template-columns: 150px minmax(0, 820px); margin-top: 30px; scroll-margin-top: 24px; }
+.entry-key { padding-top: 3px; color: var(--color-muted); }
+.entry-key strong { color: var(--color-ink); font-weight: 500; }
+.entry h3 { font-size: 23px; line-height: 1.28; text-wrap: pretty; }
+.entry p { text-wrap: pretty; }
+.muted { color: var(--color-muted); }
+.links { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 4px; }
+
+.plain { margin: 18px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 56px; }
+.plain li { padding: 5px 0; break-inside: avoid; }
+
+:target > h3, :target > div > h3 { text-decoration: underline var(--color-sun) 4px; text-underline-offset: 5px; }
+
+/* What appears once the planet has turned */
+.turning .page { animation: appear 0.4s calc(var(--turn, 1s) * 0.7) both; }
+@keyframes appear { from { opacity: 0; } }
+
+@media (max-width: 999px) {
+  body { font-size: 18px; }
+  .menu { padding-top: 18px; gap: 12px; font-size: min(15.5px, 3.97vw); }
+  .menu-links { flex: 1; justify-content: space-between; gap: 6px; }
+  .menu-home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .menu-home svg { display: block; width: 24px; height: 24px; }
+  .hero { height: calc(330px * var(--s)); padding: calc(68px * var(--s)) 20px 0; }
+  .hero h1 { font-size: calc(40px * var(--s)); }
+  .hero p { width: calc(270px * var(--s)); margin-top: calc(10px * var(--s)); font-size: calc(17px * var(--s)); line-height: 1.35; }
+  .page-research .hero p { width: calc(205px * var(--s)); }
+  .content { padding: 6px var(--side) 56px; }
+  .section { margin-top: 48px; }
+  .section > h2 { font-size: 28px; }
 }
 
-.button-primary {
-  background-color: var(--color-text);
-  color: #ffffff;
-}
-
-.button-primary:hover {
-  border-color: var(--color-link);
-  background-color: var(--color-link);
-}
-
-@media (max-width: 900px) {
-  .row-with-facts {
-    grid-template-columns: var(--col-label) minmax(0, 1fr);
-  }
-
-  .row-facts {
-    grid-column: 2;
-    flex-flow: row wrap;
-    gap: 0 1.25rem;
-    margin-top: 0.4rem;
-  }
-}
-
-@media (max-width: 720px) {
-  :root {
-    --text-large: 2rem;
-    --main-top: 2rem;
-    --page-gutter: 1.25rem;
-  }
-
-  main {
-    padding-bottom: 4rem;
-  }
-
-  .page-heading {
-    margin-bottom: 2.25rem;
-  }
-
-  .row {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.15rem;
-  }
-
-  .row-facts {
-    grid-column: 1;
-  }
+@media (max-width: 767px) {
+  .entry { display: block; margin-top: 26px; }
+  .entry-key { padding: 0; }
+  .entry h3 { font-size: 20.5px; }
+  .plain { columns: 1; }
 }

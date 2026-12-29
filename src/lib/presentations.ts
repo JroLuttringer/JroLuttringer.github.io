@@ -16,11 +16,6 @@ export interface PresentationsData {
 
 export const presentations = yaml.load(raw) as PresentationsData;
 
-// UTC so that the displayed day does not depend on the visitor's time zone
-export const formatDate = (dateString: string): string =>
-  new Date(dateString).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+// "2024-01-31" -> "January 2024". UTC so that it does not depend on the visitor's time zone.
+export const formatMonth = (date: string): string =>
+  new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" });

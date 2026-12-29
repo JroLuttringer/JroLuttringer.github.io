@@ -6,7 +6,6 @@ projects:
     lead: true
     funding: "ANR JCJC Project"
     grant: "ANR-24-CE25-6318"
-    summary: "Adaptive and energy-efficient networks through programmability." # home page
     description: "GARDEN is focused on creating adaptive and energy-efficient network infrastructures through programmable networking technologies."
     duration: "2024 - 2028"
     coordinator: "Jean-Romain Luttringer"
@@ -19,7 +18,6 @@ projects:
     lead: false
     funding: "ANR TSIA Project"
     grant: "ANR-24-IAS1-0001"
-    summary: "Novel approaches for next-generation ubiquitous networks." # home page
     description: "TURFU explores novel approaches for next-generation ubiquitous networks, addressing challenges in connectivity, efficiency, and scalability."
     duration: "2024 - 2028"
     coordinator: "Quentin Bramas"

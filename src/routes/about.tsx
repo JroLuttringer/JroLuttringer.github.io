@@ -1,29 +1,34 @@
-import { Title } from "@solidjs/meta";
-import SectionNav from "~/components/SectionNav";
-import Experience from "~/sections/experience";
-import Education from "~/sections/education";
-import Activities from "~/sections/activities";
+import { For } from "solid-js";
+import { Contact, Portrait } from "~/components/Contact";
+import { Entry, Page, Section } from "~/components/Page";
+import { about, type Line } from "~/lib/about";
+import "./about.css";
+
+const Lines = (props: { lines: Line[] }) => (
+  <For each={props.lines}>
+    {(line) => <Entry label={line.when} title={line.title}>{line.text && <p>{line.text}</p>}</Entry>}
+  </For>
+);
 
 export default function About() {
   return (
-    <div>
-      <Title>About - Jean-Romain Luttringer</Title>
-      <header class="page-heading page-heading-with-nav">
-        <h1>About</h1>
-        <p class="page-summary">Career, degrees and involvement in the community.</p>
-      </header>
-
-      <SectionNav
-        sections={[
-          { id: "experience", label: "Experience" },
-          { id: "education", label: "Education" },
-          { id: "activities", label: "Activities" },
-        ]}
-      />
-
-      <Experience />
-      <Education />
-      <Activities />
-    </div>
+    <Page name="about" title="About" summary="Experience, education and community work.">
+      <div class="identity">
+        <Portrait />
+        <div>
+          <p>Assistant professor in the Networks team of the ICube lab, University of Strasbourg.</p>
+          <Contact />
+        </div>
+      </div>
+      <Section id="experience" title="Experience" lead="All at the University of Strasbourg, in the ICube lab.">
+        <Lines lines={about.experience} />
+      </Section>
+      <Section id="education" title="Education" lead="At the University of Strasbourg.">
+        <Lines lines={about.education} />
+      </Section>
+      <Section id="activities" title="Community">
+        <Lines lines={about.community} />
+      </Section>
+    </Page>
   );
 }

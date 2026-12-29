@@ -1,0 +1,15 @@
+.acronym { color: #b4561f; }
+
+/* The path of a student: one stop per step, orange for the current one */
+.path { margin: 8px 0 0; padding: 0; list-style: none; }
+.path li { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr); padding: 0 0 8px 26px; }
+.path-step { color: var(--color-muted); }
+.path li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #a3aaa7; }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 24px; bottom: -6px; width: 2px; background: #c3c9c6; }
+.path .ongoing::before { left: 0; top: 7px; width: 14px; height: 14px; background: var(--color-sun); }
+.path .ongoing .path-step { color: var(--color-ink); font-weight: 500; }
+
+@media (max-width: 767px) {
+  .path li { display: block; padding-bottom: 10px; }
+  .path li > span { display: block; }
+}

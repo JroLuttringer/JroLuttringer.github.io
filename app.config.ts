@@ -12,7 +12,7 @@ const redirects = {
     "/presentations": "/research#presentations",
     "/awards": "/research#awards",
     "/courses": "/teaching#courses",
-    "/mentoring": "/teaching#students",
+    "/mentoring": "/research#students",
     "/experience": "/about#experience",
     "/activities": "/about#activities",
 };

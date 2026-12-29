@@ -1,343 +1,41 @@
-/* Every block of the page is split at the same place: title on the left, content on the right */
-.split {
+.page-home .hero { height: calc(720px * var(--s)); padding-top: calc(71px * var(--s)); }
+.page-home .hero h1 { font-size: calc(66px * var(--s)); }
+.page-home .hero p { width: calc(540px * var(--s)); margin-top: calc(18px * var(--s)); font-size: calc(23px * var(--s)); line-height: 1.38; text-wrap: wrap; }
+
+.home-content {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  column-gap: 4rem;
-}
-
-.split + .split {
-  margin-top: 5.5rem;
-}
-
-.split h2 {
-  margin-bottom: 0.3rem;
-}
-
-.muted {
-  color: var(--color-text-muted);
-}
-
-/* Two columns inside the content */
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-/* ── Who I am ── */
-.identity {
-  align-items: center;
-}
-
-.identity-name {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.identity img {
-  flex: none;
-  width: 6rem;
-  height: 6rem;
-  border-radius: 50%;
-}
-
-.identity h1 {
-  font-size: 1.75rem;
-}
-
-.identity button,
-.topology-links button {
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--color-link);
-  cursor: pointer;
-}
-
-.identity button {
-  font-weight: 600;
-}
-
-.identity .links a {
-  text-decoration-line: none;
-}
-
-.identity button:hover,
-.identity .links a:hover,
-.topology-links button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-/* ── What I study ── */
-.identity + .work {
-  margin-top: 3.5rem;
-}
-
-.questions h2 {
-  margin-bottom: 1rem;
-  font-weight: 400;
-}
-
-.questions button {
-  display: block;
-  padding: 0.55rem 0;
-  border: none;
-  background: none;
-  color: var(--color-text-muted);
-  font-size: var(--text-medium);
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  text-align: left;
-  text-wrap: balance;
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-  cursor: pointer;
-}
-
-.questions > button:hover {
-  color: var(--color-text);
-}
-
-.questions button[aria-pressed='true'] {
-  color: var(--color-blue);
-  text-decoration-color: transparent;
-}
-
-/* ── Network ── */
-.topology {
-  aspect-ratio: 640 / 420;
-}
-
-.topology svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.link-target {
-  stroke: transparent;
-  stroke-width: 34;
-}
-
-.link-line {
-  stroke: #cbd6e4;
-  stroke-width: 5;
-  transition: stroke 0.35s, opacity 0.35s;
-}
-
-.link.default-path .link-line {
-  stroke: #8fa3bd;
-  stroke-dasharray: 9 8;
-}
-
-.link.on-path .link-line {
-  stroke: var(--color-blue);
-  stroke-width: 7;
-}
-
-[data-scene='recover'] .link {
-  cursor: pointer;
-}
-
-.link:focus {
-  outline: none;
-}
-
-[data-scene='recover'] .link:hover .link-line,
-.link:focus-visible .link-line {
-  stroke: var(--color-orange);
-}
-
-.link.cut .link-line {
-  stroke: var(--color-orange);
-  stroke-width: 5;
-  stroke-dasharray: 1 12;
-  stroke-linecap: round;
-}
-
-.link-cut {
-  display: none;
-}
-
-.link.cut .link-cut {
-  display: block;
-}
-
-.link-cut circle {
-  fill: var(--color-bg);
-}
-
-.link-cut path {
-  stroke: var(--color-orange);
-  stroke-width: 6;
-  stroke-linecap: round;
-}
-
-.router {
-  fill: var(--color-bg);
-  stroke: var(--color-text);
-  stroke-width: 5;
-  pointer-events: none;
-  transition: fill 0.35s, stroke 0.35s;
-}
-
-.router.end {
-  fill: var(--color-text);
-}
-
-.traffic {
-  fill: var(--color-text);
-  stroke: var(--color-bg);
-  stroke-width: 3;
-  pointer-events: none;
-}
-
-.note {
-  fill: var(--color-text-secondary);
-  font-size: 17px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s;
-}
-
-[data-scene='choose'] .note-choose {
-  opacity: 1;
-}
-
-[data-scene='choose'] .router-c {
-  fill: var(--color-blue);
-  stroke: var(--color-blue);
-}
-
-/* The tunnel only exists in the last scene, and its routers appear one by one */
-.tunnel {
-  pointer-events: none;
-}
-
-.tunnel .link-line,
-.hidden-router {
-  opacity: 0;
-}
-
-[data-scene='reveal'] .tunnel .link-line {
-  opacity: 1;
-}
-
-.hidden-router {
-  fill: var(--color-orange);
-  stroke: var(--color-orange);
-  transition: opacity 0.35s;
-}
-
-[data-scene='reveal'].reveal-1 .router-h1,
-[data-scene='reveal'].reveal-2 .router-h2,
-[data-scene='reveal'].reveal-2 .note-reveal {
-  opacity: 1;
-}
-
-.topology-caption {
-  margin-top: 1.75rem;
-  color: var(--color-text-secondary);
-}
-
-.topology-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin-top: 0.4rem;
-}
-
-.topology-links a {
-  text-decoration-line: none;
-}
-
-.topology-links a:hover {
-  text-decoration-line: underline;
-}
-
-.topology-links .topology-pause {
-  margin-left: auto;
-  color: var(--color-text-muted);
-}
-
-/* ── Courses, quotes, tools ── */
-.home-courses {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-courses li {
-  display: flex;
+  grid-template-columns: minmax(0, 600px) minmax(0, 430px);
   justify-content: space-between;
-  gap: 1rem;
+  align-items: start;
+  gap: 48px;
+  padding-top: 4px;
+  padding-bottom: 72px;
+  font-size: 20px;
 }
+.home-content h2 { margin-bottom: 8px; font-size: 28px; line-height: 1.2; }
+.home-text { display: flex; flex-direction: column; gap: 34px; }
+.home-text p + p { margin-top: 12px; }
 
-.home-courses li + li {
-  margin-top: 0.7rem;
-}
+.quotes { display: flex; flex-direction: column; gap: 18px; }
+.quotes blockquote { margin: 0; }
+.quotes p { font-size: 22px; line-height: 1.3; text-wrap: balance; }
+.quotes footer { margin-top: 2px; color: var(--color-muted); font-size: 16px; }
 
-.split figure,
-.split blockquote {
-  margin: 0;
-  text-wrap: pretty;
-}
+.signature { display: flex; align-items: center; gap: 24px; margin-top: 64px; }
+.portrait { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
+.signature .links { margin-top: 0; gap: 0 24px; }
 
-.home-tools img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 0.7rem;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  object-fit: cover;
-}
-
-@media (max-width: 820px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.25rem;
-  }
-
-  .split + .split {
-    margin-top: 3.75rem;
-  }
-
-  .identity + .work {
-    margin-top: 2.5rem;
-  }
-
-  .identity h1 {
-    font-size: 1.5rem;
-  }
-
-  .identity img {
-    width: 5rem;
-    height: 5rem;
-  }
-
-  .topology-caption {
-    min-height: 5.1rem; /* three lines: the network does not move when the text changes */
-  }
-}
-
-@media (max-width: 480px) {
-  .note {
-    font-size: 26px;
-  }
-
-  .pair:not(.home-tools) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
-
-  .home-tools {
-    gap: 1rem;
-  }
+@media (max-width: 999px) {
+  /* The introduction comes under the drawing */
+  .page-home .hero { height: auto; padding: calc(62px * var(--s)) 20px 0; }
+  .page-home .hero h1 { min-height: calc(483px * var(--s)); font-size: calc(44px * var(--s)); }
+  .page-home .hero p { width: auto; margin: 0; font-size: 22px; line-height: 1.35; }
+  .home-content { display: flex; flex-direction: column; gap: 32px; max-width: 640px; padding: 32px var(--side) 40px; font-size: 18px; }
+  .home-content h2 { margin-bottom: 6px; font-size: 25px; }
+  .home-text { gap: 32px; }
+  .quotes { gap: 16px; }
+  .quotes p { font-size: 21px; }
+  .signature { gap: 18px; margin-top: 44px; font-size: 17px; line-height: 1.4; }
+  .portrait { width: 88px; height: 88px; }
+  .signature .links { gap: 4px 16px; }
 }

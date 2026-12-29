@@ -8,7 +8,6 @@ export type Project = {
   lead: boolean;
   funding: string;
   grant: string;
-  summary: string;
   description: string;
   duration: string;
   coordinator: string;

@@ -1,0 +1,20 @@
+<g transform="translate(214 262.0) rotate(-0.06) scale(0.92 0.92)" stroke="#1f2225" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-3.500 0L-2 -17M5 0L2 -17" stroke-width="5">
+</path>
+<path d="M0 -19V-30" stroke-width="10">
+</path>
+<path d="M-3 -31L-10 -24L-4 -18M3 -31L10 -30L15 -37" stroke-width="3.400">
+</path>
+<circle cx="0" cy="-43" r="6.4" fill="#1f2225" stroke="none">
+</circle>
+</g>
+<g transform="translate(260 263.1) rotate(2.87) scale(0.92 0.92)" stroke="#1f2225" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M0 3V-62C0 -74 -17 -74 -17 -63" stroke-width="3.600">
+</path>
+<path d="M-6 3H6" stroke-width="4">
+</path>
+<path d="M-22 -58H-12L-13.500 -43H-20.500Z" fill="#e2935c" stroke-width="2.200">
+</path>
+<path d="M-23 -58L-17 -63.500L-11 -58Z" fill="#1f2225" stroke-width="1.600">
+</path>
+</g>

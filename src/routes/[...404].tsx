@@ -1,17 +1,6 @@
-import { Title } from "@solidjs/meta";
-import { A } from "@solidjs/router";
+import { Page } from "~/components/Page";
 
-export default function NotFound() {
-  return (
-    <div>
-      <Title>Page Not Found - Jean-Romain Luttringer</Title>
-      <header class="page-heading">
-        <h1>Page Not Found</h1>
-        <p class="page-summary">
-          This page does not exist or has moved. You can go back to the <A href="/">home page</A> or
-          use the menu above.
-        </p>
-      </header>
-    </div>
-  );
+/** The night side of the planet. */
+export default function Lost() {
+  return <Page name="lost" title="404" summary="You’ve wandered a bit too far. The lamp will take you home." />;
 }

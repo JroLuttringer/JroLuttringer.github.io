@@ -1,0 +1,96 @@
+<path d="M522.0 339.0C522.0 355.9 526.0 350.2 543.2 350.2S564.5 351.5 564.5 334.6M579.5 333.2C579.5 348.2 583.1 341.4 627.0 341.4S674.5 341.3 674.5 326.3V302.0Q674.5 293.0 689.5 294.5M566.0 334.5C566.0 366.3 573.6 349.2 733.0 349.2S900.0 354.8 900.0 322.9" stroke="#26292b" stroke-width="2.0" fill="none">
+</path>
+<g transform="translate(516 339.7) rotate(-6.44) scale(1.50 1.50)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-11.500 3V-38H11.500V3Z" fill="#26292b" stroke="none">
+</path>
+<rect x="-7.0" y="-32" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="-1.5" y="-32" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="4.0" y="-32" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="-7.0" y="-26" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="-1.5" y="-26" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="4.0" y="-26" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="-7.0" y="-20" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="-1.5" y="-20" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="4.0" y="-20" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<path d="M-7 -10H7" stroke="#c3c9c6" stroke-width="1.500">
+</path>
+<rect x="-7" y="-7" width="3.200" height="3.200" fill="#e2935c" stroke="none">
+</rect>
+<path transform="translate(2 -52) scale(0.8)" d="M0 0H7L0 8.500H7" stroke-width="2.37" opacity="1">
+</path>
+<path transform="translate(8 -64) scale(1)" d="M0 0H7L0 8.500H7" stroke-width="1.90" opacity="0.7">
+</path>
+<path transform="translate(3 -78) scale(1.25)" d="M0 0H7L0 8.500H7" stroke-width="1.52" opacity="0.4">
+</path>
+</g>
+<g transform="translate(572 333.9) rotate(-5.29) scale(1.50 1.50)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-11.500 3V-38H11.500V3Z" fill="#26292b" stroke="none">
+</path>
+<rect x="-7.0" y="-32" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="-1.5" y="-32" width="3.200" height="3.200" fill="#e2935c" stroke="none">
+</rect>
+<rect x="4.0" y="-32" width="3.200" height="3.200" fill="#e2935c" stroke="none">
+</rect>
+<rect x="-7.0" y="-26" width="3.200" height="3.200" fill="#e2935c" stroke="none">
+</rect>
+<rect x="-1.5" y="-26" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<rect x="4.0" y="-26" width="3.200" height="3.200" fill="#e2935c" stroke="none">
+</rect>
+<rect x="-7.0" y="-20" width="3.200" height="3.200" fill="#e2935c" stroke="none">
+</rect>
+<rect x="-1.5" y="-20" width="3.200" height="3.200" fill="#e2935c" stroke="none">
+</rect>
+<rect x="4.0" y="-20" width="3.200" height="3.200" fill="#54504f" stroke="none">
+</rect>
+<path d="M-7 -10H7M-7 -6H7" stroke="#c3c9c6" stroke-width="1.500">
+</path>
+</g>
+<g transform="translate(712 324.5) rotate(-2.42) scale(1.50 1.50)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M6 -4L-5 -15L-12 0" stroke-width="5">
+</path>
+<path d="M7 -6L9 -20" stroke-width="10">
+</path>
+<path d="M8 -20L3 -14L-5 -19" stroke-width="3.400">
+</path>
+<circle cx="7" cy="-33" r="6.4" fill="#26292b" stroke="none">
+</circle>
+<path d="M-15 -20.500H-3" stroke-width="2.600">
+</path>
+<path d="M-15 -20.500L-20 -31" stroke-width="2.600">
+</path>
+</g>
+<g transform="translate(900 322.9) rotate(1.43) scale(1.06 1.06)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M-15 3L-14 -46H14L15 3Z" fill="#26292b" stroke="none">
+</path>
+<path d="M-19 -45H19L0 -61Z" fill="#26292b" stroke="none">
+</path>
+<path d="M-4.500 -31h9v11h-9z" fill="#e2935c" stroke="none">
+</path>
+<path d="M0 -56V-116" stroke-width="4.500">
+</path>
+<path d="M-5 -68H5M-5 -78H5M-5 -88H5M-5 -98H5" stroke-width="2.200">
+</path>
+<g transform="translate(0 -115)">
+<path d="M-33 0H33" stroke-width="6">
+</path>
+<path d="M-33 0V-25M33 0V-25" stroke-width="5">
+</path>
+</g>
+</g>
+<g transform="translate(1056 331.1) rotate(4.63) scale(1.10 1.10)" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M0 3V-92" stroke-width="4">
+</path>
+<path d="M2 -89C14 -97 24 -81 36 -87C44 -91 48 -91 52 -89V-59C46 -61 42 -60 36 -57C24 -51 14 -67 2 -59Z" fill="#e2935c" stroke-width="3.600">
+</path>
+</g>
