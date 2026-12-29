@@ -1,0 +1,1 @@
+const t=(e,o=8)=>e.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").split("-").filter(Boolean).slice(0,o).join("-"),n=e=>String(e).replace(/\s*-\s*/," to "),a=e=>new Date(e).toLocaleDateString("en-US",{year:"numeric",month:"long",timeZone:"UTC"});export{a as m,n as p,t as s};

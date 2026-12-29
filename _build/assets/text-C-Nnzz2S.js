@@ -1,1 +1,0 @@
-const s=(e,o=8)=>e.normalize("NFD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").split("-").filter(Boolean).slice(0,o).join("-"),a=e=>String(e).replace(/\s*-\s*/," to ");export{a as p,s};
