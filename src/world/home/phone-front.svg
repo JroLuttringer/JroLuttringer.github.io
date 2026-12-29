@@ -80,13 +80,13 @@
     <circle cx="1" cy="-43" r="6.4" fill="#26292b" stroke="none" />
   </g>
   <!-- Messages on their way to the second sun -->
-  <g class="packet" data-path="M351.2 399.8L328.1 240.3" data-trip="12" data-ahead="0">
+  <g class="packet" data-path="M351.2 399.8L327.7 237.6" data-trip="12" data-ahead="0" data-end-size="0.2">
     <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1" fill="#e2935c" stroke="#26292b" stroke-width="1.1" />
   </g>
-  <g class="packet" data-path="M351.2 399.8L328.1 240.3" data-trip="12" data-ahead="3">
+  <g class="packet" data-path="M351.2 399.8L327.7 237.6" data-trip="12" data-ahead="3" data-end-size="0.2">
     <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1" fill="#e2935c" stroke="#26292b" stroke-width="1.1" />
   </g>
-  <g class="packet" data-path="M351.2 399.8L328.1 240.3" data-trip="12" data-ahead="6">
+  <g class="packet" data-path="M351.2 399.8L327.7 237.6" data-trip="12" data-ahead="6" data-end-size="0.2">
     <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1" fill="#e2935c" stroke="#26292b" stroke-width="1.1" />
   </g>
   <!-- The dish of the antenna -->
@@ -159,9 +159,9 @@
           <path class="fire" style="animation-delay: -.8s" d="M0 -34C4 -25 14 -20 14 -9C14 -1 8 4 0 4S-14 -1 -14 -9C-14 -15 -9 -18 -8 -25C-5 -21 -3 -20 -3 -16C1 -22 2 -28 0 -34Z" fill="#e2935c" />
         </g>
       </g>
-      <path d="M-11.5 7V-27L-6 -31L-1 -28L4 -32L11.5 -28V7Z" fill="#26292b" />
-      <path d="M-7 -22h3.2v3.2h-3.2zM3.5 -22h3.2v3.2h-3.2zM-1.5 -16h3.2v3.2h-3.2z" fill="#6b6462" />
-      <path d="M-7 -8H7M-7 -4H7" stroke="#c3c9c6" stroke-width="1.5" />
+      <path d="M-11.5 7V-24L-7.5 -26L-4 -24.5L1 -30L5 -28.5L11.5 -34V7Z" fill="#26292b" />
+      <path d="M-7 -20h3.2v3.2h-3.2zM-1.5 -20h3.2v3.2h-3.2zM4 -20h3.2v3.2h-3.2zM-7 -14h3.2v3.2h-3.2zM-1.5 -14h3.2v3.2h-3.2zM4 -14h3.2v3.2h-3.2z" fill="#6b6462" />
+      <path d="M-7 -5H7M-7 -1H7" stroke="#c3c9c6" stroke-width="1.5" />
     </g>
   </g>
   <!-- The last router -->

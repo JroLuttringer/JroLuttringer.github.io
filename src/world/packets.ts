@@ -2,10 +2,13 @@
 //   data-path:  its journey, as an SVG path
 //   data-trip:  how long the journey takes, in seconds
 //   data-ahead: how many seconds it is ahead of the first message
+//   data-end-size: its size at the end of the journey, if it shrinks with the distance
 // The Morse code is painted along the wire, as the dashes of a line: it moves by shifting the dashes.
 //
 // Positions are written as SVG attributes and not in CSS (offset-path, or a transform in px),
 // because Safari gets those wrong when the page is zoomed.
+
+import { degrees, mix } from "./math";
 
 /** Time in the drawing: forwards, a short stop, backwards, a short stop, and forwards again. */
 const CLOCK = [
@@ -37,18 +40,20 @@ const drawingTime = (seconds: number) => {
 const wrap = (value: number, length: number) => ((value % length) + length) % length;
 
 const packet = (element: SVGElement) => {
-  const { path, trip, ahead } = element.dataset;
+  const { path, trip, ahead, endSize = "1" } = element.dataset;
   const route = document.createElementNS("http://www.w3.org/2000/svg", "path");
   route.setAttribute("d", path!);
   const length = route.getTotalLength();
 
   return (time: number) => {
-    const distance = (wrap(START + Number(ahead) + time, Number(trip)) / Number(trip)) * length;
+    const progress = wrap(START + Number(ahead) + time, Number(trip)) / Number(trip);
+    const distance = progress * length;
     const { x, y } = route.getPointAtLength(distance);
     const before = route.getPointAtLength(distance - 0.1);
     const after = route.getPointAtLength(distance + 0.1);
-    const angle = (Math.atan2(after.y - before.y, after.x - before.x) * 180) / Math.PI;
-    element.setAttribute("transform", `translate(${x} ${y}) rotate(${angle})`);
+    const angle = degrees(Math.atan2(after.y - before.y, after.x - before.x));
+    const size = mix(1, Number(endSize), progress);
+    element.setAttribute("transform", `translate(${x} ${y}) rotate(${angle}) scale(${size})`);
   };
 };
 
