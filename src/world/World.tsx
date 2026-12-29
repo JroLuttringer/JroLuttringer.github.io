@@ -1,5 +1,5 @@
 import { createEffect, createSignal, For, on, onCleanup, onMount, Show, type JSX } from "solid-js";
-import { between, isInSight, sceneTransform, turnBetween, VIEWS, type PageId, type Variant, type View } from "./geometry";
+import { between, explosion, isDying, isInSight, LAST_MOMENTS, lastMoments, sceneTransform, starDiscs, turnBetween, VIEWS, type PageId, type Variant, type View } from "./geometry";
 import HomeNotes from "./HomeNotes";
 import PublicationChart from "./PublicationChart";
 import Signposts from "./Signposts";
@@ -26,7 +26,10 @@ const Planet = (props: { page: PageId; hash: string; variant: Variant; ready: bo
   let front!: HTMLDivElement;
   let ground!: SVGCircleElement;
   let below!: SVGRectElement;
-  const suns: Partial<Record<"sun" | "star" | "moon", SVGCircleElement>> = {};
+  let star!: SVGGElement;
+  let waves!: SVGGElement;
+  const discs: SVGCircleElement[] = [];
+  const suns: Partial<Record<"sun" | "moon", SVGCircleElement>> = {};
   const scenes = new Map<PageId, { back?: SVGGElement; front?: HTMLDivElement }>();
   const part = (page: PageId) => scenes.get(page) ?? scenes.set(page, {}).get(page)!;
 
@@ -44,13 +47,18 @@ const Planet = (props: { page: PageId; hash: string; variant: Variant; ready: bo
     below.setAttribute("x", String(view.cx - view.R));
     below.setAttribute("y", String(view.top + view.R));
     below.setAttribute("width", String(view.R * 2));
-    for (const name of ["sun", "star", "moon"] as const) {
+    for (const name of ["sun", "moon"] as const) {
       const { x, y, r } = view[name];
       suns[name]!.setAttribute("cx", String(x));
       suns[name]!.setAttribute("cy", String(y));
       suns[name]!.setAttribute("r", String(Math.max(0, r)));
     }
-    suns.star!.style.fill = view.star.color;
+    star.setAttribute("transform", `translate(${view.star.x} ${view.star.y})`);
+    starDiscs(view.star).forEach((disc, i) => {
+      discs[i].setAttribute("r", String(disc.r));
+      discs[i].style.fill = disc.color;
+    });
+    waves.style.display = resting && explosion(view.star) ? "" : "none";
 
     const half = root.clientWidth / 2 / scale();
     for (const page of PAGES) {
@@ -102,12 +110,19 @@ const Planet = (props: { page: PageId; hash: string; variant: Variant; ready: bo
           timer = window.setTimeout(() => html.classList.remove("turning"), duration + 400);
           front.classList.add("turning");
 
+          // On the way to the About page the star only swells. It dies once the planet has stopped.
+          const dying = isDying(from, to);
+          const end = duration + (dying ? LAST_MOMENTS : 0);
           const begin = performance.now();
           const step = (now: number) => {
-            const t = Math.min(1, Math.max(0, (now - begin) / duration));
-            if (t === 1) return arrive(page);
+            const elapsed = Math.max(0, now - begin);
+            if (elapsed >= end) return arrive(page);
+            const t = Math.min(1, elapsed / duration);
             const eased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-            show(between(from, to, eased), undefined, Math.min(1, (1 - t) * 5), page);
+            const age = !dying ? undefined
+              : t < 1 ? from.star.age + (lastMoments(0) - from.star.age) * eased
+              : lastMoments(elapsed - duration);
+            show(between(from, to, eased, age), undefined, Math.min(1, (1 - t) * 5), page);
             frame = requestAnimationFrame(step);
           };
           show(from, undefined, 1, page);
@@ -126,7 +141,15 @@ const Planet = (props: { page: PageId; hash: string; variant: Variant; ready: bo
       <div class={`planet ${props.variant}`} ref={root} style={{ background: start.sky }}>
         <svg class="stage" width={start.width} height="10" aria-hidden="true">
           <circle ref={suns.sun} cx={start.sun.x} cy={start.sun.y} r={start.sun.r} fill="#e2935c" />
-          <circle ref={suns.star} cx={start.star.x} cy={start.star.y} r={start.star.r} style={{ fill: start.star.color }} />
+          <g ref={star} transform={`translate(${start.star.x} ${start.star.y})`}>
+            <For each={starDiscs(start.star)}>
+              {(disc, i) => <circle ref={(el) => (discs[i()] = el)} r={disc.r} style={{ fill: disc.color }} />}
+            </For>
+            <g ref={waves} style={{ display: explosion(start.star) ? "" : "none" }}>
+              <circle class="wave" r={start.width * 0.2} />
+              <circle class="wave late" r={start.width * 0.2} />
+            </g>
+          </g>
           <circle ref={suns.moon} cx={start.moon.x} cy={start.moon.y} r={start.moon.r} fill="#eecdb2" />
           <For each={PAGES}>
             {(page) => (

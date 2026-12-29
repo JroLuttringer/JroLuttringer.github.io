@@ -70,6 +70,7 @@ a:focus-visible, button:focus-visible, .link:focus-visible {
 .menu a { text-decoration-color: transparent; }
 .menu a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .menu a[aria-current="page"] { text-decoration-color: var(--color-sun); }
+.supernova .menu a[aria-current="page"] { text-decoration-color: currentColor; }
 .menu-home { font-weight: 500; }
 .menu a { transition: color 0.8s; }
 .menu-home svg { display: none; }

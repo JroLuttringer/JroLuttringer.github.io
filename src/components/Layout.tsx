@@ -20,7 +20,7 @@ export default function Layout(props: ParentProps) {
   };
 
   return (
-    <div class="site" classList={{ night: page() === "lost" }}>
+    <div class="site" classList={{ night: page() === "lost", supernova: page() === "about" }}>
       <header class="menu">
         <Show when={page() !== "home"}>
           <a class="menu-home" href="/">

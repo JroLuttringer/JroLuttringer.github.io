@@ -70,8 +70,6 @@
 <circle cy="-118.0" r="5.3" fill="#26292b">
 </circle>
 </g>
-<path d="M210.0 526.4L77.7 520.1" stroke="#6f7675" stroke-width="2.3" stroke-dasharray="0.1 6.9" stroke-linecap="round" fill="none">
-</path>
 <g transform="translate(261.7 528.8) rotate(-177.3) scale(1.15)" fill="#26292b">
 <path d="M0 -2.200H22V2.200H0ZM20 -3.300H38V3.300H20ZM36 -4.600H40.500V4.600H36Z">
 </path>
@@ -136,17 +134,15 @@
 <circle cx="1" cy="-43" r="6.4" fill="#26292b" stroke="none">
 </circle>
 </g>
-<path d="M1186.1 418.1L1126.0 216.9" stroke="#6f7675" stroke-width="2.3" stroke-dasharray="0.1 6.9" stroke-linecap="round" fill="none">
-</path>
-<g class="packet dg1" style="offset-path: path('M1202.1 471.6L1118.0 190.0'); offset-distance: 11.2%">
+<g class="packet dg1" style="offset-path: path('M1202.1 471.6L1125.3 214.4'); offset-distance: 11.2%">
 <rect x="-4.8" y="-4.8" width="9.7" height="9.7" rx="1.6" fill="#e2935c" stroke="#26292b" stroke-width="1.8">
 </rect>
 </g>
-<g class="packet dg2" style="offset-path: path('M1202.1 471.6L1118.0 190.0'); offset-distance: 36.2%">
+<g class="packet dg2" style="offset-path: path('M1202.1 471.6L1125.3 214.4'); offset-distance: 36.2%">
 <rect x="-4.8" y="-4.8" width="9.7" height="9.7" rx="1.6" fill="#e2935c" stroke="#26292b" stroke-width="1.8">
 </rect>
 </g>
-<g class="packet dg3" style="offset-path: path('M1202.1 471.6L1118.0 190.0'); offset-distance: 61.2%">
+<g class="packet dg3" style="offset-path: path('M1202.1 471.6L1125.3 214.4'); offset-distance: 61.2%">
 <rect x="-4.8" y="-4.8" width="9.7" height="9.7" rx="1.6" fill="#e2935c" stroke="#26292b" stroke-width="1.8">
 </rect>
 </g>

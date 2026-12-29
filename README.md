@@ -15,7 +15,7 @@ published as a fully static site on GitHub Pages.
 
 All the pages stand on the same small planet, in `src/world`:
 
-- `geometry.ts`: where each page stands (in degrees), the suns, the moon, and the camera that turns from one page to another
+- `geometry.ts`: where each page stands (in degrees), the suns and the life of the second one, the moon, and the camera that turns from one page to another
 - `scenes/`: the drawings, as pieces of SVG. `back` is behind the horizon, `front` stands on the ground, and each
   drawing has a version for large screens (`desk`, 1280 wide) and for phones (`phone`, 390 wide)
 - `Signposts.tsx`: the links under the drawings
