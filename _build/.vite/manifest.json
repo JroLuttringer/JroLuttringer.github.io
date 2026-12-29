@@ -200,7 +200,7 @@
     ]
   },
   "virtual:$vinxi/handler/client": {
-    "file": "assets/client-CthZfjbR.js",
+    "file": "assets/client-DRGYMkwM.js",
     "name": "client",
     "src": "virtual:$vinxi/handler/client",
     "isEntry": true,
@@ -220,7 +220,7 @@
       "src/routes/tools.tsx?pick=default&pick=$css"
     ],
     "css": [
-      "assets/client-Do3jeBrA.css",
+      "assets/client-B65uEBrx.css",
       "assets/about-DdHG_n_B.css",
       "assets/index-Cw8SXbop.css",
       "assets/research-D7YPcEaf.css",
