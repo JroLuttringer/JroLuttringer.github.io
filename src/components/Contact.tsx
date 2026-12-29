@@ -1,8 +1,10 @@
 import { createSignal, Show } from "solid-js";
 import { External } from "./Page";
 
-// Add the address of the Google Scholar profile here
-const PROFILES = [{ label: "ORCID", href: "https://orcid.org/0000-0002-1809-7723" }];
+const PROFILES = [
+  { label: "Google Scholar", href: "https://scholar.google.com/citations?user=ig-hmVcAAAAJ" },
+  { label: "ORCID", href: "https://orcid.org/0000-0002-1809-7723" },
+];
 
 /** The address is only put together on click, to keep it away from robots. */
 const Email = () => {
