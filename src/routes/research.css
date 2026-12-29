@@ -1,4 +1,5 @@
 .acronym { color: #b4561f; }
+.grant { white-space: nowrap; }
 
 /* The path of a student: one stop per step, orange for the current one */
 .path { margin: 8px 0 0; padding: 0; list-style: none; }

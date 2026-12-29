@@ -1,7 +1,11 @@
-.identity { display: flex; align-items: center; gap: 36px; }
+.identity { display: grid; grid-template-columns: var(--title-column) minmax(0, 1fr); align-items: center; }
 .identity .portrait { width: 150px; height: 150px; }
 .identity p:first-child { max-width: 640px; font-size: 23px; line-height: 1.38; }
 .identity .links { margin-top: 8px; }
+
+@media (max-width: 999px) {
+  .identity { display: flex; gap: 24px; }
+}
 
 @media (max-width: 767px) {
   .identity { gap: 20px; }

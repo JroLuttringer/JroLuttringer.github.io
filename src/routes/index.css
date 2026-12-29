@@ -1,4 +1,4 @@
-.page-home .hero { height: calc(720px * var(--s)); padding-top: calc(71px * var(--s)); }
+.page-home .hero { height: calc(700px * var(--s)); padding-top: calc(71px * var(--s)); }
 .page-home .hero h1 { font-size: calc(66px * var(--s)); }
 .page-home .hero p { width: calc(540px * var(--s)); margin-top: calc(18px * var(--s)); font-size: calc(23px * var(--s)); line-height: 1.38; text-wrap: wrap; }
 

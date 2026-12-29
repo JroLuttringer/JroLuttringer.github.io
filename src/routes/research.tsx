@@ -66,7 +66,7 @@ export default function Research() {
               <p class="muted">
                 {project.role}. {project.funding}, {period(project.duration)}.{" "}
                 {!project.lead && `Coordinated by ${project.coordinator}. `}
-                {project.grant}
+                <span class="grant">{project.grant}</span>
               </p>
               <p class="links">
                 <External href={`https://${project.website}`}>{project.website}</External>

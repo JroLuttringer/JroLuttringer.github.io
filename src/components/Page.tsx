@@ -15,11 +15,13 @@ export const Page = (props: ParentProps<{ title: string; summary: string; name: 
 
 export const Section = (props: ParentProps<{ id: string; title: string; lead?: JSX.Element }>) => (
   <section class="section" id={props.id}>
-    <h2>{props.title}</h2>
-    <Show when={props.lead}>
-      <p class="lead">{props.lead}</p>
-    </Show>
-    {props.children}
+    <div class="section-title">
+      <h2>{props.title}</h2>
+      <Show when={props.lead}>
+        <p class="lead">{props.lead}</p>
+      </Show>
+    </div>
+    <div>{props.children}</div>
   </section>
 );
 

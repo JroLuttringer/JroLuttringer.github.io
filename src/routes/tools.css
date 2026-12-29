@@ -1,4 +1,4 @@
-.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 56px; margin-top: 28px; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 40px; margin-top: 0; }
 .tools img {
   display: block;
   box-sizing: border-box;

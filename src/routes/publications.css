@@ -25,9 +25,9 @@
 .search:focus { outline: 3px solid var(--color-sun); border-color: var(--color-ink); }
 .nothing { margin-top: 52px; color: var(--color-muted); }
 
-.publication-year { display: grid; grid-template-columns: 150px minmax(0, 1fr); margin-top: 52px; scroll-margin-top: 24px; }
-.publication-year h2 { color: var(--color-muted); font-size: 34px; line-height: 1; }
-.publication { max-width: 820px; scroll-margin-top: 24px; }
+.publication-year { display: grid; grid-template-columns: var(--title-column) minmax(0, 1fr); margin-top: 60px; scroll-margin-top: 24px; }
+.publication-year h2 { position: sticky; top: 24px; align-self: start; color: var(--color-muted); font-size: 34px; line-height: 1; }
+.publication { scroll-margin-top: 24px; }
 .publication + .publication { margin-top: 34px; }
 .publication h3 { font-size: 23px; line-height: 1.28; text-wrap: pretty; }
 .authors { margin-top: 4px; color: var(--color-muted); }
@@ -44,7 +44,7 @@
 
 @media (max-width: 767px) {
   .publication-year { display: block; margin-top: 40px; }
-  .publication-year h2 { margin-bottom: 16px; font-size: 28px; }
+  .publication-year h2 { position: static; margin-bottom: 16px; font-size: 28px; }
   .publication + .publication { margin-top: 28px; }
   .publication h3 { font-size: 20.5px; }
   .details { gap: 2px 16px; }
