@@ -4,9 +4,9 @@
   "scripts": {
     "dev": "vinxi dev",
     "build": "vinxi build",
-    "start": "vinxi start",
-    "version": "vinxi version",
-    "predeploy": "npm run build",
+    "check": "tsc && prettier --check .",
+    "format": "prettier --write .",
+    "predeploy": "npm run check && npm run build",
     "deploy": "gh-pages --dotfiles -d .output/public"
   },
   "dependencies": {
@@ -14,13 +14,15 @@
     "@solidjs/meta": "^0.29.4",
     "@solidjs/router": "^0.15.3",
     "@solidjs/start": "^1.1.0",
-    "js-yaml": "^4.1.0",
     "solid-js": "^1.9.5",
     "vinxi": "^0.5.3"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
-    "gh-pages": "^6.1.0"
+    "gh-pages": "^6.1.0",
+    "js-yaml": "^4.3.3",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=22"

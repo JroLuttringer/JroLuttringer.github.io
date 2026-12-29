@@ -1,8 +1,5 @@
-import yaml from "js-yaml";
-import raw from "../../data/publications.yaml?raw"; // Vite raw import
+import publications from "../../data/publications.yaml";
 import { slug } from "./text";
-
-const publications = yaml.load(raw) as Record<string, any[]>;
 
 // Order of the types within a year. Each has a colour in routes/publications.css.
 export const allTypes = [
@@ -29,7 +26,7 @@ export type Publication = {
 };
 
 export const allPublications: Publication[] = allTypes.flatMap((type) =>
-  (publications[type.id] ?? []).map((pub) => ({
+  (publications[type.id] ?? []).map((pub: any) => ({
     ...pub,
     id: slug(pub.title),
     type,

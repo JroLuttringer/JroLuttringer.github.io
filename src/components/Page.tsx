@@ -37,5 +37,7 @@ export const Entry = (props: ParentProps<{ label?: JSX.Element; title: JSX.Eleme
 );
 
 export const External = (props: ParentProps<{ href: string }>) => (
-  <a href={props.href} target="_blank" rel="noopener noreferrer">{props.children}</a>
+  <a href={props.href} target="_blank" rel="noopener noreferrer">
+    {props.children}
+  </a>
 );

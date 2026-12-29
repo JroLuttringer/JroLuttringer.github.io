@@ -2,7 +2,7 @@ import { Title } from "@solidjs/meta";
 import { For } from "solid-js";
 import { Contact, Portrait } from "~/components/Contact";
 import { External } from "~/components/Page";
-import { quotes } from "~/lib/quotes";
+import { quotes } from "~/lib/content";
 import "./index.css";
 
 export default function Home() {
@@ -10,10 +10,14 @@ export default function Home() {
     <div class="page page-home">
       <Title>Jean-Romain Luttringer</Title>
       <div class="hero">
-        <h1>Jean-Romain<br />Luttringer</h1>
+        <h1>
+          Jean-Romain
+          <br />
+          Luttringer
+        </h1>
         <p>
-          I’m an assistant professor at the University of Strasbourg. I mainly look for better ways to get data across
-          a network, even when it breaks. The rest of the time, I <em>try</em> to explain it all to students.
+          I’m an assistant professor at the University of Strasbourg. I mainly look for better ways to get data across a
+          network, even when it breaks. The rest of the time, I <em>try</em> to explain it all to students.
         </p>
       </div>
 
@@ -27,9 +31,12 @@ export default function Home() {
             </p>
             <p>
               Three papers to start with:{" "}
-              <a href="/publications#a-simple-and-general-operational-framework-to-deploy">optimal source routing</a> (ToN 2025),{" "}
-              <a href="/publications#a-fast-convergence-routing-of-the-hot-potato">faster hot-potato routing</a> (INFOCOM 2021), and, since “all its forms”
-              includes time travel, <a href="/publications#on-time-travel-planning-in-dynamic-graphs">planning trips through time</a> (TCS 2025).
+              <a href="/publications#a-simple-and-general-operational-framework-to-deploy">optimal source routing</a>{" "}
+              (ToN 2025),{" "}
+              <a href="/publications#a-fast-convergence-routing-of-the-hot-potato">faster hot-potato routing</a>{" "}
+              (INFOCOM 2021), and, since “all its forms” includes time travel,{" "}
+              <a href="/publications#on-time-travel-planning-in-dynamic-graphs">planning trips through time</a>{" "}
+              (TCS 2025).
             </p>
             <p>
               See all <a href="/publications">publications</a>, <a href="/research#presentations">presentations</a>,{" "}
@@ -45,7 +52,9 @@ export default function Home() {
               <a href="/teaching#programmable-networks">programmable networks</a>, but also how to{" "}
               <a href="/teaching#production-pipeline-automation">build and deliver software</a>.
             </p>
-            <p>See all <a href="/teaching#courses">courses and materials</a>.</p>
+            <p>
+              See all <a href="/teaching#courses">courses and materials</a>.
+            </p>
           </section>
 
           <section>
@@ -58,7 +67,9 @@ export default function Home() {
               <External href="https://jro.pages.unistra.fr/thesignalfrontier/">The Signal Frontier</External> to show
               how long messages take to reach various points in space.
             </p>
-            <p>And <a href="/tools#less-useful">some are less useful</a>.</p>
+            <p>
+              And <a href="/tools#less-useful">some are less useful</a>.
+            </p>
           </section>
         </div>
 

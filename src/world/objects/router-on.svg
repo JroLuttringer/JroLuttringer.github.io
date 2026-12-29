@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -50 50 60" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A router at work -->
+  <path d="M-11.5 3V-38H11.5V3Z" fill="#26292b" stroke="none" />
+  <rect x="-7" y="-32" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="-1.5" y="-32" width="3.2" height="3.2" fill="#e2935c" stroke="none" />
+  <rect x="4" y="-32" width="3.2" height="3.2" fill="#e2935c" stroke="none" />
+  <rect x="-7" y="-26" width="3.2" height="3.2" fill="#e2935c" stroke="none" />
+  <rect x="-1.5" y="-26" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="4" y="-26" width="3.2" height="3.2" fill="#e2935c" stroke="none" />
+  <rect x="-7" y="-20" width="3.2" height="3.2" fill="#e2935c" stroke="none" />
+  <rect x="-1.5" y="-20" width="3.2" height="3.2" fill="#e2935c" stroke="none" />
+  <rect x="4" y="-20" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <path d="M-7 -10H7M-7 -6H7" stroke="#c3c9c6" stroke-width="1.5" />
+</svg>

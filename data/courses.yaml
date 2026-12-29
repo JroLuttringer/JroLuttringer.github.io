@@ -6,15 +6,15 @@ currentCourses:
     description: "Covers Git workflows and continuous integration."
     role: "coordinator"
     materials: "https://but-a51-jr-luttringer-7e7d4bad8120b0e767389ef8c6511c447589cdeaa.pages.unistra.fr/"
-  
+
   - title: "Programmable Networks"
     level: "Master 2"
-    duration: "2022 - Present" 
+    duration: "2022 - Present"
     volume: "8h CM (2023), 14h TP"
     description: "Introduces software-defined networking and P4-based programmable data planes through P4Utils."
     role: "co-coordinator"
     materials: "https://seafile.unistra.fr/d/a506d1e1749a4f88b4bb/"
-  
+
   - title: "Software Development Quality"
     level: "BUT3"
     duration: "2023 - Present"
@@ -22,7 +22,7 @@ currentCourses:
     description: "Explores continuous delivery and practical software development techniques."
     role: "instructor"
     materials: ""
-  
+
   - title: "Introduction to Networking"
     level: "BUT1"
     duration: "2022 - Present"
@@ -30,7 +30,7 @@ currentCourses:
     description: "Introduces Layer 2 and Layer 3 networking, from switching and STP to routing."
     role: "coordinator"
     materials: ""
-  
+
   - title: "Network Programming"
     level: "BUT2"
     duration: "2023 - Present"
@@ -46,35 +46,35 @@ previousCourses:
     description: "Introduced computer architecture through the CARDIAC model, assembly, and C."
     role: "instructor"
     materials: ""
-  
+
   - title: "Local Networks"
     level: "Pro. B.Sc."
     duration: "2019 - 2020"
     description: "Covered local-area networking concepts, including VLANs and the Spanning Tree Protocol."
     role: "instructor"
     materials: ""
-  
+
   - title: "Local Networks"
     level: "B.Sc. 2nd year"
     duration: "2020 - 2023"
     description: "Explored switched networks, VLANs, STP, and error-correcting codes."
     role: "co-coordinator"
     materials: "https://seafile.unistra.fr/d/73c2aff79cf94453a981/"
-  
+
   - title: "Network Algorithms"
     level: "B.Sc. 3rd year"
     duration: "2019 - 2023"
     description: "Studied transport-layer concepts and network algorithms through C socket programming."
     role: "co-coordinator"
     materials: "https://seafile.unistra.fr/d/3f43f34b1090480dafa1/"
-  
+
   - title: "Inter-Domain Routing"
     level: "Master 1"
     duration: "2021 - 2024"
     description: "Examined inter-domain routing, MPLS, and virtual private network technologies."
     role: "co-coordinator"
     materials: "https://seafile.unistra.fr/d/7df9d1fd7d414220b455/"
-  
+
   - title: "TCP/IP"
     level: "Eng. School"
     duration: "2022 - 2023"
@@ -95,7 +95,7 @@ previousCourses:
     description: "Covered C language primitives, processes, and multithreaded programming."
     role: "instructor"
     materials: ""
-    
+
   - title: "IP Networks"
     level: "B.Sc. 2nd year"
     duration: "2022 - 2023"
@@ -104,24 +104,20 @@ previousCourses:
     materials: ""
 
 terSubjects:
-  column1:
-    - "GOFOR-SR, a generic SR optimization framework"
-    - "P4 State of the art"
-    - "YARGG, topology generator"
-    - "Blockchain and Lightning Network"
-    - "Data-plane Fast Re-route"
-    - "P4Dummies, Generating code for programmable networks"
-    - "BGP Blackjack"
-    - "Quality of Service with Segment Routing"
-    - "Lord of the Links: Evolving Network Topologies"
-
-  
-  column2:
-    - "The Insecurity of BGP"
-    - "BGP is Turing-Complete"
-    - "Towards Neuro-Symbolic AI for Network Diagnostics"
-    - "Visualizing OPTIC, an inter-intradomain FRR solution"
-    - "Visualizing Best2cop, a DCLC algorithm"
-    - "Visualizing Time-traveling algorithms"
-    - "Checking the coherence of time-travels to prevent paradoxes"
-    - "Back to the Future: Evaluating Green Networking Solutions"
+  - "GOFOR-SR, a generic SR optimization framework"
+  - "P4 State of the art"
+  - "YARGG, topology generator"
+  - "Blockchain and Lightning Network"
+  - "Data-plane Fast Re-route"
+  - "P4Dummies, Generating code for programmable networks"
+  - "BGP Blackjack"
+  - "Quality of Service with Segment Routing"
+  - "Lord of the Links: Evolving Network Topologies"
+  - "The Insecurity of BGP"
+  - "BGP is Turing-Complete"
+  - "Towards Neuro-Symbolic AI for Network Diagnostics"
+  - "Visualizing OPTIC, an inter-intradomain FRR solution"
+  - "Visualizing Best2cop, a DCLC algorithm"
+  - "Visualizing Time-traveling algorithms"
+  - "Checking the coherence of time-travels to prevent paradoxes"
+  - "Back to the Future: Evaluating Green Networking Solutions"

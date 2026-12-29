@@ -12,3 +12,7 @@ export const slug = (title: string, words = 8) =>
 
 /** "2024 - 2028" or "2024-2028" -> "2024 to 2028" */
 export const period = (years: string | number) => String(years).replace(/\s*-\s*/, " to ");
+
+/** "2024-01-31" -> "January 2024". In UTC, so that it does not depend on the visitor's time zone. */
+export const month = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" });

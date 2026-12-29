@@ -1,12 +1,16 @@
 import { For } from "solid-js";
 import { Contact, Portrait } from "~/components/Contact";
 import { Entry, Page, Section } from "~/components/Page";
-import { about, type Line } from "~/lib/about";
+import { about, type Line } from "~/lib/content";
 import "./about.css";
 
 const Lines = (props: { lines: Line[] }) => (
   <For each={props.lines}>
-    {(line) => <Entry label={line.when} title={line.title}>{line.text && <p>{line.text}</p>}</Entry>}
+    {(line) => (
+      <Entry label={line.when} title={line.title}>
+        {line.text && <p>{line.text}</p>}
+      </Entry>
+    )}
   </For>
 );
 

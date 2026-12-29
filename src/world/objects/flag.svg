@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -100 70 110" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A flag planted in the ground -->
+  <path d="M0 3V-92" stroke-width="4" />
+  <path d="M2 -89C14 -97 24 -81 36 -87C44 -91 48 -91 52 -89V-59C46 -61 42 -60 36 -57C24 -51 14 -67 2 -59Z" fill="#e2935c" stroke-width="3.6" />
+</svg>

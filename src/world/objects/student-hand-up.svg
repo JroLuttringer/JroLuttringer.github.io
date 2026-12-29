@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -65 70 75" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A student at a desk, with a question -->
+  <path d="M-17 -22H15M-14 -22V0M12 -22V0" stroke-width="3.6" />
+  <path d="M27 -13H36M31.5 -13V0" stroke-width="3.4" />
+  <path d="M31 -16L18 -17L17 0H13" stroke-width="5" />
+  <path d="M-12 -24.5H-1" stroke-width="2.6" />
+  <path d="M31 -17L30 -32" stroke-width="10" />
+  <path d="M29 -32L18 -25L6 -25M31 -32L36 -44L33 -57" stroke-width="3.4" />
+  <circle cx="27" cy="-45" r="6.4" fill="#26292b" stroke="none" />
+</svg>

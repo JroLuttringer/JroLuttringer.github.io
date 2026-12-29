@@ -14,8 +14,8 @@ tools:
       label: Try it
       href: https://jro.pages.unistra.fr/gst/
     secondaryActions:
-    - label: Documentation
-      href: https://git.unistra.fr/jr.luttringer/gst
+      - label: Documentation
+        href: https://git.unistra.fr/jr.luttringer/gst
 
   - title: The Signal Frontier
     description: A linear-scale solar system and beyond, showing LEO/GEO orbits and deep-space communication latency.
@@ -31,10 +31,10 @@ tools:
       label: Code
       href: https://github.com/JroLuttringer/YARGG
     secondaryActions:
-    - label: Explanation
-      href: https://arxiv.org/abs/2110.09320
-    - label: Examples
-      href: https://zenodo.org/records/5535430#.ZAEBfi8w04g
+      - label: Explanation
+        href: https://arxiv.org/abs/2110.09320
+      - label: Examples
+        href: https://zenodo.org/records/5535430#.ZAEBfi8w04g
 
   - title: Should I Grab the Coin?
     useful: false

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -85 70 95" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A student at a desk, less interested -->
+  <path d="M-17 -22H15M-14 -22V0M12 -22V0" stroke-width="3.6" />
+  <path d="M27 -13H36M31.5 -13V0" stroke-width="3.4" />
+  <path d="M31 -16L18 -17L17 0H13" stroke-width="5" />
+  <path d="M31 -17L20 -28" stroke-width="10" />
+  <path d="M20 -28L10 -25H-6" stroke-width="3.4" />
+  <circle cx="7" cy="-31" r="6.4" fill="#26292b" stroke="none" />
+  <path transform="translate(3 -51) scale(0.7)" d="M0 0H7L0 8.5H7" stroke-width="2.71" opacity="1" />
+  <path transform="translate(8 -63) scale(0.9)" d="M0 0H7L0 8.5H7" stroke-width="2.11" opacity="0.7" />
+  <path transform="translate(4 -77) scale(1.15)" d="M0 0H7L0 8.5H7" stroke-width="1.65" opacity="0.4" />
+</svg>

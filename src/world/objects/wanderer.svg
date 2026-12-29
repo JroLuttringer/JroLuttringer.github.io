@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -60 45 70" fill="none" stroke="#1f2225" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Someone reaching for the lamp -->
+  <path d="M-3.5 0L-2 -17M5 0L2 -17" stroke-width="5" />
+  <path d="M0 -19V-30" stroke-width="10" />
+  <path d="M-3 -31L-10 -24L-4 -18M3 -31L10 -30L15 -37" stroke-width="3.4" />
+  <circle cx="0" cy="-43" r="6.4" fill="#26292b" stroke="none" />
+</svg>

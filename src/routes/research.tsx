@@ -1,10 +1,8 @@
 import { For, Show } from "solid-js";
 import { Entry, External, Page, Section } from "~/components/Page";
-import { awards } from "~/lib/about";
-import { mentoring, type Student } from "~/lib/mentoring";
-import { formatMonth, presentations } from "~/lib/presentations";
-import { projects } from "~/lib/projects";
-import { period } from "~/lib/text";
+import { awards, presentations, projects } from "~/lib/content";
+import { students } from "~/lib/students";
+import { month, period } from "~/lib/text";
 import "./research.css";
 
 // The capital letters of a project's name spell its acronym
@@ -14,32 +12,23 @@ const Acronym = (props: { name: string }) => (
   </For>
 );
 
-// Someone often starts with a Master's project and comes back for a PhD: one entry per
-// person, with everything they did, latest first
-type Step = Student & { level: string };
-const steps: Step[] = [
-  ...mentoring.phdStudents.map((student) => ({ ...student, level: "PhD" })),
-  ...mentoring.master2Students.map((student) => ({ ...student, level: "Master 2" })),
-  ...mentoring.master1Students.map((student) => ({ ...student, level: "Master 1" })),
-];
-const people = Array.from(new Set(steps.map((step) => step.name))).map((name) => {
-  const path = steps.filter((step) => step.name === name);
-  return { name, path, current: path.some((step) => step.ongoing) };
-});
-
-const People = (props: { label: string; current: boolean }) => (
-  <For each={people.filter((person) => person.current === props.current)}>
-    {(person, i) => (
-      <Entry label={i() === 0 ? props.label : ""} title={person.name}>
+// The path of each student: one stop per step
+const Students = (props: { label: string; current: boolean }) => (
+  <For each={students.filter((student) => student.current === props.current)}>
+    {(student, i) => (
+      <Entry label={i() === 0 ? props.label : ""} title={student.name}>
         <ol class="path">
-          <For each={person.path}>
+          <For each={student.steps}>
             {(step) => (
               <li classList={{ ongoing: step.ongoing }}>
-                <span class="path-step">{step.level}, {period(step.year)}</span>
+                <span class="path-step">
+                  {step.level}, {period(step.year)}
+                </span>
                 <span>
                   {step.title}
                   <Show when={step.ongoing && step.description}>
-                    <br /><span class="muted">{step.description}</span>
+                    <br />
+                    <span class="muted">{step.description}</span>
                   </Show>
                 </span>
               </li>
@@ -78,21 +67,27 @@ export default function Research() {
       </Section>
 
       <Section id="students" title="Supervised students">
-        <People label="Current" current={true} />
-        <People label="Past" current={false} />
+        <Students label="Current" current={true} />
+        <Students label="Past" current={false} />
       </Section>
 
       <Section
         id="presentations"
         title="Presentations"
-        lead={<>The slides of a paper are with the paper, in <a href="/publications">Publications</a>.</>}
+        lead={
+          <>
+            The slides of a paper are with the paper, in <a href="/publications">Publications</a>.
+          </>
+        }
       >
-        <For each={[...presentations.scientific, ...presentations.misc]}>
+        <For each={presentations}>
           {(talk) => (
-            <Entry label={formatMonth(talk.date)} title={talk.title}>
+            <Entry label={month(talk.date)} title={talk.title}>
               <p>{talk.description}</p>
               <p class="muted">{talk.venue}</p>
-              <p class="links"><External href={talk.slides}>Slides</External></p>
+              <p class="links">
+                <External href={talk.slides}>Slides</External>
+              </p>
             </Entry>
           )}
         </For>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -30 40 35" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A guitar amplifier -->
+  <path d="M-13 -21H13V0H-13Z" fill="#26292b" stroke-width="2.4" />
+  <path d="M-5 -22C-5 -26 5 -26 5 -22" stroke-width="2" />
+  <path d="M-10.5 -13.5H10.5V-2H-10.5Z" fill="#8b9390" stroke="none" />
+  <path d="M-7 -13.5V-2M-3.5 -13.5V-2M0 -13.5V-2M3.5 -13.5V-2M7 -13.5V-2" stroke-width=".9" />
+  <path d="M-9 -17.5H-8.9M-5 -17.5H-4.9M-1 -17.5H-0.9" stroke="#c3c9c6" stroke-width="2.2" />
+  <path d="M9 -17.5H9.1" stroke="#e2935c" stroke-width="2.6" />
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -60 80 70" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A router that did not need any water -->
+  <path d="M-11.5 3V-38H11.5V3Z" fill="#26292b" stroke="none" />
+  <rect x="-7" y="-32" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="-1.5" y="-32" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="4" y="-32" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="-7" y="-26" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="-1.5" y="-26" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="4" y="-26" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="-7" y="-20" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="-1.5" y="-20" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <rect x="4" y="-20" width="3.2" height="3.2" fill="#54504f" stroke="none" />
+  <path d="M-7 -10H7" stroke="#c3c9c6" stroke-width="1.5" />
+  <rect x="-7" y="-7" width="3.2" height="3.2" fill="#e2935c" stroke="none" />
+  <path d="M16 -36L23 -40L20 -46L27 -51M17 -22L24 -23L25 -29L32 -31M-16 -20L-22 -18L-23 -12L-29 -10" stroke="#e2935c" stroke-width="2.4" />
+</svg>

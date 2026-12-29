@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-45 -70 90 80" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A blackboard, with a path that avoids a broken link -->
+  <path d="M-30 0L-24 -20M30 0L24 -20" stroke-width="3.6" />
+  <rect x="-36" y="-62" width="72" height="44" rx="2.5" fill="#26292b" stroke="none" />
+  <path d="M-24 -30L-6 -50L10 -34L24 -52" stroke="#f7f7f5" stroke-width="2" />
+  <path d="M-24 -30L10 -34" stroke="#8b9390" stroke-width="1.6" stroke-dasharray="2.5 3.5" />
+  <circle cx="-24" cy="-30" r="3.4" fill="#f7f7f5" stroke-width="1" />
+  <circle cx="-6" cy="-50" r="3.4" fill="#f7f7f5" stroke-width="1" />
+  <circle cx="10" cy="-34" r="3.4" fill="#f7f7f5" stroke-width="1" />
+  <circle cx="24" cy="-52" r="3.4" fill="#e2935c" stroke-width="1" />
+</svg>

@@ -1,7 +1,9 @@
 import { For } from "solid-js";
 import { allPublications } from "~/lib/publications";
 import { isShown } from "~/lib/publication-filter";
-import { groundAt, VIEWS, type Variant } from "./geometry";
+import { groundAt } from "./camera";
+import { radians } from "./math";
+import { VIEWS, type Variant } from "./views";
 
 const years = Array.from(new Set(allPublications.map((pub) => pub.year))).sort();
 
@@ -24,7 +26,7 @@ export default function PublicationChart(props: { variant: Variant }) {
         {(year, i) => {
           const x = size.first + i() * pace;
           const { y, slope } = groundAt(view, x);
-          const angle = (slope * Math.PI) / 180;
+          const angle = radians(slope);
           // A point `height` above the ground, straight up from it
           const above = (height: number) => [x + Math.sin(angle) * height, y - Math.cos(angle) * height];
           const [labelX, labelY] = above(-size.label);
@@ -33,7 +35,8 @@ export default function PublicationChart(props: { variant: Variant }) {
               <For each={allPublications.filter((pub) => pub.year === year)}>
                 {(pub, j) => {
                   const [cx, cy] = above(size.height / 2 + 1 + j() * (size.height + size.gap));
-                  const left = Math.min(Math.max(cx - size.note / 2, 10), view.width - size.note - 10) - (cx - width / 2);
+                  const left =
+                    Math.min(Math.max(cx - size.note / 2, 10), view.width - size.note - 10) - (cx - width / 2);
                   return (
                     <a
                       class={`block type-${pub.type.id}`}
@@ -56,7 +59,11 @@ export default function PublicationChart(props: { variant: Variant }) {
                   );
                 }}
               </For>
-              <a class="block-year" href={`/publications#y${year}`} style={{ left: `${labelX.toFixed(1)}px`, top: `${labelY.toFixed(1)}px` }}>
+              <a
+                class="block-year"
+                href={`/publications#y${year}`}
+                style={{ left: `${labelX.toFixed(1)}px`, top: `${labelY.toFixed(1)}px` }}
+              >
                 {year}
               </a>
             </>

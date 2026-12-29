@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 545">
+  <!-- 1794: a Chappe tower, half behind the horizon -->
+  <g transform="translate(33 452) rotate(-7.47) scale(0.6)">
+    <path d="M-16 38L-14 -46H14L16 38Z" fill="#26292b" />
+    <path d="M-19 -45H19L0 -61Z" fill="#26292b" />
+    <path d="M-4.5 -31h9v11h-9z" fill="#e2935c" />
+    <path d="M0 -56V-116" stroke="#26292b" stroke-width="4.5" />
+    <path d="M-5 -68H5M-5 -78H5M-5 -88H5M-5 -98H5" stroke="#26292b" stroke-width="2.2" />
+    <g transform="translate(0 -115)" stroke="#26292b" stroke-linecap="round">
+      <g class="beam" style="animation-delay: -24s">
+        <path d="M-33 0H33" stroke-width="6" />
+        <g transform="translate(-33 0)">
+          <path class="arm1" style="transform: rotate(-90deg); animation-delay: -24s" d="M0 0H25" stroke-width="5" />
+        </g>
+        <g transform="translate(33 0)">
+          <path class="arm2" style="transform: rotate(-90deg); animation-delay: -24s" d="M0 0H25" stroke-width="5" />
+        </g>
+      </g>
+      <circle r="4.5" fill="#26292b" stroke="none" />
+    </g>
+  </g>
+</svg>

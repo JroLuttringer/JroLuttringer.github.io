@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -55 80 60" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Someone playing the electric guitar -->
+  <path d="M-12 -4H7" stroke-width="7" />
+  <path d="M-2 -11L13 -14L15 0" stroke-width="5" />
+  <path d="M-3 -12L-3 -27" stroke-width="10" />
+  <path d="M-4 -13C-13 -14 -9 1 -16 0.5C-20 0 -19 -8 -24 -8" stroke-width="1.5" />
+  <circle cx="-1" cy="-40" r="6.4" fill="#26292b" stroke="none" />
+  <path d="M-1 -28L10 -23L22 -25.5" stroke-width="3.4" />
+  <g transform="translate(7 -17.5) rotate(-30) scale(1.18)">
+    <path d="M6 0H28" stroke-width="2.8" />
+    <path d="M28 -1.8L36 -4V0.5L28 1.8Z" fill="#26292b" stroke-width="1.2" />
+    <path d="M-11 0C-11 -6.5 -6 -8.5 -2 -6.2C1 -5 3 -8.5 8 -8C6.5 -5.5 6 -3.5 7 -1.8V1.8C6 3.5 6.5 5 7 7C3 7.5 1 5 -2 6.2C-6 8.5 -11 6.5 -11 0Z" fill="#e2935c" stroke-width="2" />
+    <path d="M-5.5 -2.3V2.3M0 -2.3V2.3" stroke-width="1.7" />
+  </g>
+  <path d="M-6 -27L-9 -18L1 -14.5" stroke-width="3.4" />
+</svg>

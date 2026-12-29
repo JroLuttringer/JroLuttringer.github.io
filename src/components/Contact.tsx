@@ -14,7 +14,14 @@ const Email = () => {
     window.location.href = `mailto:${address()}`;
   };
   return (
-    <Show when={address()} fallback={<button type="button" class="link" onClick={open}>Email</button>}>
+    <Show
+      when={address()}
+      fallback={
+        <button type="button" class="link" onClick={open}>
+          Email
+        </button>
+      }
+    >
       <a href={`mailto:${address()}`}>{address()}</a>
     </Show>
   );
@@ -23,7 +30,9 @@ const Email = () => {
 export const Contact = () => (
   <p class="links">
     <Email />
-    {PROFILES.map((profile) => <External href={profile.href}>{profile.label}</External>)}
+    {PROFILES.map((profile) => (
+      <External href={profile.href}>{profile.label}</External>
+    ))}
   </p>
 );
 

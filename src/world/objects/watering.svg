@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -65 90 75" fill="none" stroke="#26292b" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Someone with a watering can: the wrong tool -->
+  <path d="M-3.5 0L-2 -17M5 0L2 -17" stroke-width="5" />
+  <path d="M0 -19V-30" stroke-width="10" />
+  <path d="M3 -31L12 -35L20 -42M-3 -31L-10 -24L-4 -18" stroke-width="3.4" />
+  <circle cx="0" cy="-43" r="6.4" fill="#26292b" stroke="none" />
+  <g transform="translate(24 -47) rotate(28)">
+    <path d="M-8 -6H7L8 8H-9Z" fill="#e2935c" stroke-width="2.4" />
+    <path d="M-8 -4C-18 -8 -16 8 -9 6" stroke-width="2.4" />
+    <path d="M8 5L20 -5M17 -9L23 -1" stroke-width="3" />
+  </g>
+  <path d="M52 -50L55 -45M49 -44L52 -39M57 -47L60 -42" stroke="#8b9390" stroke-width="1.8" />
+</svg>

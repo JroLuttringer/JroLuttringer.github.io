@@ -1,4 +1,3 @@
-
 journals:
   - title: "On time-travel planning in dynamic graphs"
     year: 2025
@@ -68,7 +67,7 @@ conferences:
     links:
       doi (OA): "https://doi.org/10.4230/LIPIcs.SAND.2026.22"
       slides: "https://bramas.fr/static/SAND2026/SAND%202026%20-%20Online%20Time%20Travel.pdf"
-  
+
   - title: "Online Space-Time Travel Planning in Dynamic Graphs"
     venue: "Symposium on Algorithmic Foundations of Dynamic Networks (SAND)"
     editor: "Schloss Dagstuhl"
@@ -92,7 +91,6 @@ conferences:
     links:
       doi: "https://doi.org/10.1007/978-3-031-44274-2_35"
       preprint: "https://hal.science/hal-03655239v2/document"
-
 
   - title: "A Fast-Convergence Routing of the Hot-Potato"
     venue: "INFOCOM"
@@ -167,7 +165,7 @@ national_conferences:
       - "Quentin Bramas"
       - "Jean-Romain Luttringer"
       - "Stefano Vissicchio"
-    links: 
+    links:
       OA Link: "https://hal.science/hal-05034829v1/file/Symrouting__Copy_-1.pdf"
       slides: https://seafile.unistra.fr/f/c21492e3029f44c6b215/
 
@@ -211,10 +209,7 @@ national_conferences:
     links:
       OA Link: "https://hal.science/hal-04567055"
 
-
-preprints:
-  []
-
+preprints: []
 
 thesis:
   - title: "Path Computation in IP Networks: Reliable Hot-Potato Routing and Multi-Constrained Tunnels (Ph.D.)"
@@ -229,13 +224,12 @@ thesis:
       slides: "https://seafile.unistra.fr/f/c79e162a5ae347a0b964/"
     awards:
       - "Thesis award, Unistra"
-  
+
   - title: "OPTIC: An Efficient BGP Protection Technique For Optimal Intra-domain Convergence (Master)"
     year: 2019
     venue: "Master's Thesis, University of Strasbourg"
     authors:
       - "Jean-Romain Luttringer"
-    links: 
+    links:
       PDF: "https://clarinet.icube.unistra.fr/~merindol/uploads/Research/optic.pdf"
       slides: "https://seafile.unistra.fr/f/4e3662eb0e2d4de8b3f4/"
-

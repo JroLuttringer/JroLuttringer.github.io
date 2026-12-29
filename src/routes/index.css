@@ -1,6 +1,17 @@
-.page-home .hero { height: calc(720px * var(--s)); padding-top: calc(71px * var(--s)); }
-.page-home .hero h1 { font-size: calc(66px * var(--s)); }
-.page-home .hero p { width: calc(540px * var(--s)); margin-top: calc(18px * var(--s)); font-size: calc(23px * var(--s)); line-height: 1.38; text-wrap: wrap; }
+.page-home .hero {
+  height: calc(720px * var(--scale));
+  padding-top: calc(71px * var(--scale));
+}
+.page-home .hero h1 {
+  font-size: calc(66px * var(--scale));
+}
+.page-home .hero p {
+  width: calc(540px * var(--scale));
+  margin-top: calc(18px * var(--scale));
+  font-size: calc(23px * var(--scale));
+  line-height: 1.38;
+  text-wrap: wrap;
+}
 
 .home-content {
   display: grid;
@@ -11,40 +22,124 @@
   padding-top: 4px;
   /* The planet is not in the middle of the page, and the text follows the planet: as far as it can
      on a small window, all the way on a large one */
-  padding-left: calc(var(--side) + 92px * var(--s));
+  padding-left: calc(var(--side) + 92px * var(--scale));
   position: relative;
   left: clamp(0px, (100vw - 1280px) / 2, 78px);
   padding-bottom: 72px;
   font-size: 20px;
 }
-.home-content h2 { margin-bottom: 8px; font-size: 28px; line-height: 1.2; }
-.home-text { display: flex; flex-direction: column; gap: 34px; }
-.home-text p { text-wrap: pretty; }
-.home-text p + p { margin-top: 12px; }
+.home-content h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.home-text {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.home-text p {
+  text-wrap: pretty;
+}
+.home-text p + p {
+  margin-top: 12px;
+}
 
-.quotes { display: flex; flex-direction: column; gap: 18px; }
-.quotes blockquote { margin: 0; }
-.quotes p { font-size: 22px; line-height: 1.3; text-wrap: balance; }
-.quotes footer { margin-top: 2px; color: var(--color-muted); font-size: 16px; }
+.quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.quotes blockquote {
+  margin: 0;
+}
+.quotes p {
+  font-size: 22px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.quotes footer {
+  margin-top: 2px;
+  color: var(--color-muted);
+  font-size: 16px;
+}
 
-.signature { display: flex; align-items: center; gap: 24px; margin-top: 64px; }
-.portrait { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
-.signature .links { margin-top: 0; gap: 0 24px; }
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 64px;
+}
+.portrait {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.signature .links {
+  margin-top: 0;
+  gap: 0 24px;
+}
 
 @media (max-width: 999px) {
   /* The introduction comes under the drawing */
-  .page-home .hero { height: auto; padding: calc(62px * var(--s)) 20px 0; }
-  .page-home .hero h1 { min-height: calc(483px * var(--s)); font-size: calc(44px * var(--s)); }
-  .page-home .hero p { max-width: 600px; width: auto; margin: 0 auto; font-size: 22px; line-height: 1.35; text-wrap: pretty; }
+  .page-home .hero {
+    height: auto;
+    padding: calc(62px * var(--scale)) 20px 0;
+  }
+  .page-home .hero h1 {
+    min-height: calc(483px * var(--scale));
+    font-size: calc(44px * var(--scale));
+  }
+  .page-home .hero p {
+    max-width: 600px;
+    width: auto;
+    margin: 0 auto;
+    font-size: 22px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
   /* One column in the middle of the planet, once the window is wider than the text */
   .page-home .hero p,
-  .home-content { position: relative; left: clamp(0px, (100vw - 640px) / 2, 19px * var(--s)); }
-  .home-content { box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; max-width: 640px; margin: 0 auto; padding: 32px var(--side) 40px; font-size: 18px; }
-  .home-content h2 { margin-bottom: 6px; font-size: 25px; }
-  .home-text { gap: 32px; }
-  .quotes { gap: 16px; }
-  .quotes p { font-size: 21px; }
-  .signature { gap: 18px; margin-top: 44px; font-size: 17px; line-height: 1.4; }
-  .portrait { width: 88px; height: 88px; }
-  .signature .links { gap: 4px 16px; }
+  .home-content {
+    position: relative;
+    left: clamp(0px, (100vw - 640px) / 2, 19px * var(--scale));
+  }
+  .home-content {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px var(--side) 40px;
+    font-size: 18px;
+  }
+  .home-content h2 {
+    margin-bottom: 6px;
+    font-size: 25px;
+  }
+  .home-text {
+    gap: 32px;
+  }
+  .quotes {
+    gap: 16px;
+  }
+  .quotes p {
+    font-size: 21px;
+  }
+  .signature {
+    gap: 18px;
+    margin-top: 44px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .portrait {
+    width: 88px;
+    height: 88px;
+  }
+  .signature .links {
+    gap: 4px 16px;
+  }
 }

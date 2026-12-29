@@ -1,11 +1,11 @@
-phdStudents: 
+phdStudents:
   - title: "Towards Eco-Efficient Autonomous Networks: Deep Programmability and Energy-Aware Routing Protocols"
     year: 2025-2028
     ongoing: true
     name: "Florent Hardy"
     supervision: "co-supervision"
     description: "ANR JCJC Project GARDEN"
-  
+
   - title: "Detection and Mitigation of Performance Anomalies in Core Networks"
     year: 2025-2028
     ongoing: true
@@ -28,21 +28,20 @@ master2Students:
     supervision: "co-supervision"
     description: "Creation of a testbed to study gray failures in computer networks, and development of diagnosis techniques."
 
-
   - title: "Improving energy efficiency of (programmable) networks"
     year: 2025
     ongoing: false
     name: "Florent Hardy"
     supervision: "co-supervision"
     description: "Working on the GARDEN ANR Project to develop and implement solutions for energy-efficient programmable networks."
-  
+
   - title: "Symroute: an efficient, ECMP-aware fast reroute solution"
     year: 2025
     ongoing: false
     name: "Maxime Friess"
     supervision: "co-supervision"
     description: "Developing and evaluating a fast reroute mechanism that works efficiently with Equal-Cost Multi-Path routing environments."
-  
+
   - title: "Study of Gray Failures in Computer Networks: Taxonomy and Data Generation"
     year: 2025
     ongoing: false
@@ -62,13 +61,13 @@ master1Students:
     ongoing: false
     name: "Florent Hardy"
     description: "Developed a flexible framework for computing optimal paths in Segment Routing networks."
-  
+
   - title: "Symroute"
     year: 2024
     ongoing: false
     name: "Maxime Friess"
     description: "Worked on the development of Symroute, a fast reroute solution for network resilience."
-  
+
   - title: "Implementation of Best2cop"
     year: 2020
     ongoing: false

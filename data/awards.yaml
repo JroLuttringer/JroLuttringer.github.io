@@ -1,17 +1,17 @@
 awards:
-- year: 2023
-  title: Ph.D. Thesis Prize of the University of Strasbourg
-  work: 'Path Computation in IP Networks: Reliable Hot-Potato Routing and Multi-Constrained Tunnels'
-  note: Awarded to 20 new Ph.D. graduates of the University.
-- year: 2021
-  title: Best Paper Award, ALGOTEL
-  work: 'Le Problème à trois Contraintes: Calcul et Déploiement de Segments de Routage'
-  note: A three-way tie was broken according to the presentation.
-- year: 2021
-  title: Best Poster Award, Doctoral School
-  work: My thesis poster
-  note: Chosen among about 100 students.
-- year: 2019
-  title: Paper of the Year, Internet Technical Committee and ISOC
-  work: 'TNT, Watch me Explode: A Light in the Dark for Revealing MPLS Tunnels'
-  note: Also Best Paper at TMA, and runner-up for Best Open Dataset.
+  - year: 2023
+    title: Ph.D. Thesis Prize of the University of Strasbourg
+    work: "Path Computation in IP Networks: Reliable Hot-Potato Routing and Multi-Constrained Tunnels"
+    note: Awarded to 20 new Ph.D. graduates of the University.
+  - year: 2021
+    title: Best Paper Award, ALGOTEL
+    work: "Le Problème à trois Contraintes: Calcul et Déploiement de Segments de Routage"
+    note: A three-way tie was broken according to the presentation.
+  - year: 2021
+    title: Best Poster Award, Doctoral School
+    work: My thesis poster
+    note: Chosen among about 100 students.
+  - year: 2019
+    title: Paper of the Year, Internet Technical Committee and ISOC
+    work: "TNT, Watch me Explode: A Light in the Dark for Revealing MPLS Tunnels"
+    note: Also Best Paper at TMA, and runner-up for Best Open Dataset.
