@@ -169,16 +169,17 @@
 .phone .block-year { font-size: 14px; }
 .phone .note { width: 240px; font-size: 16px; }
 
-/* Movements */
+/* Movements. No lengths inside the drawings (px, offset-path...): Safari gets them wrong when the page is zoomed.
+   Positions are in percentages of the drawing, and what turns or grows does it around 0 0. */
 .beam { animation: beam 24s ease-in-out infinite; }
 .arm1 { animation: arm1 24s ease-in-out infinite; }
 .arm2 { animation: arm2 24s ease-in-out infinite; }
 .lamp { animation: lamp 1.9s steps(1) infinite; }
 .zz { animation: zz 4.5s ease-in-out infinite; }
 .fire { transform-origin: 0 0; animation: fire 1.7s ease-in-out infinite alternate; }
-.needle { transform-origin: 0 -13px; animation: needle 1.5s ease-in-out infinite alternate; }
+.needle { transform-origin: 0 0; animation: needle 1.5s ease-in-out infinite alternate; }
 .lit { animation: lit 0.7s both; }
-.flame { transform-origin: 0 -4px; animation: flame 0.9s ease-in-out infinite; }
+.flame { transform-origin: 0 0; animation: flame 0.9s ease-in-out infinite; }
 .flame.two { animation-duration: 0.7s; }
 
 /* The supernova keeps throwing out light */

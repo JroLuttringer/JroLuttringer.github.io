@@ -21,7 +21,7 @@
 </path>
 </clipPath>
 <g clip-path="url(#p-tube390)">
-<g class="packet pg0" style="offset-path: path('M121.0 410.0A441.9 441.9 0 0 1 195.1 400.5'); offset-distance: 45.0%">
+<g class="packet pg0" style="transform: translate(39.523%,74.16%) rotate(-7.787deg)">
 <g transform="scale(0.7)">
 <path d="M-17 -3.200H-25M-17 0H-31M-17 3.200H-25" stroke="#8d9592" stroke-width="1.500" stroke-linecap="round" fill="none">
 </path>
@@ -120,15 +120,15 @@
 <circle cx="1" cy="-43" r="6.4" fill="#26292b" stroke="none">
 </circle>
 </g>
-<g class="packet pg1" style="offset-path: path('M351.2 399.8L328.1 240.3'); offset-distance: 11.2%">
+<g class="packet pg1" style="transform: translate(89.388%,70.08%) rotate(-98.243deg)">
 <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1.0" fill="#e2935c" stroke="#26292b" stroke-width="1.1">
 </rect>
 </g>
-<g class="packet pg2" style="offset-path: path('M351.2 399.8L328.1 240.3'); offset-distance: 36.2%">
+<g class="packet pg2" style="transform: translate(87.907%,62.763%) rotate(-98.245deg)">
 <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1.0" fill="#e2935c" stroke="#26292b" stroke-width="1.1">
 </rect>
 </g>
-<g class="packet pg3" style="offset-path: path('M351.2 399.8L328.1 240.3'); offset-distance: 61.2%">
+<g class="packet pg3" style="transform: translate(86.426%,55.447%) rotate(-98.245deg)">
 <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1.0" fill="#e2935c" stroke="#26292b" stroke-width="1.1">
 </rect>
 </g>
@@ -146,19 +146,19 @@
 <path d="M82.9 414.1L66.9 362.0Q94.4 360.4 121.9 342.4L132.8 401.9" stroke="#e2935c" stroke-width="2.94">
 </path>
 </g>
-<g class="packet pg5" style="offset-path: path('M171.0 410.6L175.2 453.3Q176.5 465.9 189.0 464.8A378.0 378.0 0 0 1 289.0 471.5Q301.3 474.2 304.2 462.0L314.1 420.2L321.2 422.0L317.1 437.7Q314.4 448.6 325.2 451.5A406.0 406.0 0 0 1 328.9 452.6Q339.6 455.9 343.0 445.2L348.1 429.8'); offset-distance: 11.2%">
+<g class="packet pg5" style="transform: translate(44.711%,81.63%) rotate(84.387deg)">
 <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1.0" fill="#e2935c" stroke="#26292b" stroke-width="1.1">
 </rect>
 </g>
-<g class="packet pg6" style="offset-path: path('M171.0 410.6L175.2 453.3Q176.5 465.9 189.0 464.8A378.0 378.0 0 0 1 289.0 471.5Q301.3 474.2 304.2 462.0L314.1 420.2L321.2 422.0L317.1 437.7Q314.4 448.6 325.2 451.5A406.0 406.0 0 0 1 328.9 452.6Q339.6 455.9 343.0 445.2L348.1 429.8'); offset-distance: 36.2%">
+<g class="packet pg6" style="transform: translate(60.733%,85.261%) rotate(3.464deg)">
 <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1.0" fill="#e2935c" stroke="#26292b" stroke-width="1.1">
 </rect>
 </g>
-<g class="packet pg7" style="offset-path: path('M166.7 411.1L174.5 481.6Q175.8 494.1 188.4 492.9A350.0 350.0 0 0 1 285.4 499.4Q297.7 502.1 300.7 489.9L317.6 421.1L321.2 422.0L317.1 437.7Q314.4 448.6 325.2 451.5A406.0 406.0 0 0 1 328.9 452.6Q339.6 455.9 343.0 445.2L348.1 429.8'); offset-distance: 96.2%">
+<g class="packet pg7" style="transform: translate(88.163%,81.225%) rotate(-71.676deg)">
 <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1.0" fill="#e2935c" stroke="#26292b" stroke-width="1.1">
 </rect>
 </g>
-<g class="packet pg8" style="offset-path: path('M166.7 411.1L174.5 481.6Q175.8 494.1 188.4 492.9A350.0 350.0 0 0 1 285.4 499.4Q297.7 502.1 300.7 489.9L317.6 421.1L321.2 422.0L317.1 437.7Q314.4 448.6 325.2 451.5A406.0 406.0 0 0 1 328.9 452.6Q339.6 455.9 343.0 445.2L348.1 429.8'); offset-distance: 21.2%">
+<g class="packet pg8" style="transform: translate(45.009%,89.213%) rotate(69.293deg)">
 <rect x="-2.9" y="-2.9" width="5.9" height="5.9" rx="1.0" fill="#e2935c" stroke="#26292b" stroke-width="1.1">
 </rect>
 </g>
